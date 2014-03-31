@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATCSharp", "ATCSharp\ATCSha
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OSMlib", "OSMlib\OSMlib.csproj", "{EF8D31F4-D19A-4718-B33F-18976393A265}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TileDownloader", "TileDownloader\TileDownloader.csproj", "{FF0111E0-57A0-4D98-8255-7D2B8573719C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{EF8D31F4-D19A-4718-B33F-18976393A265}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EF8D31F4-D19A-4718-B33F-18976393A265}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EF8D31F4-D19A-4718-B33F-18976393A265}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FF0111E0-57A0-4D98-8255-7D2B8573719C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FF0111E0-57A0-4D98-8255-7D2B8573719C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FF0111E0-57A0-4D98-8255-7D2B8573719C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FF0111E0-57A0-4D98-8255-7D2B8573719C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

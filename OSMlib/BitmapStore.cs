@@ -3,6 +3,7 @@ using System.IO;
 using System.Net;
 using System.Windows.Media.Imaging;
 using System.Threading;
+using System.Globalization;
 
 namespace MapControl
 {
@@ -22,6 +23,8 @@ namespace MapControl
         /// <summary>Gets or sets the folder used to store the downloaded tiles.</summary>
         /// <remarks>This must be set before any call to GetTileImage.</remarks>
         public static string CacheFolder { get; set; }
+
+        private const string TileDownloadFormat = @"http://openmapsurfer.uni-hd.de/tiles/roads/z={0}&x={1}&y={2}";
 
         /// <summary>Gets the number of Tiles requested to be downloaded.</summary>
         /// <remarks>This is not the number of active downloads.</remarks>
@@ -48,13 +51,12 @@ namespace MapControl
         /// <returns>
         /// A BitmapImage for the specified uri, or null if an error occured.
         /// </returns>
-        public static BitmapImage GetImage(Uri uri)
+        public static BitmapImage GetImage(int zoom, int x, int y)
         {
             // Since this is an internal class we don't need to validate the arguments.
             System.Diagnostics.Debug.Assert(!string.IsNullOrEmpty(CacheFolder), "Must set the CacheFolder before calling GetImage.");
-            System.Diagnostics.Debug.Assert(uri != null, "Cannot pass in null values.");
 
-            string localName = GetCacheFileName(uri);
+            string localName = GetCacheFileName(zoom, x, y);
             if (File.Exists(localName))
             {
                 FileStream file = null;
@@ -80,7 +82,7 @@ namespace MapControl
             
             // We don't have it in cache of the copy in cache is corrupted. Either
             // way we need download the file.
-            return DownloadBitmap(uri);
+            return DownloadBitmap(zoom, x, y);
         }
 
         private static void BeginDownload()
@@ -95,8 +97,10 @@ namespace MapControl
             RaiseDownloadCountChanged();
         }
 
-        private static BitmapImage DownloadBitmap(Uri uri)
+        private static BitmapImage DownloadBitmap(int zoom, int x, int y)
         {
+            Uri uri = new Uri(string.Format(CultureInfo.InvariantCulture, TileDownloadFormat, zoom, x, y));
+
             BeginDownload();
             MemoryStream buffer = null;
             try
@@ -116,7 +120,7 @@ namespace MapControl
                 // Then save a copy for future reference, making sure to rewind
                 // the stream to the start.
                 buffer.Position = 0;
-                SaveCacheImage(buffer, uri);
+                SaveCacheImage(buffer, zoom, x, y);
 
                 // Finally turn the memory into a beautiful picture.
                 buffer.Position = 0;
@@ -141,9 +145,9 @@ namespace MapControl
             return null;
         }
 
-        private static string GetCacheFileName(Uri uri)
+        private static string GetCacheFileName(int zoom, int x, int y)
         {
-            return Path.Combine(CacheFolder, uri.LocalPath.TrimStart('/'));
+            return Path.Combine(CacheFolder, zoom.ToString(), x.ToString(), y.ToString() + ".png");
         }
 
         private static BitmapImage GetImageFromStream(Stream stream)
@@ -159,9 +163,9 @@ namespace MapControl
             return bitmap;
         }
 
-        private static void SaveCacheImage(Stream stream, Uri uri)
+        private static void SaveCacheImage(Stream stream, int zoom, int x, int y)
         {
-            string path = GetCacheFileName(uri);
+            string path = GetCacheFileName(zoom, x, y);
             FileStream file = null;
             try
             {

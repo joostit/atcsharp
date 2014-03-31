@@ -14,8 +14,6 @@ namespace MapControl
         /// <summary>The size of a tile in pixels.</summary>
         internal const double TileSize = 256;
 
-        private const string TileFormat = @"http://tile.openstreetmap.org/{0}/{1}/{2}.png";
-
         /// <summary>Occurs when the number of downloads changes.</summary>
         public static event EventHandler DownloadCountChanged
         {
@@ -141,8 +139,8 @@ namespace MapControl
                 return null;
             }
 
-            Uri uri = new Uri(string.Format(CultureInfo.InvariantCulture, TileFormat, zoom, x, y));
-            return BitmapStore.GetImage(uri);
+           
+            return BitmapStore.GetImage(zoom, x, y);
         }
 
         /// <summary>Returns the closest zoom level less than or equal to the specified map size.</summary>
