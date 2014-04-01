@@ -4,6 +4,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace OsmLibrary
@@ -88,6 +89,12 @@ namespace OsmLibrary
         private static string GetTileFileName(TileDescriptor tileInfo)
         {
             return Path.Combine(mapDataFolder, tileInfo.Zoom.ToString(), tileInfo.X.ToString(), tileInfo.Y.ToString() + ".png");
+        }
+
+        public bool isValidZoom(int zoomLevel)
+        {
+            string levelDir = Path.Combine(mapDataFolder, zoomLevel.ToString());
+            return Directory.Exists(levelDir);
         }
     }
 }

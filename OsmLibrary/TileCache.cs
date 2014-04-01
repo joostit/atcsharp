@@ -17,7 +17,7 @@ namespace OsmLibrary
         /// <summary>
         /// Sets the number of last used tiles which are kept in memory
         /// </summary>
-        public const int MaxCacheSize = 64;
+        public const int MaxCacheSize = 256;
 
         private object syncLock = new object();
 
