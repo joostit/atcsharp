@@ -4,11 +4,11 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{EF8D31F4-D19A-4718-B33F-18976393A265}</ProjectGuid>
+    <ProjectGuid>{BB2E1B58-358A-4FAF-877C-83EB8F8D7176}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>OSMlib</RootNamespace>
-    <AssemblyName>OSMlib</AssemblyName>
+    <RootNamespace>OsmLibrary</RootNamespace>
+    <AssemblyName>OsmLibrary</AssemblyName>
     <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
   </PropertyGroup>
@@ -30,26 +30,29 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="PresentationCore" />
-    <Reference Include="PresentationFramework" />
     <Reference Include="System" />
-    <Reference Include="System.Xaml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
     <Reference Include="System.Xml" />
-    <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="BitmapStore.cs" />
-    <Compile Include="MapCanvas.cs" />
-    <Compile Include="MapCanvas.MapOffset.cs" />
+    <Compile Include="MapCanvas.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MapCanvas.Designer.cs">
+      <DependentUpon>MapCanvas.cs</DependentUpon>
+    </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="SearchErrorEventArgs.cs" />
-    <Compile Include="SearchProvider.cs" />
-    <Compile Include="SearchResult.cs" />
-    <Compile Include="Tile.cs" />
-    <Compile Include="TileGenerator.cs" />
-    <Compile Include="TilePanel.cs" />
+    <Compile Include="TileCache.cs" />
+    <Compile Include="TileDescriptor.cs" />
+    <Compile Include="TileImage.cs" />
+    <Compile Include="TileManager.cs" />
+    <Compile Include="TileUtils.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

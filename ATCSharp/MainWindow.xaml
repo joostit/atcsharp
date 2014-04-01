@@ -1,7 +1,0 @@
-﻿<Window
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:MapControl="clr-namespace:MapControl;assembly=OSMlib" x:Class="ATCSharp.MainWindow"
-        Title="MainWindow" Height="350" Width="525">
-    <MapControl:MapCanvas HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-</Window>
