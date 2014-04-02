@@ -16,12 +16,15 @@ namespace OsmLibrary
     {
         private Color mapBackColor = Color.DarkGray;
         private const int zoomDebounceTime = 150;
+        private int bufferOverSizeTiles = 2;
 
         private object screenBufferLock = new object();
         private Bitmap screenBuffer;
         private DateTime lastZoomEvent = DateTime.Now;
         private bool leftMouseDown;
         private Point lastMousePoint;
+        private Point pendingMouseMovePoint = new Point(0, 0);
+        
 
         private bool invalidateRequired = false;
 
@@ -113,6 +116,7 @@ namespace OsmLibrary
             triggerAsyncRedraw();
         }
 
+        
 
         private void initScreenBuffer()
         {
@@ -120,7 +124,7 @@ namespace OsmLibrary
             {
                 if (screenBuffer.Size != this.Size)
                 {
-                    screenBuffer = new Bitmap(this.Size.Width, this.Size.Height, PixelFormat.Format32bppArgb);
+                    screenBuffer = new Bitmap(this.Size.Width + (2 * bufferOverSizeTiles * tileManager.Utils.TileSize) , this.Size.Height + (2 * bufferOverSizeTiles * tileManager.Utils.TileSize), PixelFormat.Format32bppArgb);
                 }
 
                 Graphics g = Graphics.FromImage(screenBuffer);
@@ -155,6 +159,7 @@ namespace OsmLibrary
         {
             if (e.Button == System.Windows.Forms.MouseButtons.Left)
             {
+                pendingMouseMovePoint = new Point(0, 0);
                 lastMousePoint = e.Location;
                 leftMouseDown = true;
             }
@@ -165,6 +170,7 @@ namespace OsmLibrary
         protected override void OnMouseUp(MouseEventArgs e)
         {
             leftMouseDown = false;
+            applyMouseMove();
             base.OnMouseUp(e);
         }
 
@@ -172,36 +178,36 @@ namespace OsmLibrary
         {
             if (leftMouseDown)
             {
+                pendingMouseMovePoint.X += e.Location.X - lastMousePoint.X;
+                pendingMouseMovePoint.Y += e.Location.Y - lastMousePoint.Y;
 
-                // This distance in pixels
-                Point dist = new Point();
-                dist.X = e.Location.X - lastMousePoint.X;
-                dist.Y = e.Location.Y - lastMousePoint.Y;
-
-                if (Math.Abs(dist.X) > 7 || Math.Abs(dist.Y) > 7)
-                {
-
-                    PointF tileDist = new PointF();
-                    tileDist.X = (float)dist.X / (float)tileManager.Utils.TileSize;
-                    tileDist.Y = (float)dist.Y / (float)tileManager.Utils.TileSize;
-
-                    double centerTileX = tileManager.Utils.GetTileX(Longtitude, zoomLevel);
-                    double centerTileY = tileManager.Utils.GetTileY(Lattitude, zoomLevel);
-
-                    centerTileX -= tileDist.X;
-                    centerTileY -= tileDist.Y;
-
-                    Longtitude = tileManager.Utils.GetLongitude(centerTileX, zoomLevel);
-                    Lattitude = tileManager.Utils.GetLatitude(centerTileY, zoomLevel);
-
-                    lastMousePoint = e.Location;
-
-                    triggerAsyncRedraw();
-                }
+                lastMousePoint = e.Location;
+                this.Invalidate();
             }
 
             base.OnMouseMove(e);
         }
+
+
+        private void applyMouseMove()
+        {
+            PointF tileDist = new PointF();
+            tileDist.X = (float)pendingMouseMovePoint.X / (float)tileManager.Utils.TileSize;
+            tileDist.Y = (float)pendingMouseMovePoint.Y / (float)tileManager.Utils.TileSize;
+
+            double centerTileX = tileManager.Utils.GetTileX(Longtitude, zoomLevel);
+            double centerTileY = tileManager.Utils.GetTileY(Lattitude, zoomLevel);
+
+            centerTileX -= tileDist.X;
+            centerTileY -= tileDist.Y;
+
+            Longtitude = tileManager.Utils.GetLongitude(centerTileX, zoomLevel);
+            Lattitude = tileManager.Utils.GetLatitude(centerTileY, zoomLevel);
+
+            pendingMouseMovePoint = new Point(0, 0);
+            triggerAsyncRedraw();
+        }
+
 
         protected override void OnMouseLeave(EventArgs e)
         {
@@ -210,7 +216,6 @@ namespace OsmLibrary
 
         protected override void OnInvalidated(InvalidateEventArgs e)
         {
-            InvalidateRequired = false;
             base.OnInvalidated(e);
         }
 
@@ -238,10 +243,10 @@ namespace OsmLibrary
                 int pixelXOffset = (int)((centerTileX - (double)centerTileXIndex) * (double)tileManager.Utils.TileSize);
                 int pixelYOffset = (int)((centerTileY - (double)centerTileYIndex) * (double)tileManager.Utils.TileSize);
 
-                int leftIndex = centerTileXIndex - (int)Math.Ceiling((double)center.X / (double)tileManager.Utils.TileSize);
-                int topIndex = centerTileYIndex - (int)Math.Ceiling((double)center.Y / (double)tileManager.Utils.TileSize);
-                int rightIndex = leftIndex + (int)Math.Ceiling((double)screenBuffer.Width / (double)tileManager.Utils.TileSize) + 1;
-                int bottomIndex = topIndex + (int)Math.Ceiling((double)screenBuffer.Height / (double)tileManager.Utils.TileSize) + 1;
+                int leftIndex = centerTileXIndex - (int)Math.Ceiling((double)center.X / (double)tileManager.Utils.TileSize) - bufferOverSizeTiles;
+                int topIndex = centerTileYIndex - (int)Math.Ceiling((double)center.Y / (double)tileManager.Utils.TileSize) - bufferOverSizeTiles;
+                int rightIndex = leftIndex + (int)Math.Ceiling((double)screenBuffer.Width / (double)tileManager.Utils.TileSize) + 1 + bufferOverSizeTiles;
+                int bottomIndex = topIndex + (int)Math.Ceiling((double)screenBuffer.Height / (double)tileManager.Utils.TileSize) + 1 + bufferOverSizeTiles;
 
                 int rowPos = (center.X - pixelXOffset) - ((centerTileXIndex - leftIndex) * tileManager.Utils.TileSize);
                 for (int xIndex = leftIndex; xIndex <= rightIndex; xIndex++)
@@ -261,8 +266,10 @@ namespace OsmLibrary
                 }
 
                 // Draw the centerPoint
+                //Point center = new Point(screenBuffer.Size.Width / 2, screenBuffer.Size.Height / 2);
                 Brush blk = Brushes.Black;
                 g.FillEllipse(blk, center.X - 5, center.Y - 5, 10, 10);
+
             }
 
             if ((bool)boolAutoInvalidate)
@@ -272,6 +279,7 @@ namespace OsmLibrary
                     this.Invoke(new MethodInvoker(delegate()
                     {
                         this.Invalidate();
+                        InvalidateRequired = false;
                     }));
                 }
                 else
@@ -292,11 +300,18 @@ namespace OsmLibrary
         {
             Graphics g = e.Graphics;
             
+
             lock (screenBufferLock)
             {
-                g.DrawImageUnscaled(screenBuffer, 0, 0);
+                g.DrawImageUnscaled(screenBuffer, pendingMouseMovePoint.X - (bufferOverSizeTiles * tileManager.Utils.TileSize), pendingMouseMovePoint.Y - (bufferOverSizeTiles * tileManager.Utils.TileSize));
             }
 
+            if (leftMouseDown)
+            {
+                Pen centerLinePen = new Pen(Color.FromArgb(128, Color.Black));
+                g.DrawLine(centerLinePen, this.Width / 2, 0, this.Width / 2, this.Height);
+                g.DrawLine(centerLinePen, 0, this.Height / 2, this.Width, this.Height / 2);
+            }
         }
 
 
