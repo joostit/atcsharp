@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ATCSharpSettings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <MapControlSettings>
+    <TileCacheSize>256</TileCacheSize>
+    <MapDataPath>Mapdata</MapDataPath>
+    <initialLattitude>52.167423</initialLattitude>
+    <initialLongtitude>5.56533</initialLongtitude>
+    <BufferOversizeTiles>2</BufferOversizeTiles>
+  </MapControlSettings>
+  <TrackingSettings>
+    <AdsbReceiverSettings>
+      <DataSource>BeastOverTcp</DataSource>
+      <NetworkSettings>
+        <ServerPort>30002</ServerPort>
+        <ServerIP>192.168.2.150</ServerIP>
+      </NetworkSettings>
+      <InternalReceiverSettings>
+        <UseTunerAgc>false</UseTunerAgc>
+        <ConfidenceLevel>4</ConfidenceLevel>
+        <Timeout>120</Timeout>
+        <UserRtlAgc>false</UserRtlAgc>
+        <DeviceIndex>0</DeviceIndex>
+      </InternalReceiverSettings>
+    </AdsbReceiverSettings>
+  </TrackingSettings>
+</ATCSharpSettings>

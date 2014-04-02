@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{634EB12C-198A-47B0-A741-7D7BD72F91D2}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>BrrrBayBay.AdsbHandling</RootNamespace>
+    <AssemblyName>AdsbHandling</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AdsbDataParser.cs" />
+    <Compile Include="AdsbDataSources.cs" />
+    <Compile Include="AdsbMessageReceiver.cs" />
+    <Compile Include="IAdsbDataReceiver.cs" />
+    <Compile Include="InternalAdsbReceiver.cs" />
+    <Compile Include="Settings\AdsbMessageReceiverSettings.cs" />
+    <Compile Include="Settings\InternalAdsbReceiverSettings.cs" />
+    <Compile Include="MessageParsing\AdsbTranslator.cs" />
+    <Compile Include="MessageParsing\BackgroundThreadQueue.cs" />
+    <Compile Include="MessageParsing\BaseStationMessage.cs" />
+    <Compile Include="MessageParsing\BaseStationMessageCompressor.cs" />
+    <Compile Include="MessageParsing\BaseStationMessageHelper.cs" />
+    <Compile Include="MessageParsing\BaseStationMessageType.cs" />
+    <Compile Include="MessageParsing\BaseStationStatusCode.cs" />
+    <Compile Include="MessageParsing\BaseStationSupplementaryMessage.cs" />
+    <Compile Include="MessageParsing\BaseStationTransmissionType.cs" />
+    <Compile Include="MessageParsing\BeastMessageBytesExtractor.cs" />
+    <Compile Include="MessageParsing\BitStream.cs" />
+    <Compile Include="MessageParsing\Clock.cs" />
+    <Compile Include="MessageParsing\CompactPositionReporting.cs" />
+    <Compile Include="MessageParsing\Crc16.cs" />
+    <Compile Include="MessageParsing\Crc32ModeS.cs" />
+    <Compile Include="MessageParsing\ExtractedBytes.cs" />
+    <Compile Include="MessageParsing\EventArgs.cs" />
+    <Compile Include="MessageParsing\ExtractedBytesFormat.cs" />
+    <Compile Include="MessageParsing\GlobalCoordinate.cs" />
+    <Compile Include="MessageParsing\GreatCircleMaths.cs" />
+    <Compile Include="MessageParsing\HeartbeatService.cs" />
+    <Compile Include="MessageParsing\IListenerProvider.cs" />
+    <Compile Include="MessageParsing\IMessageBytesExtractor.cs" />
+    <Compile Include="MessageParsing\MessageDispatch.cs" />
+    <Compile Include="MessageParsing\ModeATranslator.cs" />
+    <Compile Include="MessageParsing\ModeSAltitudeConversion.cs" />
+    <Compile Include="MessageParsing\ModeSCharacterTranslator.cs" />
+    <Compile Include="ModeSMessageEventArgs.cs" />
+    <Compile Include="MessageParsing\ModeSParity.cs" />
+    <Compile Include="MessageParsing\ModeSTranslator.cs" />
+    <Compile Include="MessageParsing\RawMessageTranslator.cs" />
+    <Compile Include="MessageParsing\Round.cs" />
+    <Compile Include="MessageParsing\SpeedType.cs" />
+    <Compile Include="MessageParsing\Statistics.cs" />
+    <Compile Include="MessageParsing\AdsbMessage.cs" />
+    <Compile Include="MessageParsing\AirbornePositionMessage.cs" />
+    <Compile Include="MessageParsing\AirborneVelocityMessage.cs" />
+    <Compile Include="MessageParsing\AircraftOperationalStatusMessage.cs" />
+    <Compile Include="MessageParsing\AircraftOperationalStatusType.cs" />
+    <Compile Include="MessageParsing\AircraftStatusMessage.cs" />
+    <Compile Include="MessageParsing\AircraftStatusType.cs" />
+    <Compile Include="MessageParsing\ApplicationField.cs" />
+    <Compile Include="MessageParsing\Capability.cs" />
+    <Compile Include="MessageParsing\CompactPositionReportingCoordinate.cs" />
+    <Compile Include="MessageParsing\ControlField.cs" />
+    <Compile Include="MessageParsing\DownlinkFormat.cs" />
+    <Compile Include="MessageParsing\ElmControl.cs" />
+    <Compile Include="MessageParsing\EmergencyState.cs" />
+    <Compile Include="MessageParsing\EmergencyStatus.cs" />
+    <Compile Include="MessageParsing\EmitterCategory.cs" />
+    <Compile Include="MessageParsing\FlightStatus.cs" />
+    <Compile Include="MessageParsing\HorizontalDataSource.cs" />
+    <Compile Include="MessageParsing\HorizontalModeIndicator.cs" />
+    <Compile Include="MessageParsing\IdentifierAndCategoryMessage.cs" />
+    <Compile Include="MessageParsing\MessageFormat.cs" />
+    <Compile Include="MessageParsing\ModeSMessage.cs" />
+    <Compile Include="MessageParsing\MultipleThreatResolutionAdvisory.cs" />
+    <Compile Include="MessageParsing\OperationalMode.cs" />
+    <Compile Include="MessageParsing\ResolutionAdvisoryComplement.cs" />
+    <Compile Include="MessageParsing\SingleThreatResolutionAdvisory.cs" />
+    <Compile Include="MessageParsing\SurfaceCapability.cs" />
+    <Compile Include="MessageParsing\SurfacePositionMessage.cs" />
+    <Compile Include="MessageParsing\SurveillanceStatus.cs" />
+    <Compile Include="MessageParsing\SystemDesignAssurance.cs" />
+    <Compile Include="MessageParsing\TargetAltitudeCapability.cs" />
+    <Compile Include="MessageParsing\TargetStateAndStatusMessage.cs" />
+    <Compile Include="MessageParsing\TargetStateAndStatusType.cs" />
+    <Compile Include="MessageParsing\TargetStateAndStatusVersion1.cs" />
+    <Compile Include="MessageParsing\TargetStateAndStatusVersion2.cs" />
+    <Compile Include="MessageParsing\TcasCapabilityMode.cs" />
+    <Compile Include="MessageParsing\TcasResolutionAdvisory.cs" />
+    <Compile Include="MessageParsing\VectorVelocity.cs" />
+    <Compile Include="MessageParsing\VelocityType.cs" />
+    <Compile Include="MessageParsing\VerticalDataSource.cs" />
+    <Compile Include="MessageParsing\VerticalModeIndicator.cs" />
+    <Compile Include="MessageParsing\VerticalStatus.cs" />
+    <Compile Include="NetworkListener.cs" />
+    <Compile Include="Settings\NetworkListenerSettings.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Receiver\AdsbBitDecoder.cs" />
+    <Compile Include="Receiver\Complex.cs" />
+    <Compile Include="Receiver\DeviceDescription.cs" />
+    <Compile Include="Receiver\FrameReceivedEventArgs.cs" />
+    <Compile Include="Receiver\NativeMethods.cs" />
+    <Compile Include="Receiver\RtlDevice.cs" />
+    <Compile Include="Receiver\RtlSdrIO.cs" />
+    <Compile Include="Receiver\RtlSdrTunerType.cs" />
+    <Compile Include="Receiver\SamplesAvailableEventArgs.cs" />
+    <Compile Include="Receiver\SamplingMode.cs" />
+    <Compile Include="Receiver\UnsafeBuffer.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
