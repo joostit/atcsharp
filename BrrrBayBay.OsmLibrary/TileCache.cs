@@ -34,17 +34,28 @@ namespace BrrrBayBay.OsmLibrary
         /// </summary>
         /// <param name="tileInfo">The tile to search for</param>
         /// <returns>The tile image, or null if the image wasn't found</returns>
-        public Image tryGetFromCache(TileDescriptor tileInfo)
+        public TileImage tryGetFromCache(TileDescriptor tileInfo)
         {
             lock (syncLock)
             {
-                TileImage tile = cache.Find(i => i.TileInfo.Equals(tileInfo));
-
-                if (tile != null)
+                //TileImage tile = cache.Find(i => i.TileInfo.Equals(tileInfo));
+                TileImage foundTile = null;
+                foreach (TileImage cacheImg in cache)
                 {
-                    cache.Remove(tile);
-                    cache.Insert(0, tile);
-                    return tile.Tile;
+                    if ((cacheImg.TileInfo.Zoom == tileInfo.Zoom) &&
+                        (cacheImg.TileInfo.X == tileInfo.X) &&
+                        (cacheImg.TileInfo.Y == tileInfo.Y))
+                    {
+                        foundTile = cacheImg;
+                        break;
+                    }
+                }
+
+                if (foundTile != null)
+                {
+                    cache.Remove(foundTile);
+                    cache.Insert(0, foundTile);
+                    return foundTile;
                 }
                 else
                 {

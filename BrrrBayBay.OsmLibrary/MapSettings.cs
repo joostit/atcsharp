@@ -17,6 +17,9 @@ namespace BrrrBayBay.OsmLibrary
         public string MapDataPath { get; set; }
 
         [XmlElement]
+        public TileSources TileSource { get; set; }
+
+        [XmlElement]
         public double initialLattitude { get; set; }
 
         [XmlElement]
@@ -33,6 +36,7 @@ namespace BrrrBayBay.OsmLibrary
             initialLongtitude = 5.565330;
             initialLattitude = 52.167423;
             BufferOversizeTiles = 2;
+            TileSource = TileSources.Archive;
         }
 
     }

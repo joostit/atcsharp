@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ICSharpCode.SharpZipLib.Zip;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -18,6 +19,8 @@ namespace BrrrBayBay.OsmLibrary
 
         public TileUtils Utils { get; private set; }
 
+        private ZipFile tilesArchive;
+
         /// <summary>
         /// In-memory cache of the tiles
         /// </summary>
@@ -30,6 +33,15 @@ namespace BrrrBayBay.OsmLibrary
             Settings = settings;
             Utils = new TileUtils();
             cache = new TileCache(settings);
+        }
+
+        public void initialize()
+        {
+            if (Settings.TileSource == TileSources.Archive)
+            {
+                var fs = new FileStream(Settings.MapDataPath, FileMode.Open, FileAccess.Read);
+                tilesArchive = new ZipFile(fs);
+            }
         }
 
         /// <summary>
@@ -53,50 +65,103 @@ namespace BrrrBayBay.OsmLibrary
         {
             lock (syncLock)
             {
-                Image retVal = null;
-
+                Image loadedImage = null;
+                TileImage cachedImage;
                 // First try to get the image from cache
-                retVal = cache.tryGetFromCache(tileInfo);
+                cachedImage = cache.tryGetFromCache(tileInfo);
 
-                if (retVal == null)
+                if (cachedImage != null)
                 {
-                    if (getTileExistsOnDisk(tileInfo))
-                    {
-                        retVal = loadTileImageFromDisk(tileInfo);
-                        cache.addToCache(new TileImage(tileInfo, retVal));
-                    }
-                    else
-                    {
-                        // Could throw an exception, but returning null is faster.
-                        // throw new KeyNotFoundException("Map tile " + tileInfo.ToString() + " not found on disk.");
-                    }
+                    return cachedImage.Tile;
                 }
-                return retVal;
+                else
+                {
+                    loadedImage = loadTileImageFromDisk(tileInfo);
+                    cache.addToCache(new TileImage(tileInfo, loadedImage));
+                    return loadedImage;
+                }
             }
         }
 
-        private bool getTileExistsOnDisk(TileDescriptor tile)
-        {
-            string tileFile = GetTileFileName(tile);
-            return File.Exists(tileFile);
-        }
 
         private Image loadTileImageFromDisk(TileDescriptor tileInfo)
         {
             string filePath = GetTileFileName(tileInfo);
-            Image retVal = new Bitmap(filePath);
+
+            Image retVal = null;
+            switch (Settings.TileSource)
+            {
+                case TileSources.Files:
+                    try
+                    {
+                        retVal = new Bitmap(filePath);
+                    }
+                    catch { }
+                    break;
+
+                case TileSources.Archive:
+                    retVal = getImageFromArchive(filePath);
+                    break;
+            }
+            
             return retVal;
+        }
+
+
+        private Image getImageFromArchive(string filePath)
+        {
+            var ze = tilesArchive.GetEntry(filePath);
+            //var ze = tilesArchive.GetEntry("0/0/0.png");
+            if (ze == null)
+            {
+                return null;
+            }
+
+            using (var stream = tilesArchive.GetInputStream(ze))
+            {
+                try
+                {
+                    return new Bitmap(stream);
+                }
+                catch
+                {
+                    return null;
+                }
+            }
         }
 
         private string GetTileFileName(TileDescriptor tileInfo)
         {
-            return Path.Combine(Settings.MapDataPath, tileInfo.Zoom.ToString(), tileInfo.X.ToString(), tileInfo.Y.ToString() + ".png");
+            switch (Settings.TileSource)
+            {
+                case TileSources.Files:
+                    return Path.Combine(Settings.MapDataPath, tileInfo.Zoom.ToString(), tileInfo.X.ToString(), tileInfo.Y.ToString() + ".png");
+                case TileSources.Archive:
+                    return tileInfo.Zoom.ToString() + "/" + tileInfo.X.ToString() + "/" + tileInfo.Y.ToString() + ".png";
+                default:
+                    throw new NotSupportedException("Tile Source not supported");
+            }
+            
         }
 
         public bool isValidZoom(int zoomLevel)
         {
-            string levelDir = Path.Combine(Settings.MapDataPath, zoomLevel.ToString());
-            return Directory.Exists(levelDir);
+            string levelDir;
+            switch (Settings.TileSource)
+            {
+                case TileSources.Files:
+                    levelDir = Path.Combine(Settings.MapDataPath, zoomLevel.ToString());
+                    return Directory.Exists(levelDir);
+
+                case TileSources.Archive:
+                    levelDir = zoomLevel.ToString() + "/";
+                    var ze = tilesArchive.GetEntry(levelDir);
+                    return ze != null;
+
+                default:
+                    throw new NotSupportedException("Tile Source not supported");
+            }
+            
         }
     }
 }

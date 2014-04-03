@@ -23,5 +23,17 @@ namespace BrrrBayBay.OsmLibrary
         {
 
         }
+
+        public override string ToString()
+        {
+            if (TileInfo != null)
+            {
+                return TileInfo.ToString() + "_HasImage=" + (Tile != null).ToString();
+            }
+            else
+            {
+                return base.ToString();
+            }
+        }
     }
 }

@@ -53,7 +53,7 @@ namespace BrrrBayBay.AdsbHandling
                 }
                 catch (SocketException e)
                 {
-                    throw e;
+                    //throw e;
                 }
 
                 ns = server.GetStream();

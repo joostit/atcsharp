@@ -115,10 +115,14 @@ namespace BrrrBayBay.OsmLibrary
             Lattitude = settings.initialLattitude;
             Longtitude = settings.initialLongtitude;
 
-            tileManager = new TileManager(settings);
-            
-            initScreenBuffer(true);
-            triggerAsyncRedraw();
+            ThreadPool.QueueUserWorkItem(delegate(object na)
+            {
+                tileManager = new TileManager(settings);
+                tileManager.initialize();
+
+                initScreenBuffer(true, alsoRedrawTiles: false);
+                triggerAsyncRedraw();
+            });
         }
 
         public void RedrawMap()
@@ -127,7 +131,7 @@ namespace BrrrBayBay.OsmLibrary
         }
 
 
-        private void initScreenBuffer(bool forceReInit)
+        private void initScreenBuffer(bool forceReInit, bool alsoRedrawTiles = true)
         {
             lock (screenBufferLock)
             {
@@ -147,13 +151,16 @@ namespace BrrrBayBay.OsmLibrary
                 g.Clear(mapBackColor);
                 g.Dispose();
 
-                if (Settings != null)
+                if (alsoRedrawTiles)
                 {
-                    redrawTiles(true);
-                }
-                else
-                {
-                    this.Invalidate();
+                    if (Settings != null)
+                    {
+                        redrawTiles(true);
+                    }
+                    else
+                    {
+                        this.Invalidate();
+                    }
                 }
             }
         }
@@ -265,7 +272,7 @@ namespace BrrrBayBay.OsmLibrary
             lock (screenBufferLock)
             {
                 Graphics g = Graphics.FromImage(screenBuffer);
-                g.Clear(Color.Red);
+                g.Clear(mapBackColor);
 
                 Point center = new Point(screenBuffer.Size.Width / 2, screenBuffer.Size.Height / 2);
                 double centerTileX = tileManager.Utils.GetTileX(Longtitude, zoomLevel);
