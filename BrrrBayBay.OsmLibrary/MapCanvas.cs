@@ -143,7 +143,7 @@ namespace BrrrBayBay.OsmLibrary
                     }
                     else
                     {
-                        screenBuffer = new Bitmap(this.Size.Width, this.Size.Height, PixelFormat.Format32bppArgb);
+                        screenBuffer = new Bitmap(this.Size.Width, this.Size.Height, PixelFormat.Format32bppPArgb);
                     }
                 }
 
@@ -167,9 +167,14 @@ namespace BrrrBayBay.OsmLibrary
 
         protected override void OnResize(EventArgs e)
         {
-            initScreenBuffer(false);
+            if (Settings != null)
+            {
+                initScreenBuffer(false, alsoRedrawTiles: false);
+                this.Invalidate();
+                triggerAsyncRedraw();
+            }
+
             base.OnResize(e);
-            this.Invalidate();
         }
 
         protected override void OnMouseWheel(MouseEventArgs e)
@@ -182,11 +187,39 @@ namespace BrrrBayBay.OsmLibrary
 
                     this.ZoomLevel += ticks;
                     lastZoomEvent = DateTime.Now;
+                    drawFastZoomLevelChange(ticks);
                     triggerAsyncRedraw();
                 }
             }
             base.OnMouseWheel(e);
         }
+
+
+        private void drawFastZoomLevelChange(int direction)
+        {
+            RectangleF drawRect = default(RectangleF);
+            
+
+            if (direction < 0)  // Shrink
+            {
+                drawRect = new RectangleF(screenBuffer.Size.Width / 4f, screenBuffer.Size.Height / 4f, screenBuffer.Size.Width / 2, screenBuffer.Size.Height / 2);
+            }
+            else    // Grow
+            {
+                drawRect = new RectangleF(0 - (screenBuffer.Size.Width / 2f), 0 - (screenBuffer.Size.Height / 2f), screenBuffer.Size.Width * 2, screenBuffer.Size.Height * 2);
+            }
+
+            lock (screenBufferLock)
+            {
+                Bitmap newBmp = new Bitmap(screenBuffer);
+                Graphics g = Graphics.FromImage(screenBuffer);
+                g.Clear(BackColor);
+                setFastScaling(g);
+                g.DrawImage(newBmp, drawRect);
+                this.Refresh(); // Use refresh to force an immediate refresh
+            }
+        }
+
 
         protected override void OnMouseDown(MouseEventArgs e)
         {
@@ -265,6 +298,34 @@ namespace BrrrBayBay.OsmLibrary
             ThreadPool.QueueUserWorkItem(redrawTiles, true);
         }
 
+        private void setFastBlitting(Graphics g)
+        {
+            g.CompositingMode = System.Drawing.Drawing2D.CompositingMode.SourceCopy;
+            g.CompositingQuality = System.Drawing.Drawing2D.CompositingQuality.HighSpeed;
+            g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.None;
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.None;
+            g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.Default;
+        }
+
+
+        private void setFastSprites(Graphics g)
+        {
+            g.CompositingMode = System.Drawing.Drawing2D.CompositingMode.SourceOver;
+            g.CompositingQuality = System.Drawing.Drawing2D.CompositingQuality.HighSpeed;
+            g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.Half;
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.None;
+            g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
+        }
+
+        private void setFastScaling(Graphics g)
+        {
+            g.CompositingMode = System.Drawing.Drawing2D.CompositingMode.SourceCopy;
+            g.CompositingQuality = System.Drawing.Drawing2D.CompositingQuality.HighSpeed;
+            g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighSpeed;
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighSpeed;
+            g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.High;
+        }
+
         private void redrawTiles(object boolAutoInvalidate)
         {
             if (this.DesignMode) return;
@@ -272,6 +333,7 @@ namespace BrrrBayBay.OsmLibrary
             lock (screenBufferLock)
             {
                 Graphics g = Graphics.FromImage(screenBuffer);
+                setFastBlitting(g);
                 g.Clear(mapBackColor);
 
                 Point center = new Point(screenBuffer.Size.Width / 2, screenBuffer.Size.Height / 2);
@@ -340,10 +402,10 @@ namespace BrrrBayBay.OsmLibrary
         protected override void OnPaint(PaintEventArgs e)
         {
             Graphics g = e.Graphics;
-            
 
             lock (screenBufferLock)
             {
+                //setFastBlitting(g);
                 g.DrawImageUnscaled(screenBuffer, pendingMouseMovePoint.X - (bufferOverSizeTiles * tileManager.Utils.TileSize), pendingMouseMovePoint.Y - (bufferOverSizeTiles * tileManager.Utils.TileSize));
             }
 
@@ -359,6 +421,7 @@ namespace BrrrBayBay.OsmLibrary
 
         private void drawScaleBar(Graphics g)
         {
+            int barHeight = 5;
             // resolution in meters per pixel
             double resolution = 156543.034 * Math.Cos(Lattitude * (Math.PI / 180)) / Math.Pow(2, ZoomLevel);
             double pxPerKm = (1.0 / resolution) * 1000;
@@ -367,16 +430,45 @@ namespace BrrrBayBay.OsmLibrary
             Brush whiteBrush = Brushes.White;
             Brush blackBrush = Brushes.Black;
 
-            int rightPos = (int)(this.Width * 0.9);
-            int leftPos = (int)(this.Width * 0.7);
-            int pxLength = rightPos - leftPos;
+            int rightPos = (int)(this.Width - 30);
+            int leftPos = (int)(this.Width * 0.75);
+            int barYPos = (int)(this.Height - 40);
+            int regionPxLength = rightPos - leftPos;
 
-            double distM = resolution * pxLength; 
+            int regionLengthM = (int) Math.Round( resolution * regionPxLength);
+            int scaleBarUnit = determineScaleBarUnitLength((int)Math.Round(regionLengthM / 3.0));
+            double singleBarPixels = scaleBarUnit / resolution;
 
-            // ToDo Draw scale bar
+            g.FillRectangle(whiteBrush, (float)(rightPos - 2 * singleBarPixels), barYPos, (float)singleBarPixels, barHeight);
+            g.FillRectangle(blackBrush, (float)(rightPos - 3 * singleBarPixels), barYPos, (float)singleBarPixels, barHeight);
+            g.FillRectangle(blackBrush, (float)(rightPos - singleBarPixels), barYPos, (float)singleBarPixels, barHeight);
+            g.DrawRectangle(blackPen, (float)(rightPos - 3 * singleBarPixels), barYPos, (float)(3 * singleBarPixels), barHeight);
+            g.DrawString(getlengthString(scaleBarUnit), SystemFonts.DefaultFont, blackBrush, new PointF((float)(rightPos - 3 * singleBarPixels), barYPos + barHeight + 5));
         }
 
 
+        private string getlengthString(int lengthM)
+        {
+            double km = lengthM / 1000.0;
+            if (km >= 1) return km.ToString() + " km";
+            else return lengthM + " m";
+        }
+
+        private int determineScaleBarUnitLength(int regionM)
+        {
+            if (regionM > 10000000) return 10000000;    // 10000 km
+            if (regionM > 5000000) return 5000000;      // 5000 km
+            if (regionM > 1000000) return 1000000;      // 1000 km
+            if (regionM > 500000) return 500000;        // 500 km
+            if (regionM > 100000) return 100000;        // 100 km
+            if (regionM > 50000) return 50000;          // 50 km
+            if (regionM > 10000) return 10000;          // 10 km
+            if (regionM > 5000) return 5000;            // 5 km
+            if (regionM > 1000) return 1000;            // 1 km
+            if (regionM > 500) return 500;              // 0.5 km
+            if (regionM > 100) return 100;              // 0.1 km
+            return 50;                // 0.05 km
+        }
 
 
 
