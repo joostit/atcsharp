@@ -14,7 +14,11 @@ namespace BrrrBayBay.AircraftTracking
     {
         private AdsbMessageReceiver receiver;
 
-        private RuntimeAircraftDb db;
+        public RuntimeAircraftDb RealtimeDatabase
+        {
+            get;
+            private set;
+        }
 
         private AircraftTrackingSettings Settings;
 
@@ -28,7 +32,7 @@ namespace BrrrBayBay.AircraftTracking
         {
             Settings = settings;
             receiver = new AdsbMessageReceiver(Settings.AdsbReceiverSettings);
-            db = new RuntimeAircraftDb();
+            RealtimeDatabase = new RuntimeAircraftDb();
         }
 
         public void initialize()
@@ -39,7 +43,7 @@ namespace BrrrBayBay.AircraftTracking
 
         void receiver_AdsbMessageReceived(object sender, ModeSMessageEventArgs e)
         {
-            db.processAdsbMessage(e.AdsbMessage, e.BaseStationMessage);
+            RealtimeDatabase.processAdsbMessage(e.AdsbMessage, e.BaseStationMessage);
         }
 
 

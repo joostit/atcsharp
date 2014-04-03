@@ -33,8 +33,8 @@ namespace BrrrBayBay.OsmLibrary
         {
             TileCacheSize = 256;
             MapDataPath = @"Mapdata";
-            initialLongtitude = 5.565330;
-            initialLattitude = 52.167423;
+            initialLongtitude = 6.878486;
+            initialLattitude = 52.270276;
             BufferOversizeTiles = 2;
             TileSource = TileSources.Archive;
         }

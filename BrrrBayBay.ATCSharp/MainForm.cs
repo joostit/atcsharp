@@ -16,23 +16,53 @@ namespace BrrrBayBay.ATCSharp
     public partial class MainForm : Form
     {
         private const string settingsFile = "ATCSharpSettings.xml";
-
         private ATCSharpSettings Settings;
-
         private AircraftTracker tracker;
+        private System.Windows.Forms.Timer updateTimer = new System.Windows.Forms.Timer();
+        private int updateInterval = 2000;
 
         public MainForm()
         {
             InitializeComponent();
             Settings = loadSettings();
             map.setSettings(Settings.MapControlSettings);
+            updateTimer.Tick += updateTimer_Tick;
+            updateTimer.Interval = updateInterval;
+        }
+
+        void updateTimer_Tick(object sender, EventArgs e)
+        {
+            // Create aa copy of the database to allow changes on other threads
+            List<Aircraft> craft = new List<Aircraft>(tracker.RealtimeDatabase.TrackedCraft.Values);
+
+            ListViewItem lvi;
+            foreach (Aircraft ac in craft)
+            {
+
+                lvi = aircraftListView.Items[ac.Icao24];
+
+                if (lvi != null)
+                {
+                    updateListViewItem(lvi, ac);
+                }
+                else
+                {
+                    lvi = new ListViewItem();
+                    lvi.Name = ac.Icao24;
+                    lvi.SubItems.Add("");
+                    lvi.SubItems.Add("");
+                    lvi.SubItems.Add("");
+                    updateListViewItem(lvi, ac);
+                    aircraftListView.Items.Add(lvi);
+                }
+            }
         }
 
         private void MainForm_Load(object sender, EventArgs e)
         {
             initControls();
-
             ThreadPool.QueueUserWorkItem(initTracking);
+            updateTimer.Start();
         }
 
 
@@ -40,8 +70,32 @@ namespace BrrrBayBay.ATCSharp
         private void initTracking(object na)
         {
             tracker = new AircraftTracker(Settings.TrackingSettings);
+            tracker.RealtimeDatabase.AircraftAdded += RealtimeDatabase_AircraftAdded;
+            tracker.RealtimeDatabase.AircraftRemoved += RealtimeDatabase_AircraftRemoved;
             tracker.initialize();
             tracker.start();
+        }
+
+        void RealtimeDatabase_AircraftRemoved(object sender, AircraftEventArgs e)
+        {
+            this.Invoke(new MethodInvoker(delegate()
+            {
+                aircraftListView.Items.RemoveByKey(e.ICAO24);
+            }));
+        }
+
+        void RealtimeDatabase_AircraftAdded(object sender, AircraftEventArgs e)
+        {
+            
+        }
+
+        private void updateListViewItem(ListViewItem lvi, Aircraft ac)
+        {
+            lvi.ForeColor = ac.Callsign != null ? SystemColors.ControlText : Color.Gray;
+            lvi.Text = ac.Callsign != null ? ac.Callsign : "ICAO24: " + ac.Icao24;
+            lvi.SubItems[1].Text = ac.BarometricAltitude != null ? ac.BarometricAltitude.Value.ToString() : "";
+            lvi.SubItems[2].Text = ac.GroundSpeed != null ? ac.GroundSpeed.Value.ToString() : "";
+            lvi.SubItems[3].Text = ac.Track != null ? ac.Track.Value.ToString() : "";
         }
 
 
@@ -50,7 +104,6 @@ namespace BrrrBayBay.ATCSharp
             longtitudeBox.DataBindings.Add(new Binding("Text", map, "Longtitude"));
             LattitudeBox.DataBindings.Add(new Binding("Text", map, "Lattitude"));
             zoomLevelBox.DataBindings.Add(new Binding("Text", map, "ZoomLevel"));
-            applyButton.DataBindings.Add(new Binding("Enabled", map, "InvokeRequired"));
         }
 
 
@@ -73,9 +126,5 @@ namespace BrrrBayBay.ATCSharp
             return retVal;
         }
 
-        private void applyButton_Click(object sender, EventArgs e)
-        {
-            map.RedrawMap();
-        }
     }
 }

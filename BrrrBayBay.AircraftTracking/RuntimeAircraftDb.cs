@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace BrrrBayBay.AircraftTracking
 {
-    internal class RuntimeAircraftDb
+    public class RuntimeAircraftDb
     {
         private System.Threading.Timer cleanupTimer;
 
@@ -28,7 +28,7 @@ namespace BrrrBayBay.AircraftTracking
 
         public event AircraftEventHandler AircraftRemoved;
 
-        public Dictionary<string, Aircraft> TrackedItems
+        public Dictionary<string, Aircraft> TrackedCraft
         {
             get
             {
@@ -36,7 +36,7 @@ namespace BrrrBayBay.AircraftTracking
             }
         }
 
-        public RuntimeAircraftDb()
+        internal RuntimeAircraftDb()
         {
             collection = new Dictionary<string, Aircraft>();
             cleanupTimer = new System.Threading.Timer(new TimerCallback(cleanup), null, idleTimerInterval * 1000, idleTimerInterval * 1000);
@@ -72,7 +72,7 @@ namespace BrrrBayBay.AircraftTracking
         }
 
 
-        public void processAdsbMessage(AdsbMessage adsbMsg, BaseStationMessage bsMsg)
+        internal void processAdsbMessage(AdsbMessage adsbMsg, BaseStationMessage bsMsg)
         {
             bool newlyAdded = false;
             lock (colletionLock)
@@ -101,7 +101,7 @@ namespace BrrrBayBay.AircraftTracking
             {
                 Aircraft ac = new Aircraft();
                 ac.FirstSeen = DateTime.UtcNow;
-
+                ac.Icao24 = bsMsg.Icao24;
                 collection.Add(bsMsg.Icao24, ac);
             }
         }

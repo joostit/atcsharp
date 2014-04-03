@@ -28,34 +28,16 @@ namespace BrrrBayBay.OsmLibrary
         private MapSettings Settings;
         private bool invalidateRequired = false;
 
-        
-        public Boolean InvalidateRequired
-        {
-            get
-            {
-                return invalidateRequired;
-            }
-            private set
-            {
-                if (invalidateRequired != value)
-                {
-                    value = invalidateRequired;
-                    raisePropertyChanged("InvalidateRequired");
-                }
-            }
-        }
-
         private double longtitude = 5.565330;
         [DesignerSerializationVisibilityAttribute(visibility: DesignerSerializationVisibility.Hidden)]
         public double Longtitude
         {
-            get { return longtitude; }
+            get { return Math.Round(longtitude, 6); }
             set
             {
-                if (value != longtitude)
+                if (Math.Round(value, 6) != longtitude)
                 {
-                    longtitude = value;
-                    InvalidateRequired = true;
+                    longtitude = Math.Round(value, 6);
                     raisePropertyChanged("Longtitude");
                 }
             }
@@ -69,10 +51,9 @@ namespace BrrrBayBay.OsmLibrary
             get { return lattitude; }
             set
             {
-                if (value != lattitude)
+                if (Math.Round(value, 6) != Math.Round(lattitude, 6))
                 {
-                    lattitude = value;
-                    InvalidateRequired = true;
+                    lattitude = Math.Round(value, 6);
                     raisePropertyChanged("Lattitude");
                 }
             }
@@ -91,7 +72,6 @@ namespace BrrrBayBay.OsmLibrary
                     if (tileManager.isValidZoom(value))
                     {
                         zoomLevel = value;
-                        InvalidateRequired = true;
                         raisePropertyChanged("ZoomLevel");
                     }
                 }
@@ -382,7 +362,6 @@ namespace BrrrBayBay.OsmLibrary
                     this.Invoke(new MethodInvoker(delegate()
                     {
                         this.Invalidate();
-                        InvalidateRequired = false;
                     }));
                 }
                 else
@@ -406,7 +385,14 @@ namespace BrrrBayBay.OsmLibrary
             lock (screenBufferLock)
             {
                 //setFastBlitting(g);
-                g.DrawImageUnscaled(screenBuffer, pendingMouseMovePoint.X - (bufferOverSizeTiles * tileManager.Utils.TileSize), pendingMouseMovePoint.Y - (bufferOverSizeTiles * tileManager.Utils.TileSize));
+                if (tileManager != null && screenBuffer != null)
+                {
+                    g.DrawImageUnscaled(screenBuffer, pendingMouseMovePoint.X - (bufferOverSizeTiles * tileManager.Utils.TileSize), pendingMouseMovePoint.Y - (bufferOverSizeTiles * tileManager.Utils.TileSize));
+                }
+                else
+                {
+                    g.Clear(mapBackColor);
+                }
             }
 
             if (leftMouseDown)
@@ -416,7 +402,10 @@ namespace BrrrBayBay.OsmLibrary
                 g.DrawLine(centerLinePen, 0, this.Height / 2, this.Width, this.Height / 2);
             }
 
-            drawScaleBar(g);
+            if (Settings != null)
+            {
+                drawScaleBar(g);
+            }
         }
 
         private void drawScaleBar(Graphics g)
@@ -443,11 +432,17 @@ namespace BrrrBayBay.OsmLibrary
             g.FillRectangle(blackBrush, (float)(rightPos - 3 * singleBarPixels), barYPos, (float)singleBarPixels, barHeight);
             g.FillRectangle(blackBrush, (float)(rightPos - singleBarPixels), barYPos, (float)singleBarPixels, barHeight);
             g.DrawRectangle(blackPen, (float)(rightPos - 3 * singleBarPixels), barYPos, (float)(3 * singleBarPixels), barHeight);
-            g.DrawString(getlengthString(scaleBarUnit), SystemFonts.DefaultFont, blackBrush, new PointF((float)(rightPos - 3 * singleBarPixels), barYPos + barHeight + 5));
+            
+            string scaleTxt = getLengthString(scaleBarUnit);
+
+            SizeF txtSize = g.MeasureString(scaleTxt, SystemFonts.DefaultFont);
+            Brush txtBackBrush = new SolidBrush(Color.FromArgb(128, Color.White));
+            g.FillEllipse(txtBackBrush, (float) (rightPos - 3 * singleBarPixels) - 2, (barYPos + barHeight + 5) - 2, txtSize.Width + 4, txtSize.Height + 4);
+            g.DrawString(scaleTxt, SystemFonts.DefaultFont, blackBrush, new PointF((float)(rightPos - 3 * singleBarPixels), barYPos + barHeight + 5));
         }
 
 
-        private string getlengthString(int lengthM)
+        private string getLengthString(int lengthM)
         {
             double km = lengthM / 1000.0;
             if (km >= 1) return km.ToString() + " km";

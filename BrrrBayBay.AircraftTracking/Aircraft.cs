@@ -20,7 +20,7 @@ namespace BrrrBayBay.AircraftTracking
     /// <summary>
     /// The default implementation of <see cref="IAircraft"/>.
     /// </summary>
-    class Aircraft
+    public class Aircraft
     {
         #region Fields
         /// <summary>
@@ -84,11 +84,11 @@ namespace BrrrBayBay.AircraftTracking
         /// </summary>
         public long SignalLevelChanged { get; private set; }
 
-        private int _Icao24;
+        private string _Icao24;
         /// <summary>
         /// See interface docs.
         /// </summary>
-        public int Icao24 { get { return _Icao24; } set { if(value != _Icao24) { _Icao24 = value; Icao24Changed = DataVersion; } } }
+        public string Icao24 { get { return _Icao24; } set { if(value != _Icao24) { _Icao24 = value; Icao24Changed = DataVersion; } } }
 
         /// <summary>
         /// See interface docs.
