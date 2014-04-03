@@ -20,7 +20,7 @@ namespace BrrrBayBay.ATCSharp
         private ATCSharpSettings Settings;
         private AircraftTracker tracker;
         private System.Windows.Forms.Timer updateTimer = new System.Windows.Forms.Timer();
-        private int updateInterval = 2000;
+        private int updateInterval = 500;
 
         public MainForm()
         {

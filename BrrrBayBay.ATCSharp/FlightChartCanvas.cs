@@ -13,6 +13,8 @@ namespace BrrrBayBay.ATCSharp
     {
         private object aircraftListLock = new object();
 
+        private const double RAD = Math.PI / 180.0;
+
         private Dictionary<string, AircraftSymbol> aircraftList = new Dictionary<string, AircraftSymbol>();
 
         public void removeAircraft(string icao24)
@@ -47,12 +49,49 @@ namespace BrrrBayBay.ATCSharp
                     int x = getScreenXPixelFromLongtitude(ac.Aircraft.Longitude.Value);
                     int y = getScreenYPixelFromLattitude(ac.Aircraft.Latitude.Value);
                     
-                    g.FillEllipse(red, x - 6, y - 6, 12, 12);
-                    g.FillEllipse(blk, x - 3, y - 3, 6, 6);
+                    //g.FillEllipse(red, x - 6, y - 6, 12, 12);
+                    //g.FillEllipse(blk, x - 3, y - 3, 6, 6);
+                    drawAircraft(g, ac);
                 }
             }
         }
 
+
+
+        private void drawAircraft(Graphics g, AircraftSymbol ac)
+        {
+            Brush white = new SolidBrush(Color.FromArgb(150, Color.White));
+            Brush blk = Brushes.Black;
+            Pen blkPen = new Pen(Color.Black);
+            Pen WhithePen = new Pen(Color.FromArgb(180, Color.White), 3);
+            double heading = 0;
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+            g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+            g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.Half;
+
+            int x = getScreenXPixelFromLongtitude(ac.Aircraft.Longitude.Value);
+            int y = getScreenYPixelFromLattitude(ac.Aircraft.Latitude.Value);
+            
+
+            // Heading indicator line
+            if (ac.Aircraft.Track != null)
+            {
+                heading = ac.Aircraft.Track.Value;
+                g.DrawLine(WhithePen, x, y, x + (int)(Math.Sin(heading * RAD) * 20.0), y - (int)(Math.Cos(heading * RAD) * 20.0));
+                g.DrawLine(blkPen, x, y, x + (int)(Math.Sin(heading * RAD) * 20.0), y - (int)(Math.Cos(heading * RAD) * 20.0));
+            }
+
+            // Aircraft dot
+            g.FillEllipse(white, x - 5, y - 5, 10, 10);
+            g.FillEllipse(blk, x - 3, y - 3, 6, 6);
+
+            string id = ac.Aircraft.Icao24;
+            if (ac.Aircraft.Callsign != null)
+            {
+                id = ac.Aircraft.Callsign;
+            }
+            g.DrawString(id, SystemFonts.DefaultFont, blk, new PointF(x, y + 20));
+        }
 
         private List<AircraftSymbol> getAircraftsWithinView()
         {
@@ -74,7 +113,7 @@ namespace BrrrBayBay.ATCSharp
                         aircraftX = Tiles.Utils.GetTileX(ac.Aircraft.Longitude.Value, ZoomLevel);
                         aircraftY = Tiles.Utils.GetTileY(ac.Aircraft.Latitude.Value, ZoomLevel);
 
-                        if(aircraftX <= rightX && aircraftX >= leftX &&
+                        if (aircraftX <= rightX && aircraftX >= leftX &&
                             aircraftY <= bottomY && aircraftY >= topY)
                         {
                             list.Add(ac);
@@ -84,6 +123,7 @@ namespace BrrrBayBay.ATCSharp
             }
             return list;
         }
+
 
 
         public void updateAircraft()

@@ -65,6 +65,8 @@ namespace BrrrBayBay.OsmLibrary
         {
             lock (syncLock)
             {
+                if (Settings.TileSource == TileSources.Archive && tilesArchive == null) return null;
+
                 Image loadedImage = null;
                 TileImage cachedImage;
                 // First try to get the image from cache
@@ -111,7 +113,6 @@ namespace BrrrBayBay.OsmLibrary
         private Image getImageFromArchive(string filePath)
         {
             var ze = tilesArchive.GetEntry(filePath);
-            //var ze = tilesArchive.GetEntry("0/0/0.png");
             if (ze == null)
             {
                 return null;

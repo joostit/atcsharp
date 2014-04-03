@@ -114,11 +114,6 @@ namespace BrrrBayBay.OsmLibrary
             });
         }
 
-        public void RedrawMap()
-        {
-            if(Settings !=null) triggerAsyncRedraw();
-        }
-
 
         private void initScreenBuffer(bool forceReInit, bool alsoRedrawTiles = true)
         {
@@ -228,8 +223,8 @@ namespace BrrrBayBay.OsmLibrary
         {
             if (mouseDragging)
             {
-                mouseDragging = false;
                 applyMouseMove();
+                mouseDragging = false;
             }
             base.OnMouseUp(e);
         }
