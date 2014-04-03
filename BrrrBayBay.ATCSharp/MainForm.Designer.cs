@@ -43,7 +43,7 @@
             this.groundspeedColumn = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.headingColumn = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
-            this.map = new BrrrBayBay.OsmLibrary.MapCanvas();
+            this.map = new BrrrBayBay.ATCSharp.FlightChartCanvas();
             this.mapGroup.SuspendLayout();
             this.chartInfoGroup.SuspendLayout();
             this.aircraftGroup.SuspendLayout();
@@ -158,7 +158,6 @@
             this.groundspeedColumn,
             this.headingColumn});
             this.aircraftListView.FullRowSelect = true;
-            this.aircraftListView.GridLines = true;
             this.aircraftListView.HideSelection = false;
             this.aircraftListView.Location = new System.Drawing.Point(6, 19);
             this.aircraftListView.MultiSelect = false;
@@ -238,7 +237,7 @@
 
         #endregion
 
-        private BrrrBayBay.OsmLibrary.MapCanvas map;
+        private BrrrBayBay.ATCSharp.FlightChartCanvas map;
         private System.Windows.Forms.GroupBox mapGroup;
         private System.Windows.Forms.GroupBox chartInfoGroup;
         private System.Windows.Forms.TextBox LattitudeBox;

@@ -3,8 +3,9 @@
   <MapControlSettings>
     <TileCacheSize>1024</TileCacheSize>
     <MapDataPath>E:\MapTiles.zip</MapDataPath>
-    <initialLattitude>52.270276</initialLattitude>
-    <initialLongtitude>6.878486</initialLongtitude>
+    <InitialLattitude>52.270276</InitialLattitude>
+    <InitialLongtitude>6.878486</InitialLongtitude>
+    <InitialZoomLevel>12</InitialZoomLevel>
     <BufferOversizeTiles>2</BufferOversizeTiles>
     <TileSource>Archive</TileSource>
   </MapControlSettings>

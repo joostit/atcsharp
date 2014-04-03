@@ -353,6 +353,11 @@ namespace BrrrBayBay.AircraftTracking
         public bool? OnGround { get { return _OnGround; } set { if(value != _OnGround) { _OnGround = value; OnGroundChanged = DataVersion; } } }
 
         /// <summary>
+        /// Ident Active
+        /// </summary>
+        public bool? Ident { get; set; }
+
+        /// <summary>
         /// See interface docs.
         /// </summary>
         public long OnGroundChanged { get; set; }

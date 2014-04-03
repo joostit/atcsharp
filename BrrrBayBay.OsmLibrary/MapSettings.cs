@@ -20,10 +20,13 @@ namespace BrrrBayBay.OsmLibrary
         public TileSources TileSource { get; set; }
 
         [XmlElement]
-        public double initialLattitude { get; set; }
+        public double InitialLattitude { get; set; }
 
         [XmlElement]
-        public double initialLongtitude { get; set; }
+        public double InitialLongtitude { get; set; }
+
+        [XmlElement]
+        public int InitialZoomLevel { get; set; }
 
         [XmlElement]
         public int BufferOversizeTiles { get; set; }
@@ -33,8 +36,9 @@ namespace BrrrBayBay.OsmLibrary
         {
             TileCacheSize = 256;
             MapDataPath = @"Mapdata";
-            initialLongtitude = 6.878486;
-            initialLattitude = 52.270276;
+            InitialLongtitude = 6.878486;
+            InitialLattitude = 52.270276;
+            InitialZoomLevel = 12;
             BufferOversizeTiles = 2;
             TileSource = TileSources.Archive;
         }

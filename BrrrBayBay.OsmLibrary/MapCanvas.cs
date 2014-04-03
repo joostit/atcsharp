@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Drawing.Imaging;
 using System.Threading;
+using System.Drawing.Drawing2D;
 
 namespace BrrrBayBay.OsmLibrary
 {
@@ -18,15 +19,22 @@ namespace BrrrBayBay.OsmLibrary
         private const int zoomDebounceTime = 150;
         private int bufferOverSizeTiles = 2;
 
-        private object screenBufferLock = new object();
-        private Bitmap screenBuffer;
+        protected object screenBufferLock = new object();
+        protected Bitmap screenBuffer;
         private DateTime lastZoomEvent = DateTime.Now;
-        private bool leftMouseDown;
+        protected bool mouseDragging { get; private set; }
         private Point lastMousePoint;
         private Point pendingMouseMovePoint = new Point(0, 0);
         private TileManager tileManager;
         private MapSettings Settings;
-        private bool invalidateRequired = false;
+
+        protected TileManager Tiles
+        {
+            get
+            {
+                return tileManager;
+            }
+        }
 
         private double longtitude = 5.565330;
         [DesignerSerializationVisibilityAttribute(visibility: DesignerSerializationVisibility.Hidden)]
@@ -92,8 +100,9 @@ namespace BrrrBayBay.OsmLibrary
         public void setSettings(MapSettings settings)
         {
             this.Settings = settings;
-            Lattitude = settings.initialLattitude;
-            Longtitude = settings.initialLongtitude;
+            Lattitude = settings.InitialLattitude;
+            Longtitude = settings.InitialLongtitude;
+            ZoomLevel = settings.InitialZoomLevel;
 
             ThreadPool.QueueUserWorkItem(delegate(object na)
             {
@@ -209,7 +218,7 @@ namespace BrrrBayBay.OsmLibrary
                 {
                     pendingMouseMovePoint = new Point(0, 0);
                     lastMousePoint = e.Location;
-                    leftMouseDown = true;
+                    mouseDragging = true;
                 }
             }
             base.OnMouseDown(e);
@@ -217,9 +226,9 @@ namespace BrrrBayBay.OsmLibrary
 
         protected override void OnMouseUp(MouseEventArgs e)
         {
-            if (leftMouseDown)
+            if (mouseDragging)
             {
-                leftMouseDown = false;
+                mouseDragging = false;
                 applyMouseMove();
             }
             base.OnMouseUp(e);
@@ -227,7 +236,7 @@ namespace BrrrBayBay.OsmLibrary
 
         protected override void OnMouseMove(MouseEventArgs e)
         {
-            if (leftMouseDown)
+            if (mouseDragging)
             {
                 pendingMouseMovePoint.X += e.Location.X - lastMousePoint.X;
                 pendingMouseMovePoint.Y += e.Location.Y - lastMousePoint.Y;
@@ -265,7 +274,7 @@ namespace BrrrBayBay.OsmLibrary
 
         protected override void OnMouseLeave(EventArgs e)
         {
-            leftMouseDown = false;
+            mouseDragging = false;
         }
 
         protected override void OnInvalidated(InvalidateEventArgs e)
@@ -317,39 +326,25 @@ namespace BrrrBayBay.OsmLibrary
                 g.Clear(mapBackColor);
 
                 Point center = new Point(screenBuffer.Size.Width / 2, screenBuffer.Size.Height / 2);
-                double centerTileX = tileManager.Utils.GetTileX(Longtitude, zoomLevel);
-                double centerTileY = tileManager.Utils.GetTileY(Lattitude, zoomLevel);
 
-                int centerTileXIndex = (int)Math.Floor(centerTileX);
-                int centerTileYIndex = (int)Math.Floor(centerTileY);
+                int leftIndex = getLeftBorderTileIndex();
+                int topIndex = getTopBorderTileIndex();
+                int rightIndex = getRightBorderTileIndex();
+                int bottomIndex = getBottomBorderTileIndex();
 
-                int pixelXOffset = (int)((centerTileX - (double)centerTileXIndex) * (double)tileManager.Utils.TileSize);
-                int pixelYOffset = (int)((centerTileY - (double)centerTileYIndex) * (double)tileManager.Utils.TileSize);
-
-                int leftIndex = centerTileXIndex - (int)Math.Ceiling((double)center.X / (double)tileManager.Utils.TileSize) - bufferOverSizeTiles;
-                int topIndex = centerTileYIndex - (int)Math.Ceiling((double)center.Y / (double)tileManager.Utils.TileSize) - bufferOverSizeTiles;
-                int rightIndex = leftIndex + (int)Math.Ceiling((double)screenBuffer.Width / (double)tileManager.Utils.TileSize) + 1 + bufferOverSizeTiles;
-                int bottomIndex = topIndex + (int)Math.Ceiling((double)screenBuffer.Height / (double)tileManager.Utils.TileSize) + 1 + bufferOverSizeTiles;
-
-                int rowPos = (center.X - pixelXOffset) - ((centerTileXIndex - leftIndex) * tileManager.Utils.TileSize);
                 for (int xIndex = leftIndex; xIndex <= rightIndex; xIndex++)
                 {
-                    int colPos = (center.Y - pixelYOffset) - ((centerTileYIndex - topIndex) * tileManager.Utils.TileSize);
                     for (int yIndex = topIndex; yIndex <= bottomIndex; yIndex++)
                     {
                         Image tile = tileManager.getTile(zoomLevel, xIndex, yIndex);
                         if (tile != null)
                         {
-                            g.DrawImageUnscaled(tile, rowPos, colPos);
-                            //g.DrawString(new TileDescriptor(zoomLevel, xIndex, yIndex).ToString(), SystemFonts.DefaultFont, Brushes.Black, new PointF(rowPos, colPos));
+                            g.DrawImageUnscaled(tile, getTileXBufferPixelCoordinate(xIndex), getTileYBufferPixelCoordinate(yIndex));
                         }
-                        colPos += tileManager.Utils.TileSize;
                     }
-                    rowPos += tileManager.Utils.TileSize;
                 }
 
                 // Draw the centerPoint
-                //Point center = new Point(screenBuffer.Size.Width / 2, screenBuffer.Size.Height / 2);
                 Brush blk = Brushes.Black;
                 g.FillEllipse(blk, center.X - 5, center.Y - 5, 10, 10);
 
@@ -371,6 +366,93 @@ namespace BrrrBayBay.OsmLibrary
             }
         }
 
+
+        protected int getScreenXPixelFromLongtitude(double longtitude)
+        {
+            double tileXCoordinate = tileManager.Utils.GetTileX(longtitude, zoomLevel);
+            double centerTileX = getCenterTileX();
+            double val = ((tileXCoordinate - centerTileX) * tileManager.Utils.TileSize) + (this.Width / 2.0);
+            return (int)Math.Round(val);
+        }
+
+        protected int getScreenYPixelFromLattitude(double lattitude)
+        {
+            double tileYCoordinate = tileManager.Utils.GetTileY(lattitude, zoomLevel);
+            double centerTileY = getCenterTileY();
+            double val = ((tileYCoordinate - centerTileY) * tileManager.Utils.TileSize) + (this.Height / 2.0);
+            return (int)Math.Round(val);
+        }
+
+        protected int getBufferXPixelFromLongtitude(double longtitude)
+        {
+            double tileXCoordinate = tileManager.Utils.GetTileX(longtitude, zoomLevel);
+            double centerTileX = getCenterTileX();
+            double val = ((tileXCoordinate - centerTileX) * tileManager.Utils.TileSize) + (screenBuffer.Width / 2.0);
+            return (int)Math.Round(val);
+        }
+
+        protected int getBufferYPixelFromLattitude(double lattitude)
+        {
+            double tileYCoordinate = tileManager.Utils.GetTileY(lattitude, zoomLevel);
+            double centerTileY = getCenterTileY();
+            double val = ((tileYCoordinate - centerTileY) * tileManager.Utils.TileSize) + (screenBuffer.Height / 2.0);
+            return (int)Math.Round(val);
+        }
+
+
+        private int getTileXBufferPixelCoordinate(double tileXCoordinate)
+        {
+            Point center = new Point(screenBuffer.Size.Width / 2, screenBuffer.Size.Height / 2);
+            double centerTileX = getCenterTileX();
+            double val = ((tileXCoordinate - centerTileX) * tileManager.Utils.TileSize) + center.X;
+            return (int)Math.Round(val);
+        }
+
+
+        private int getTileYBufferPixelCoordinate(double tileYCoordinate)
+        {
+            Point center = new Point(screenBuffer.Size.Width / 2, screenBuffer.Size.Height / 2);
+            double centerTileY = getCenterTileY();
+            double val = ((tileYCoordinate - centerTileY) * tileManager.Utils.TileSize) + center.Y;
+            return (int)Math.Round(val);
+        }
+
+
+        protected double getCenterTileX()
+        {
+           return tileManager.Utils.GetTileX(Longtitude, zoomLevel);
+        }
+
+        protected double getCenterTileY()
+        {
+            return tileManager.Utils.GetTileY(Lattitude, zoomLevel);
+        }
+
+        protected int getLeftBorderTileIndex()
+        {
+            Point center = new Point(screenBuffer.Size.Width / 2, screenBuffer.Size.Height / 2);
+            int centerTileXIndex = (int)Math.Floor(getCenterTileX());
+            return centerTileXIndex - (int)Math.Ceiling((double)center.X / (double)tileManager.Utils.TileSize) - bufferOverSizeTiles;
+        }
+
+        protected int getTopBorderTileIndex()
+        {
+            Point center = new Point(screenBuffer.Size.Width / 2, screenBuffer.Size.Height / 2);
+            int centerTileYIndex = (int)Math.Floor(getCenterTileY());
+            return centerTileYIndex - (int)Math.Ceiling((double)center.Y / (double)tileManager.Utils.TileSize) - bufferOverSizeTiles;
+        }
+
+        protected int getRightBorderTileIndex()
+        {
+            int leftIndex = getLeftBorderTileIndex();
+            return leftIndex + (int)Math.Ceiling((double)screenBuffer.Width / (double)tileManager.Utils.TileSize) + 1 + bufferOverSizeTiles;
+        }
+
+        protected int getBottomBorderTileIndex()
+        {
+            int topIndex = getTopBorderTileIndex();
+            return topIndex + (int)Math.Ceiling((double)screenBuffer.Height / (double)tileManager.Utils.TileSize) + 1 + bufferOverSizeTiles;
+        }
 
         protected override void OnPaintBackground(PaintEventArgs e)
         {
@@ -395,7 +477,7 @@ namespace BrrrBayBay.OsmLibrary
                 }
             }
 
-            if (leftMouseDown)
+            if (mouseDragging)
             {
                 Pen centerLinePen = new Pen(Color.FromArgb(128, Color.Black));
                 g.DrawLine(centerLinePen, this.Width / 2, 0, this.Width / 2, this.Height);
@@ -435,9 +517,14 @@ namespace BrrrBayBay.OsmLibrary
             
             string scaleTxt = getLengthString(scaleBarUnit);
 
+            // Create a gradient path brush and draw the scale bar text
             SizeF txtSize = g.MeasureString(scaleTxt, SystemFonts.DefaultFont);
-            Brush txtBackBrush = new SolidBrush(Color.FromArgb(128, Color.White));
-            g.FillEllipse(txtBackBrush, (float) (rightPos - 3 * singleBarPixels) - 2, (barYPos + barHeight + 5) - 2, txtSize.Width + 4, txtSize.Height + 4);
+            GraphicsPath gp = new GraphicsPath();
+            gp.AddEllipse((float)(rightPos - 3 * singleBarPixels) - 2, (barYPos + barHeight + 5) - 2, txtSize.Width + 4, txtSize.Height + 4);
+            PathGradientBrush pgb = new PathGradientBrush(gp);
+            pgb.CenterColor = Color.White;
+            pgb.SurroundColors = new Color[] { Color.FromArgb(64, Color.White) };
+            g.FillEllipse(pgb, (float)(rightPos - 3 * singleBarPixels) - 2, (barYPos + barHeight + 5) - 2, txtSize.Width + 4, txtSize.Height + 4);
             g.DrawString(scaleTxt, SystemFonts.DefaultFont, blackBrush, new PointF((float)(rightPos - 3 * singleBarPixels), barYPos + barHeight + 5));
         }
 

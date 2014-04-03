@@ -114,7 +114,6 @@ namespace BrrrBayBay.AircraftTracking
             {
                 ac = collection[bsMsg.Icao24];
             }
-
             ac.CountMessagesReceived++;
 
             if (bsMsg != null)
@@ -125,6 +124,38 @@ namespace BrrrBayBay.AircraftTracking
         }
 
         private void applyBaseStationMessageToAircraft(Aircraft ac, BaseStationMessage bsMsg)
+        {
+            switch (bsMsg.MessageType)
+            {
+                case BaseStationMessageType.Unknown:
+                    break;
+
+                case BaseStationMessageType.Transmission:
+                    processBaseStationTransmissionMessage(ac, bsMsg);
+                    break;
+
+                case BaseStationMessageType.StatusChange:
+
+                    break;
+
+                case BaseStationMessageType.NewAircraft:
+                    break;
+
+                case BaseStationMessageType.NewIdentifier:
+                    break;
+
+                case BaseStationMessageType.UserClicked:
+                    break;
+
+                case BaseStationMessageType.UserDoubleClicked:
+                    break;
+
+                default:
+                    break;
+            }
+        }
+
+        private void processBaseStationTransmissionMessage(Aircraft ac, BaseStationMessage bsMsg)
         {
             switch (bsMsg.TransmissionType)
             {
@@ -144,6 +175,9 @@ namespace BrrrBayBay.AircraftTracking
                     ac.BarometricAltitude = bsMsg.Altitude;
                     ac.Longitude = bsMsg.Longitude;
                     ac.Latitude = bsMsg.Latitude;
+                    ac.Emergency = bsMsg.Emergency;
+                    ac.Ident = bsMsg.IdentActive;
+                    ac.OnGround = bsMsg.OnGround;
                     break;
 
                 case BaseStationTransmissionType.AirborneVelocity:
@@ -171,7 +205,6 @@ namespace BrrrBayBay.AircraftTracking
                 default:
                     break;
             }
-
         }
 
         private void raiseAircraftAdded(string icao24)

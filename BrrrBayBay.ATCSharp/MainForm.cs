@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using BrrrBayBay.ATCSharp.Common;
 
 namespace BrrrBayBay.ATCSharp
 {
@@ -24,10 +25,13 @@ namespace BrrrBayBay.ATCSharp
         public MainForm()
         {
             InitializeComponent();
+            this.DoubleBuffered = true;
+            this.SetStyle(ControlStyles.OptimizedDoubleBuffer, true);
             Settings = loadSettings();
             map.setSettings(Settings.MapControlSettings);
             updateTimer.Tick += updateTimer_Tick;
             updateTimer.Interval = updateInterval;
+            aircraftListView.SetDoubleBuffered(true);
         }
 
         void updateTimer_Tick(object sender, EventArgs e)
@@ -54,8 +58,11 @@ namespace BrrrBayBay.ATCSharp
                     lvi.SubItems.Add("");
                     updateListViewItem(lvi, ac);
                     aircraftListView.Items.Add(lvi);
+
+                    map.addAircraft(ac);
                 }
             }
+            map.updateAircraft();
         }
 
         private void MainForm_Load(object sender, EventArgs e)
@@ -81,6 +88,7 @@ namespace BrrrBayBay.ATCSharp
             this.Invoke(new MethodInvoker(delegate()
             {
                 aircraftListView.Items.RemoveByKey(e.ICAO24);
+                map.removeAircraft(e.ICAO24);
             }));
         }
 
