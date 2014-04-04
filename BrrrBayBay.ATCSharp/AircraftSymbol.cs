@@ -12,6 +12,8 @@ namespace BrrrBayBay.ATCSharp
 
         public Aircraft Aircraft { get; set; }
 
+        public Boolean IsSelected { get; set; }
+
         public AircraftSymbol()
         {
 

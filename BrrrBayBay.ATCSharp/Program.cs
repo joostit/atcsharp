@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -11,14 +12,23 @@ namespace BrrrBayBay.ATCSharp
     {
         public static Boolean RestartAfterClose { get; set; }
 
+        public const String SettingsFile = "ATCSharpSettings.xml";
+
         /// <summary>
         /// The main entry point for the application.
         /// </summary>
         [STAThread]
         static void Main()
         {
-            
 
+#if(DEBUG)
+            if (File.Exists(SettingsFile))
+            {
+                File.Delete(SettingsFile);
+            }
+#endif
+            
+            
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 

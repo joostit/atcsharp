@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BrrrBayBay.ATCSharp.Settings;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,7 +11,7 @@ using System.Windows.Forms;
 
 namespace BrrrBayBay.ATCSharp
 {
-    public partial class SettingsForm : Form
+    public partial class SystemSettingsForm : Form
     {
 
         private ATCSharpSettings settings;
@@ -18,11 +19,10 @@ namespace BrrrBayBay.ATCSharp
 
         public string SettingsFile { get; set; }
 
-        public SettingsForm()
+        public SystemSettingsForm()
         {
             InitializeComponent();
         }
-
 
 
         private void SettingsForm_Load(object sender, EventArgs e)

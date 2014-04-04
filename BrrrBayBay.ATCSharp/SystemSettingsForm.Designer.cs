@@ -1,6 +1,6 @@
 ﻿namespace BrrrBayBay.ATCSharp
 {
-    partial class SettingsForm
+    partial class SystemSettingsForm
     {
         /// <summary>
         /// Required designer variable.
@@ -32,6 +32,7 @@
             this.selectorBox = new System.Windows.Forms.ComboBox();
             this.grid = new System.Windows.Forms.PropertyGrid();
             this.cancelButton = new System.Windows.Forms.Button();
+            this.label1 = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // okButton
@@ -51,9 +52,9 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.selectorBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.selectorBox.FormattingEnabled = true;
-            this.selectorBox.Location = new System.Drawing.Point(12, 12);
+            this.selectorBox.Location = new System.Drawing.Point(70, 12);
             this.selectorBox.Name = "selectorBox";
-            this.selectorBox.Size = new System.Drawing.Size(425, 21);
+            this.selectorBox.Size = new System.Drawing.Size(367, 21);
             this.selectorBox.TabIndex = 1;
             this.selectorBox.SelectedIndexChanged += new System.EventHandler(this.selectorBox_SelectedIndexChanged);
             // 
@@ -80,20 +81,31 @@
             this.cancelButton.UseVisualStyleBackColor = true;
             this.cancelButton.Click += new System.EventHandler(this.cancelButton_Click);
             // 
-            // SettingsForm
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(12, 15);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(52, 13);
+            this.label1.TabIndex = 4;
+            this.label1.Text = "Category:";
+            // 
+            // SystemSettingsForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(450, 389);
+            this.Controls.Add(this.label1);
             this.Controls.Add(this.cancelButton);
             this.Controls.Add(this.grid);
             this.Controls.Add(this.selectorBox);
             this.Controls.Add(this.okButton);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            this.Name = "SettingsForm";
-            this.Text = "SettingsForm";
+            this.Name = "SystemSettingsForm";
+            this.Text = "System settings";
             this.Load += new System.EventHandler(this.SettingsForm_Load);
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -103,5 +115,6 @@
         private System.Windows.Forms.ComboBox selectorBox;
         private System.Windows.Forms.PropertyGrid grid;
         private System.Windows.Forms.Button cancelButton;
+        private System.Windows.Forms.Label label1;
     }
 }

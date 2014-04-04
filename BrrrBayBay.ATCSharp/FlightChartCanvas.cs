@@ -1,4 +1,5 @@
 ﻿using BrrrBayBay.AircraftTracking;
+using BrrrBayBay.ATCSharp.Settings;
 using BrrrBayBay.OsmLibrary;
 using System;
 using System.Collections.Generic;
@@ -6,16 +7,67 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace BrrrBayBay.ATCSharp
 {
     public class FlightChartCanvas : MapCanvas
     {
         private object aircraftListLock = new object();
-
         private const double RAD = Math.PI / 180.0;
-
         private Dictionary<string, AircraftSymbol> aircraftList = new Dictionary<string, AircraftSymbol>();
+        private Color SymbolForeColor = Color.Black;
+        private Color SymbolDimForeColor = Color.Black;
+        private Color SymbolForeBackColor = Color.FromArgb(150, Color.White);
+        private Font smallFont = new Font("Courier New", 8f);
+        private Font verrSmallFont = new Font(SystemFonts.DefaultFont.FontFamily, 7);
+
+        public RuntimeSettings RuntimeConfig { get; set; }
+
+        public FlightChartCanvas()
+        {
+            this.BackColor = Color.Black;
+        }
+
+        public void ApplyPlotSettings()
+        {
+            switch (RuntimeConfig.PlotSettings.PlotType)
+            {
+                case AircraftPlotTypes.Map:
+                    applyMapPlotSettings();
+                    break;
+                case AircraftPlotTypes.Radar:
+                    applyRadarPlotSettings();
+                    break;
+                default:
+                    break;
+            }
+
+            this.Refresh();
+        }
+
+
+        private void applyMapPlotSettings()
+        {
+            base.MapEnabled = true;
+            base.MouseMapDraggingEnabled = true;
+            SymbolForeColor = Color.Black;
+            SymbolForeBackColor = Color.FromArgb(150, Color.White);
+            SymbolDimForeColor = ControlPaint.DarkDark(Color.DarkGray);
+
+            base.triggerAsyncRedraw();
+            this.Invalidate();
+        }
+
+        private void applyRadarPlotSettings()
+        {
+            base.MapEnabled = false;
+            base.MouseMapDraggingEnabled = false;
+            SymbolForeColor = Color.Lime;
+            SymbolForeBackColor = Color.FromArgb(150, Color.Lime);
+            SymbolDimForeColor = Color.FromArgb(150, Color.Lime);
+        }
+
 
         public void removeAircraft(string icao24)
         {
@@ -33,22 +85,59 @@ namespace BrrrBayBay.ATCSharp
             }
         }
 
+        public void deselectAllAircraft()
+        {
+            lock (aircraftListLock)
+            {
+                foreach (AircraftSymbol sb in aircraftList.Values)
+                {
+                    sb.IsSelected = false;
+                }
+            }
+        }
+
+        public void selectSingleAircraft(string icao24)
+        {
+            lock (aircraftListLock)
+            {
+                foreach (AircraftSymbol sb in aircraftList.Values)
+                {
+                    sb.IsSelected = (sb.Aircraft.Icao24 == icao24);
+                }
+            }
+        }
+
         protected override void OnPaint(System.Windows.Forms.PaintEventArgs e)
         {
-            base.OnPaint(e);
             Graphics g = e.Graphics;
 
-            if (!mouseDragging)
+            // For the visual studio designer
+            if (RuntimeConfig == null)
+            {
+                e.Graphics.Clear(Color.LightBlue);
+                e.Graphics.DrawString("Flight chart canvas designer mode", SystemFonts.DefaultFont, Brushes.Black, new PointF(20, 20));
+                return;
+            }
+            
+            // Only if we're in Map mode, we let the mapCanvas to the plotting
+            if (RuntimeConfig.PlotSettings.PlotType == AircraftPlotTypes.Map)
+            {
+                base.OnPaint(e);
+            }
+            else
+            {
+                g.Clear(BackColor);
+                drawCrosshairAndScale(g);
+            }
+
+
+            if (!base.mouseIsDragging)
             {
                 List<AircraftSymbol> aircraftsToDraw = getAircraftsWithinView();
-                Brush red = Brushes.Red;
-                Brush blk = Brushes.Black;
-
                 foreach (AircraftSymbol ac in aircraftsToDraw)
                 {
                     int x = getScreenXPixelFromLongtitude(ac.Aircraft.Longitude.Value);
                     int y = getScreenYPixelFromLattitude(ac.Aircraft.Latitude.Value);
-
                     drawAircraft(g, ac);
                 }
             }
@@ -58,11 +147,13 @@ namespace BrrrBayBay.ATCSharp
 
         private void drawAircraft(Graphics g, AircraftSymbol ac)
         {
-            Brush white = new SolidBrush(Color.FromArgb(150, Color.White));
-            Brush blk = Brushes.Black;
-            Pen thinBlackPen = new Pen(Color.Black, 1);
-            Pen thickBlackPen = new Pen(Color.Black, 2);
-            Pen WhithePen = new Pen(Color.FromArgb(180, Color.White), 5);
+            Brush foreBackBrush = new SolidBrush(SymbolForeBackColor);
+            Brush dimBrush = new SolidBrush(SymbolDimForeColor);
+            Brush foreBrush = new SolidBrush(SymbolForeColor);
+            Pen thinForePen = new Pen(SymbolForeColor, 1);
+            Pen thinDimPen = new Pen(SymbolDimForeColor);
+            Pen thickForePen = new Pen(SymbolForeColor, 2);
+            Pen foreBackPenPen = new Pen(SymbolForeBackColor, 3);
             double heading = 0;
             g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
@@ -72,26 +163,82 @@ namespace BrrrBayBay.ATCSharp
             int y = getScreenYPixelFromLattitude(ac.Aircraft.Latitude.Value);
 
             // Aircraft backgrond dot
-            g.FillEllipse(white, x - 7, y - 7, 14, 14);
+            g.FillEllipse(foreBackBrush, x - 6, y - 6, 12, 12);
 
             // Heading indicator line
             if (ac.Aircraft.Track != null)
             {
                 heading = ac.Aircraft.Track.Value;
-                g.DrawLine(WhithePen, x, y, x + (int)(Math.Sin(heading * RAD) * 22.0), y - (int)(Math.Cos(heading * RAD) * 22.0));
-                g.DrawLine(thickBlackPen, x, y, x + (int)(Math.Sin(heading * RAD) * 20.0), y - (int)(Math.Cos(heading * RAD) * 20.0));
-                g.DrawLine(thinBlackPen, x, y, x + (int)(Math.Sin(heading * RAD) * 22.0), y - (int)(Math.Cos(heading * RAD) * 22.0));
+                g.DrawLine(foreBackPenPen, x, y, x + (int)(Math.Sin(heading * RAD) * 22.0), y - (int)(Math.Cos(heading * RAD) * 22.0));
+                g.DrawLine(thickForePen, x, y, x + (int)(Math.Sin(heading * RAD) * 20.0), y - (int)(Math.Cos(heading * RAD) * 20.0));
+                g.DrawLine(thinForePen, x, y, x + (int)(Math.Sin(heading * RAD) * 22.0), y - (int)(Math.Cos(heading * RAD) * 22.0));
             }
 
-            
-            g.FillEllipse(blk, x - 5, y - 5, 10, 10);
+            g.FillEllipse(foreBrush, x - 4, y - 4, 8, 8);
 
             string id = ac.Aircraft.Icao24;
-            if (ac.Aircraft.Callsign != null)
+            string spd = "";
+            string alt = "";
+            string vRate = "";
+
+
+            if (ac.Aircraft.Callsign != null) id = ac.Aircraft.Callsign;
+            if (ac.Aircraft.GroundSpeed != null) spd = Math.Round(ac.Aircraft.GroundSpeed.Value).ToString();
+            if (ac.Aircraft.VerticalRate != null)
             {
-                id = ac.Aircraft.Callsign;
+                if (ac.Aircraft.VerticalRate == 0)
+                {
+                    vRate = "";
+                }
+                else
+                {
+                    vRate = (ac.Aircraft.VerticalRate.Value > 0) ? "+" + ac.Aircraft.VerticalRate.Value.ToString() : ac.Aircraft.VerticalRate.Value.ToString();
+                }
             }
-            g.DrawString(id, SystemFonts.DefaultFont, blk, new PointF(x, y + 20));
+            if (ac.Aircraft.BarometricAltitude != null) alt = Math.Round((double)ac.Aircraft.BarometricAltitude.Value).ToString() + " " + vRate;
+
+            SizeF stringSize = g.MeasureString(id, smallFont);
+
+            g.DrawLine(thinDimPen, x, y, x + 5, y + 20);
+            g.DrawString(id, smallFont, foreBrush, new PointF(x + 5, y + 20));
+            g.DrawString(spd, smallFont, dimBrush, new PointF(x + 5, y + 20 + stringSize.Height));
+            g.DrawString(alt, smallFont, dimBrush, new PointF(x + 5, y + 20 + (stringSize.Height * 2)));
+
+        }
+
+
+        private void drawCrosshairAndScale(Graphics g)
+        {
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+            Point center = new Point((int)Math.Round(this.Width / 2.0), (int)Math.Round(this.Height / 2.0));
+            Pen crosshairPen = new Pen(SymbolForeBackColor, 1);
+            Brush txtBrush = new SolidBrush(SymbolForeBackColor);
+
+            // Get the appropriate scale circle sizes
+            int smallestDistance = this.Width < this.Height ? this.Width : this.Height;
+            double preferredRegionPixels = (smallestDistance / 2.0) / 3.0;
+            double preferredMeters = base.getMetersFromPixels(preferredRegionPixels);
+            double realMeters = base.getSuitableUnitLength(preferredMeters);
+            
+            // Draw circles
+            drawScaleCircle(g, crosshairPen, txtBrush, realMeters);
+            drawScaleCircle(g, crosshairPen, txtBrush, realMeters * 2);
+            drawScaleCircle(g, crosshairPen, txtBrush, realMeters * 4);
+            drawScaleCircle(g, crosshairPen, txtBrush, realMeters * 8);
+            drawScaleCircle(g, crosshairPen, txtBrush, realMeters * 16);
+
+            // Draw crosshair
+            g.DrawLine(crosshairPen, center.X, 0, center.X, this.Height);
+            g.DrawLine(crosshairPen, 0, center.Y, this.Width, center.Y);
+        }
+
+
+        private void drawScaleCircle(Graphics g, Pen linePen, Brush txtBrush, double meters)
+        {
+            Point center = new Point((int)Math.Round(this.Width / 2.0), (int)Math.Round(this.Height / 2.0));
+            int pixels = (int)Math.Round(base.getPixelsFromMeters(meters));
+            g.DrawEllipse(linePen, center.X - pixels, center.Y - pixels, pixels * 2, pixels * 2);
+            g.DrawString(base.getLengthString((int)Math.Round(meters)), verrSmallFont, txtBrush, center.X, center.Y - pixels);
         }
 
         private List<AircraftSymbol> getAircraftsWithinView()
@@ -127,11 +274,9 @@ namespace BrrrBayBay.ATCSharp
             return list;
         }
 
-
-
         public void updateAircraft()
         {
-            if (!mouseDragging)
+            if (!mouseIsDragging)
             {
                 this.Invalidate();
             }

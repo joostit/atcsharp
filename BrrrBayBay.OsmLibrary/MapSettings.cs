@@ -64,7 +64,7 @@ namespace BrrrBayBay.OsmLibrary
         public MapSettings()
         {
             TileCacheSize = 512;
-            MapDataPath = @"MapTiles.zip";
+            MapDataPath = @"E:\MapTiles.zip";
             InitialLongtitude = 6.878486;
             InitialLattitude = 52.270276;
             InitialZoomLevel = 12;

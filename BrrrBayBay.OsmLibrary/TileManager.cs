@@ -148,6 +148,7 @@ namespace BrrrBayBay.OsmLibrary
         public bool isValidZoom(int zoomLevel)
         {
             string levelDir;
+
             switch (Settings.TileSource)
             {
                 case TileSources.Files:
@@ -155,6 +156,10 @@ namespace BrrrBayBay.OsmLibrary
                     return Directory.Exists(levelDir);
 
                 case TileSources.Archive:
+                    if (tilesArchive == null)
+                    {
+                        return ((zoomLevel < 16) && (zoomLevel > 3));
+                    }
                     levelDir = zoomLevel.ToString() + "/";
                     var ze = tilesArchive.GetEntry(levelDir);
                     return ze != null;

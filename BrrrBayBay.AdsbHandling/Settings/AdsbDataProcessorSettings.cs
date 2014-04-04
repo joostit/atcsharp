@@ -30,7 +30,7 @@ namespace BrrrBayBay.AdsbHandling.Settings
         {
             DataSource = new AdsbDataSources();
             NetworkSettings = new NetworkListenerSettings();
-            DataSource = AdsbDataSources.InternalReceiver;
+            DataSource = AdsbDataSources.BeastOverTcp;
             InternalReceiverSettings = new USBAdsbReceiverSettings();
         }
 

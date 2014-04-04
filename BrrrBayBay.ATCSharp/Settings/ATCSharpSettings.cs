@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Serialization;
 
-namespace BrrrBayBay.ATCSharp
+namespace BrrrBayBay.ATCSharp.Settings
 {
 
     [XmlRoot]
@@ -20,10 +20,14 @@ namespace BrrrBayBay.ATCSharp
         [XmlElement]
         public AircraftTrackingSettings TrackingSettings { get; set; }
 
+        [XmlElement]
+        public RuntimeSettings RuntimeSettings { get; set; }
+
         public ATCSharpSettings()
         {
             MapControlSettings = new MapSettings();
             TrackingSettings = new AircraftTrackingSettings();
+            RuntimeSettings = new RuntimeSettings();
         }
 
     }

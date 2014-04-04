@@ -22,14 +22,17 @@ namespace BrrrBayBay.OsmLibrary
         protected object screenBufferLock = new object();
         protected Bitmap screenBuffer;
         private DateTime lastZoomEvent = DateTime.Now;
-        protected bool mouseDragging { get; private set; }
+        protected bool mouseIsDragging { get; private set; }
         private Point lastMousePoint;
         private Point pendingMouseMovePoint = new Point(0, 0);
         private TileManager tileManager;
         private MapSettings Settings;
         private volatile Boolean isRedrawing = false;
+        public bool DrawScaleBar { get; set; }
+        protected bool MouseMapDraggingEnabled { get; set; }
+        private bool mapAvailable = false;
 
-        protected bool UseMouseMapDragging { get; set; }
+        public bool MapEnabled { get; set; }
 
         protected TileManager Tiles
         {
@@ -96,7 +99,9 @@ namespace BrrrBayBay.OsmLibrary
             this.DoubleBuffered = true;
             this.SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint, true);
 
-            UseMouseMapDragging = true;
+            MapEnabled = true;
+            MouseMapDraggingEnabled = true;
+            DrawScaleBar = true;
 
             screenBuffer = new Bitmap(1, 1);
             initScreenBuffer(false);
@@ -113,8 +118,16 @@ namespace BrrrBayBay.OsmLibrary
 
             ThreadPool.QueueUserWorkItem(delegate(object na)
             {
-                tileManager = new TileManager(settings);
-                tileManager.initialize();
+                try
+                {
+                    tileManager = new TileManager(settings);
+                    tileManager.initialize();
+                    mapAvailable = true;
+                }
+                catch
+                {
+                    mapAvailable = false;
+                }
 
                 initScreenBuffer(true, alsoRedrawTiles: false);
                 triggerAsyncRedraw();
@@ -217,13 +230,13 @@ namespace BrrrBayBay.OsmLibrary
         {
             if (Settings != null)
             {
-                if (UseMouseMapDragging)
+                if (MouseMapDraggingEnabled)
                 {
                     if (e.Button == System.Windows.Forms.MouseButtons.Left)
                     {
                         pendingMouseMovePoint = new Point(0, 0);
                         lastMousePoint = e.Location;
-                        mouseDragging = true;
+                        mouseIsDragging = true;
                     }
                 }
             }
@@ -232,12 +245,12 @@ namespace BrrrBayBay.OsmLibrary
 
         protected override void OnMouseUp(MouseEventArgs e)
         {
-            if (UseMouseMapDragging)
+            if (MouseMapDraggingEnabled)
             {
-                if (mouseDragging)
+                if (mouseIsDragging)
                 {
                     applyMouseMove();
-                    mouseDragging = false;
+                    mouseIsDragging = false;
                 }
             }
             base.OnMouseUp(e);
@@ -245,9 +258,9 @@ namespace BrrrBayBay.OsmLibrary
 
         protected override void OnMouseMove(MouseEventArgs e)
         {
-            if (UseMouseMapDragging)
+            if (MouseMapDraggingEnabled)
             {
-                if (mouseDragging)
+                if (mouseIsDragging)
                 {
                     pendingMouseMovePoint.X += e.Location.X - lastMousePoint.X;
                     pendingMouseMovePoint.Y += e.Location.Y - lastMousePoint.Y;
@@ -288,7 +301,7 @@ namespace BrrrBayBay.OsmLibrary
 
         protected override void OnMouseLeave(EventArgs e)
         {
-            mouseDragging = false;
+            mouseIsDragging = false;
         }
 
         protected override void OnInvalidated(InvalidateEventArgs e)
@@ -296,7 +309,7 @@ namespace BrrrBayBay.OsmLibrary
             base.OnInvalidated(e);
         }
 
-        private void triggerAsyncRedraw()
+        protected void triggerAsyncRedraw()
         {
             isRedrawing = true;
             ThreadPool.QueueUserWorkItem(redrawTiles, true);
@@ -340,34 +353,37 @@ namespace BrrrBayBay.OsmLibrary
                 setFastBlitting(g);
                 g.Clear(mapBackColor);
 
-                Point center = new Point(screenBuffer.Size.Width / 2, screenBuffer.Size.Height / 2);
-
-                int leftIndex = getLeftBorderTileIndex();
-                int topIndex = getTopBorderTileIndex();
-                int rightIndex = getRightBorderTileIndex();
-                int bottomIndex = getBottomBorderTileIndex();
-
-                for (int xIndex = leftIndex; xIndex <= rightIndex; xIndex++)
+                if (MapEnabled && mapAvailable)
                 {
-                    for (int yIndex = topIndex; yIndex <= bottomIndex; yIndex++)
+                    Point center = new Point(screenBuffer.Size.Width / 2, screenBuffer.Size.Height / 2);
+
+                    int leftIndex = getLeftBorderTileIndex();
+                    int topIndex = getTopBorderTileIndex();
+                    int rightIndex = getRightBorderTileIndex();
+                    int bottomIndex = getBottomBorderTileIndex();
+
+                    for (int xIndex = leftIndex; xIndex <= rightIndex; xIndex++)
                     {
-                        Image tile = tileManager.getTile(zoomLevel, xIndex, yIndex);
-                        if (tile != null)
+                        for (int yIndex = topIndex; yIndex <= bottomIndex; yIndex++)
                         {
-                            g.DrawImageUnscaled(tile, getTileXBufferPixelCoordinate(xIndex), getTileYBufferPixelCoordinate(yIndex));
+                            Image tile = tileManager.getTile(zoomLevel, xIndex, yIndex);
+                            if (tile != null)
+                            {
+                                g.DrawImageUnscaled(tile, getTileXBufferPixelCoordinate(xIndex), getTileYBufferPixelCoordinate(yIndex));
+                            }
                         }
                     }
+
+                    // crosshair
+                    int crossOuterWidth = 15;
+                    int crossInnerWidth = 5;
+                    Pen thinBlack = new Pen(Color.Black);
+                    g.DrawLine(thinBlack, center.X, center.Y - crossOuterWidth, center.X, center.Y - crossInnerWidth);
+                    g.DrawLine(thinBlack, center.X, center.Y + crossOuterWidth, center.X, center.Y + crossInnerWidth);
+
+                    g.DrawLine(thinBlack, center.X - crossOuterWidth, center.Y, center.X - crossInnerWidth, center.Y);
+                    g.DrawLine(thinBlack, center.X + crossOuterWidth, center.Y, center.X + crossInnerWidth, center.Y);
                 }
-
-                // crosshair
-                int crossOuterWidth = 15;
-                int crossInnerWidth = 5;
-                Pen thinBlack = new Pen(Color.Black);
-                g.DrawLine(thinBlack, center.X, center.Y - crossOuterWidth, center.X, center.Y - crossInnerWidth);
-                g.DrawLine(thinBlack, center.X, center.Y + crossOuterWidth, center.X, center.Y + crossInnerWidth);
-
-                g.DrawLine(thinBlack, center.X - crossOuterWidth, center.Y, center.X - crossInnerWidth, center.Y);
-                g.DrawLine(thinBlack, center.X + crossOuterWidth, center.Y, center.X + crossInnerWidth, center.Y);
 
                 isRedrawing = false;
                 pendingMouseMovePoint = new Point(0, 0);
@@ -388,7 +404,6 @@ namespace BrrrBayBay.OsmLibrary
                 }
             }
         }
-
 
         protected int getScreenXPixelFromLongtitude(double longtitude)
         {
@@ -503,14 +518,12 @@ namespace BrrrBayBay.OsmLibrary
             g.SmoothingMode = SmoothingMode.HighQuality;
             g.InterpolationMode = InterpolationMode.HighQualityBicubic;
 
-            if (mouseDragging)
+            if (mouseIsDragging)
             {
                 Pen centerLinePen = new Pen(Color.FromArgb(128, Color.Black));
                 g.DrawLine(centerLinePen, this.Width / 2, 0, this.Width / 2, this.Height);
                 g.DrawLine(centerLinePen, 0, this.Height / 2, this.Width, this.Height / 2);
             }
-
-            
 
             if (isRedrawing)
             {
@@ -526,7 +539,10 @@ namespace BrrrBayBay.OsmLibrary
             {
                 if (Settings != null)
                 {
-                    drawScaleBar(g);
+                    if (DrawScaleBar)
+                    {
+                        drawScaleBar(g);
+                    }
                 }
             }
         }
@@ -534,9 +550,6 @@ namespace BrrrBayBay.OsmLibrary
         private void drawScaleBar(Graphics g)
         {
             int barHeight = 5;
-            // resolution in meters per pixel
-            double resolution = 156543.034 * Math.Cos(Lattitude * (Math.PI / 180)) / Math.Pow(2, ZoomLevel);
-            double pxPerKm = (1.0 / resolution) * 1000;
 
             Pen blackPen = new Pen(Color.Black);
             Brush whiteBrush = Brushes.White;
@@ -547,9 +560,9 @@ namespace BrrrBayBay.OsmLibrary
             int barYPos = (int)(this.Height - 40);
             int regionPxLength = rightPos - leftPos;
 
-            int regionLengthM = (int) Math.Round( resolution * regionPxLength);
-            int scaleBarUnit = determineScaleBarUnitLength((int)Math.Round(regionLengthM / 3.0));
-            double singleBarPixels = scaleBarUnit / resolution;
+            int regionLengthM =(int) getMetersFromPixels( regionPxLength);
+            int scaleBarUnit = getSuitableUnitLength((int)Math.Round(regionLengthM / 3.0));
+            double singleBarPixels = getPixelsFromMeters(scaleBarUnit);
 
             g.FillRectangle(whiteBrush, (float)(rightPos - 2 * singleBarPixels), barYPos, (float)singleBarPixels, barHeight);
             g.FillRectangle(blackBrush, (float)(rightPos - 3 * singleBarPixels), barYPos, (float)singleBarPixels, barHeight);
@@ -570,14 +583,31 @@ namespace BrrrBayBay.OsmLibrary
         }
 
 
-        private string getLengthString(int lengthM)
+        protected double getMetersFromPixels(double pixels)
+        {
+            double resolution = 156543.034 * Math.Cos(Lattitude * (Math.PI / 180)) / Math.Pow(2, ZoomLevel);
+            return resolution * pixels;
+        }
+
+        protected double getPixelsFromMeters(double meters)
+        {
+            double resolution = 156543.034 * Math.Cos(Lattitude * (Math.PI / 180)) / Math.Pow(2, ZoomLevel);
+            return meters / resolution;
+        }
+
+        protected string getLengthString(int lengthM)
         {
             double km = lengthM / 1000.0;
             if (km >= 1) return km.ToString() + " km";
             else return lengthM + " m";
         }
 
-        private int determineScaleBarUnitLength(int regionM)
+        /// <summary>
+        /// Determines a suitable scale for the selected distance in meters
+        /// </summary>
+        /// <param name="regionM"></param>
+        /// <returns></returns>
+        protected int getSuitableUnitLength(double regionM)
         {
             if (regionM > 10000000) return 10000000;    // 10000 km
             if (regionM > 5000000) return 5000000;      // 5000 km
@@ -604,5 +634,6 @@ namespace BrrrBayBay.OsmLibrary
                 PropertyChanged.Invoke(this, new PropertyChangedEventArgs(propertyName));
             }
         }
+
     }
 }

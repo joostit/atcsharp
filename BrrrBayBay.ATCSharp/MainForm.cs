@@ -11,12 +11,12 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using BrrrBayBay.ATCSharp.Common;
+using BrrrBayBay.ATCSharp.Settings;
 
 namespace BrrrBayBay.ATCSharp
 {
     public partial class MainForm : Form
     {
-        private const string settingsFile = "ATCSharpSettings.xml";
         private ATCSharpSettings Settings;
         private AircraftTracker tracker;
         private System.Windows.Forms.Timer updateTimer = new System.Windows.Forms.Timer();
@@ -28,7 +28,8 @@ namespace BrrrBayBay.ATCSharp
             this.DoubleBuffered = true;
             this.SetStyle(ControlStyles.OptimizedDoubleBuffer, true);
             Settings = loadSettings();
-            map.setSettings(Settings.MapControlSettings);
+            plot.setSettings(Settings.MapControlSettings);
+            plot.RuntimeConfig = Settings.RuntimeSettings;
             updateTimer.Tick += updateTimer_Tick;
             updateTimer.Interval = updateInterval;
             aircraftListView.SetDoubleBuffered(true);
@@ -59,10 +60,10 @@ namespace BrrrBayBay.ATCSharp
                     updateListViewItem(lvi, ac);
                     aircraftListView.Items.Add(lvi);
 
-                    map.addAircraft(ac);
+                    plot.addAircraft(ac);
                 }
             }
-            map.updateAircraft();
+            plot.updateAircraft();
         }
 
         private void MainForm_Load(object sender, EventArgs e)
@@ -70,6 +71,9 @@ namespace BrrrBayBay.ATCSharp
             initControls();
             ThreadPool.QueueUserWorkItem(initTracking);
             updateTimer.Start();
+
+            if (Settings.RuntimeSettings.PlotSettings.PlotType == AircraftPlotTypes.Map) mapViewButton.Checked = true;
+            else radarViewButton.Checked = true;
         }
 
 
@@ -88,7 +92,7 @@ namespace BrrrBayBay.ATCSharp
             this.Invoke(new MethodInvoker(delegate()
             {
                 aircraftListView.Items.RemoveByKey(e.ICAO24);
-                map.removeAircraft(e.ICAO24);
+                plot.removeAircraft(e.ICAO24);
             }));
         }
 
@@ -109,25 +113,25 @@ namespace BrrrBayBay.ATCSharp
 
         private void initControls()
         {
-            longtitudeBox.DataBindings.Add(new Binding("Text", map, "Longtitude"));
-            LattitudeBox.DataBindings.Add(new Binding("Text", map, "Lattitude"));
-            zoomLevelBox.DataBindings.Add(new Binding("Text", map, "ZoomLevel"));
+            longtitudeBox.DataBindings.Add(new Binding("Text", plot, "Longtitude"));
+            LattitudeBox.DataBindings.Add(new Binding("Text", plot, "Lattitude"));
+            zoomLevelBox.DataBindings.Add(new Binding("Text", plot, "ZoomLevel"));
         }
 
 
         private ATCSharpSettings loadSettings()
         {
             ATCSharpSettings retVal = new ATCSharpSettings();
-            if (File.Exists(settingsFile))
+            if (File.Exists(Program.SettingsFile))
             {
-                retVal = ATCSharpSettings.Load(settingsFile);
+                retVal = ATCSharpSettings.Load(Program.SettingsFile);
             }
             else
             {
                 retVal = new ATCSharpSettings();
                 try
                 {
-                    retVal.SaveToFile(settingsFile);
+                    retVal.SaveToFile(Program.SettingsFile);
                 }
                 catch { }
             }
@@ -141,8 +145,9 @@ namespace BrrrBayBay.ATCSharp
 
         private void systemToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            SettingsForm frm = new SettingsForm();
-            frm.SettingsFile = settingsFile;
+            Settings.SaveToFile(Program.SettingsFile);
+            SystemSettingsForm frm = new SystemSettingsForm();
+            frm.SettingsFile = Program.SettingsFile;
             DialogResult res = frm.ShowDialog(this);
             frm.Dispose();
             if (res == System.Windows.Forms.DialogResult.OK)
@@ -157,6 +162,39 @@ namespace BrrrBayBay.ATCSharp
         {
             updateTimer.Dispose();
             tracker.Dispose();
+        }
+
+        private void radarViewButton_CheckedChanged(object sender, EventArgs e)
+        {
+            if (radarViewButton.Checked)
+            {
+                Settings.RuntimeSettings.PlotSettings.PlotType = AircraftPlotTypes.Radar;
+                plot.ApplyPlotSettings();
+            }
+        }
+
+        private void mapViewButton_CheckedChanged(object sender, EventArgs e)
+        {
+            if (mapViewButton.Checked)
+            {
+                Settings.RuntimeSettings.PlotSettings.PlotType = AircraftPlotTypes.Map;
+                plot.ApplyPlotSettings();
+            }  
+        }
+
+        private void aircraftListView_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (aircraftListView.SelectedItems.Count == 0)
+            {
+                plot.deselectAllAircraft();
+            }
+            else
+            {
+                if (aircraftListView.SelectedItems.Count == 0)
+                {
+                    plot.selectSingleAircraft(aircraftListView.SelectedItems[0].Name);
+                }
+            }
         }
 
         

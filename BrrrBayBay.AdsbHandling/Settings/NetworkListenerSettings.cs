@@ -28,7 +28,7 @@ namespace BrrrBayBay.AdsbHandling.Settings
         public NetworkListenerSettings()
         {
             ServerPort = 30002;
-            ServerIP = "127.0.0.1";
+            ServerIP = "192.168.2.150";
         }
 
         public override string ToString()
