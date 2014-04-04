@@ -12,11 +12,11 @@ namespace BrrrBayBay.AircraftTracking
     public class AircraftTrackingSettings
     {
         [XmlElement]
-        public AdsbMessageReceiverSettings AdsbReceiverSettings { get; set; }
+        public AdsbDataProcessorSettings AdsbReceiverSettings { get; set; }
 
         public AircraftTrackingSettings()
         {
-            AdsbReceiverSettings = new AdsbMessageReceiverSettings();
+            AdsbReceiverSettings = new AdsbDataProcessorSettings();
         }
     }
 }

@@ -16,8 +16,8 @@ namespace BrrrBayBay.AdsbHandling
         public event FrameReceivedEventHandler FrameReceived;
         private byte startChar = 42;
         private byte stopChar = 59;
-        Boolean run = true;
-        NetworkListenerSettings Settings;
+        private Boolean run = true;
+        private NetworkListenerSettings Settings;
         private Thread clientThread;
 
         
@@ -164,6 +164,7 @@ namespace BrrrBayBay.AdsbHandling
 
         public void Dispose()
         {
+            FrameReceived = null;
             try
             {
                 stop();

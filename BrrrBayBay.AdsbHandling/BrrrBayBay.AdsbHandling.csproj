@@ -45,8 +45,8 @@
     <Compile Include="AdsbMessageReceiver.cs" />
     <Compile Include="IAdsbDataReceiver.cs" />
     <Compile Include="InternalAdsbReceiver.cs" />
-    <Compile Include="Settings\AdsbMessageReceiverSettings.cs" />
-    <Compile Include="Settings\InternalAdsbReceiverSettings.cs" />
+    <Compile Include="Settings\AdsbDataProcessorSettings.cs" />
+    <Compile Include="Settings\USBAdsbReceiverSettings.cs" />
     <Compile Include="MessageParsing\AdsbTranslator.cs" />
     <Compile Include="MessageParsing\BackgroundThreadQueue.cs" />
     <Compile Include="MessageParsing\BaseStationMessage.cs" />

@@ -48,9 +48,7 @@ namespace BrrrBayBay.ATCSharp
                 {
                     int x = getScreenXPixelFromLongtitude(ac.Aircraft.Longitude.Value);
                     int y = getScreenYPixelFromLattitude(ac.Aircraft.Latitude.Value);
-                    
-                    //g.FillEllipse(red, x - 6, y - 6, 12, 12);
-                    //g.FillEllipse(blk, x - 3, y - 3, 6, 6);
+
                     drawAircraft(g, ac);
                 }
             }
@@ -98,6 +96,8 @@ namespace BrrrBayBay.ATCSharp
 
         private List<AircraftSymbol> getAircraftsWithinView()
         {
+            if (Tiles == null) return new List<AircraftSymbol>();
+
             List<AircraftSymbol> list = new List<AircraftSymbol>();
             int leftX = getLeftBorderTileIndex();
             int rightX = getRightBorderTileIndex();

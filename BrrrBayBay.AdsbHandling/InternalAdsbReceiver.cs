@@ -14,7 +14,7 @@ namespace BrrrBayBay.AdsbHandling
 
         private AdsbBitDecoder decoder;
         private RtlSdrIO _rtlDevice;
-        InternalAdsbReceiverSettings Settings;
+        USBAdsbReceiverSettings Settings;
 
         public InternalAdsbReceiver()
         {
@@ -30,7 +30,7 @@ namespace BrrrBayBay.AdsbHandling
             }
         }
 
-        public void initialize(InternalAdsbReceiverSettings settings)
+        public void initialize(USBAdsbReceiverSettings settings)
         {
             this.Settings = settings;
 
@@ -48,7 +48,7 @@ namespace BrrrBayBay.AdsbHandling
 
         public void initialize()
         {
-            initialize(new InternalAdsbReceiverSettings());
+            initialize(new USBAdsbReceiverSettings());
         }
 
         public void start()

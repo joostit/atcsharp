@@ -27,7 +27,9 @@ namespace BrrrBayBay.OsmLibrary
         private Point pendingMouseMovePoint = new Point(0, 0);
         private TileManager tileManager;
         private MapSettings Settings;
-        private volatile Boolean isRedrawing = true;
+        private volatile Boolean isRedrawing = false;
+
+        protected bool UseMouseMapDragging { get; set; }
 
         protected TileManager Tiles
         {
@@ -94,12 +96,16 @@ namespace BrrrBayBay.OsmLibrary
             this.DoubleBuffered = true;
             this.SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint, true);
 
+            UseMouseMapDragging = true;
+
             screenBuffer = new Bitmap(1, 1);
             initScreenBuffer(false);
         }
 
         public void setSettings(MapSettings settings)
         {
+            isRedrawing = true;
+            this.Invalidate();
             this.Settings = settings;
             Lattitude = settings.InitialLattitude;
             Longtitude = settings.InitialLongtitude;
@@ -211,11 +217,14 @@ namespace BrrrBayBay.OsmLibrary
         {
             if (Settings != null)
             {
-                if (e.Button == System.Windows.Forms.MouseButtons.Left)
+                if (UseMouseMapDragging)
                 {
-                    pendingMouseMovePoint = new Point(0, 0);
-                    lastMousePoint = e.Location;
-                    mouseDragging = true;
+                    if (e.Button == System.Windows.Forms.MouseButtons.Left)
+                    {
+                        pendingMouseMovePoint = new Point(0, 0);
+                        lastMousePoint = e.Location;
+                        mouseDragging = true;
+                    }
                 }
             }
             base.OnMouseDown(e);
@@ -223,23 +232,29 @@ namespace BrrrBayBay.OsmLibrary
 
         protected override void OnMouseUp(MouseEventArgs e)
         {
-            if (mouseDragging)
+            if (UseMouseMapDragging)
             {
-                applyMouseMove();
-                mouseDragging = false;
+                if (mouseDragging)
+                {
+                    applyMouseMove();
+                    mouseDragging = false;
+                }
             }
             base.OnMouseUp(e);
         }
 
         protected override void OnMouseMove(MouseEventArgs e)
         {
-            if (mouseDragging)
+            if (UseMouseMapDragging)
             {
-                pendingMouseMovePoint.X += e.Location.X - lastMousePoint.X;
-                pendingMouseMovePoint.Y += e.Location.Y - lastMousePoint.Y;
+                if (mouseDragging)
+                {
+                    pendingMouseMovePoint.X += e.Location.X - lastMousePoint.X;
+                    pendingMouseMovePoint.Y += e.Location.Y - lastMousePoint.Y;
 
-                lastMousePoint = e.Location;
-                this.Invalidate();
+                    lastMousePoint = e.Location;
+                    this.Invalidate();
+                }
             }
 
             base.OnMouseMove(e);

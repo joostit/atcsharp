@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace BrrrBayBay.AircraftTracking
 {
-    public class RuntimeAircraftDb
+    public class RuntimeAircraftDb : IDisposable
     {
         private System.Threading.Timer cleanupTimer;
 
@@ -223,5 +223,13 @@ namespace BrrrBayBay.AircraftTracking
             }
         }
 
+
+        public void Dispose()
+        {
+            cleanupTimer.Dispose();
+            AircraftAdded = null;
+            AircraftRemoved = null;
+            collection.Clear();
+        }
     }
 }

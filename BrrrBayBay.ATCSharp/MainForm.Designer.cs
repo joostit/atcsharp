@@ -43,6 +43,12 @@
             this.groundspeedColumn = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.headingColumn = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
+            this.menuStrip1 = new System.Windows.Forms.MenuStrip();
+            this.fileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.exitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.settingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.systemToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.helpToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.map = new BrrrBayBay.ATCSharp.FlightChartCanvas();
             this.mapGroup.SuspendLayout();
             this.chartInfoGroup.SuspendLayout();
@@ -51,6 +57,7 @@
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
             this.splitContainer1.SuspendLayout();
+            this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
             // mapGroup
@@ -61,7 +68,7 @@
             this.mapGroup.Controls.Add(this.map);
             this.mapGroup.Location = new System.Drawing.Point(3, 3);
             this.mapGroup.Name = "mapGroup";
-            this.mapGroup.Size = new System.Drawing.Size(762, 555);
+            this.mapGroup.Size = new System.Drawing.Size(720, 452);
             this.mapGroup.TabIndex = 1;
             this.mapGroup.TabStop = false;
             this.mapGroup.Text = "Chart";
@@ -76,9 +83,9 @@
             this.chartInfoGroup.Controls.Add(this.label1);
             this.chartInfoGroup.Controls.Add(this.longtitudeBox);
             this.chartInfoGroup.Controls.Add(this.LattitudeBox);
-            this.chartInfoGroup.Location = new System.Drawing.Point(3, 564);
+            this.chartInfoGroup.Location = new System.Drawing.Point(3, 461);
             this.chartInfoGroup.Name = "chartInfoGroup";
-            this.chartInfoGroup.Size = new System.Drawing.Size(762, 49);
+            this.chartInfoGroup.Size = new System.Drawing.Size(720, 49);
             this.chartInfoGroup.TabIndex = 2;
             this.chartInfoGroup.TabStop = false;
             this.chartInfoGroup.Text = "Chart info";
@@ -142,7 +149,7 @@
             this.aircraftGroup.Controls.Add(this.aircraftListView);
             this.aircraftGroup.Location = new System.Drawing.Point(3, 3);
             this.aircraftGroup.Name = "aircraftGroup";
-            this.aircraftGroup.Size = new System.Drawing.Size(389, 610);
+            this.aircraftGroup.Size = new System.Drawing.Size(368, 507);
             this.aircraftGroup.TabIndex = 3;
             this.aircraftGroup.TabStop = false;
             this.aircraftGroup.Text = "Aircraft";
@@ -162,7 +169,7 @@
             this.aircraftListView.Location = new System.Drawing.Point(6, 19);
             this.aircraftListView.MultiSelect = false;
             this.aircraftListView.Name = "aircraftListView";
-            this.aircraftListView.Size = new System.Drawing.Size(377, 585);
+            this.aircraftListView.Size = new System.Drawing.Size(356, 482);
             this.aircraftListView.TabIndex = 0;
             this.aircraftListView.UseCompatibleStateImageBehavior = false;
             this.aircraftListView.View = System.Windows.Forms.View.Details;
@@ -188,8 +195,11 @@
             // 
             // splitContainer1
             // 
-            this.splitContainer1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.splitContainer1.Location = new System.Drawing.Point(0, 0);
+            this.splitContainer1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.splitContainer1.Location = new System.Drawing.Point(0, 27);
+            this.splitContainer1.Margin = new System.Windows.Forms.Padding(0);
             this.splitContainer1.Name = "splitContainer1";
             // 
             // splitContainer1.Panel1
@@ -202,26 +212,78 @@
             // 
             this.splitContainer1.Panel2.Controls.Add(this.aircraftGroup);
             this.splitContainer1.Panel2MinSize = 370;
-            this.splitContainer1.Size = new System.Drawing.Size(1167, 616);
-            this.splitContainer1.SplitterDistance = 768;
+            this.splitContainer1.Size = new System.Drawing.Size(1104, 513);
+            this.splitContainer1.SplitterDistance = 726;
             this.splitContainer1.TabIndex = 4;
+            // 
+            // menuStrip1
+            // 
+            this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.fileToolStripMenuItem,
+            this.settingsToolStripMenuItem,
+            this.helpToolStripMenuItem});
+            this.menuStrip1.Location = new System.Drawing.Point(0, 0);
+            this.menuStrip1.Name = "menuStrip1";
+            this.menuStrip1.Size = new System.Drawing.Size(1104, 24);
+            this.menuStrip1.TabIndex = 1;
+            this.menuStrip1.Text = "menuStrip1";
+            // 
+            // fileToolStripMenuItem
+            // 
+            this.fileToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.exitToolStripMenuItem});
+            this.fileToolStripMenuItem.Name = "fileToolStripMenuItem";
+            this.fileToolStripMenuItem.Size = new System.Drawing.Size(37, 20);
+            this.fileToolStripMenuItem.Text = "&File";
+            // 
+            // exitToolStripMenuItem
+            // 
+            this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
+            this.exitToolStripMenuItem.Size = new System.Drawing.Size(92, 22);
+            this.exitToolStripMenuItem.Text = "E&xit";
+            this.exitToolStripMenuItem.Click += new System.EventHandler(this.exitToolStripMenuItem_Click);
+            // 
+            // settingsToolStripMenuItem
+            // 
+            this.settingsToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.systemToolStripMenuItem});
+            this.settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
+            this.settingsToolStripMenuItem.Size = new System.Drawing.Size(61, 20);
+            this.settingsToolStripMenuItem.Text = "&Settings";
+            // 
+            // systemToolStripMenuItem
+            // 
+            this.systemToolStripMenuItem.Name = "systemToolStripMenuItem";
+            this.systemToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
+            this.systemToolStripMenuItem.Text = "S&ystem";
+            this.systemToolStripMenuItem.Click += new System.EventHandler(this.systemToolStripMenuItem_Click);
+            // 
+            // helpToolStripMenuItem
+            // 
+            this.helpToolStripMenuItem.Name = "helpToolStripMenuItem";
+            this.helpToolStripMenuItem.Size = new System.Drawing.Size(44, 20);
+            this.helpToolStripMenuItem.Text = "&Help";
             // 
             // map
             // 
             this.map.Dock = System.Windows.Forms.DockStyle.Fill;
             this.map.Location = new System.Drawing.Point(3, 16);
             this.map.Name = "map";
-            this.map.Size = new System.Drawing.Size(756, 536);
+            this.map.Size = new System.Drawing.Size(714, 433);
             this.map.TabIndex = 0;
             // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1167, 616);
+            this.ClientSize = new System.Drawing.Size(1104, 541);
+            this.Controls.Add(this.menuStrip1);
             this.Controls.Add(this.splitContainer1);
+            this.MainMenuStrip = this.menuStrip1;
             this.Name = "MainForm";
-            this.Text = "Form1";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "ATC Sharp";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainForm_FormClosing);
             this.Load += new System.EventHandler(this.MainForm_Load);
             this.mapGroup.ResumeLayout(false);
             this.chartInfoGroup.ResumeLayout(false);
@@ -231,7 +293,10 @@
             this.splitContainer1.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).EndInit();
             this.splitContainer1.ResumeLayout(false);
+            this.menuStrip1.ResumeLayout(false);
+            this.menuStrip1.PerformLayout();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -253,6 +318,12 @@
         private System.Windows.Forms.ColumnHeader groundspeedColumn;
         private System.Windows.Forms.ColumnHeader headingColumn;
         private System.Windows.Forms.SplitContainer splitContainer1;
+        private System.Windows.Forms.MenuStrip menuStrip1;
+        private System.Windows.Forms.ToolStripMenuItem fileToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem exitToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem settingsToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem systemToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem helpToolStripMenuItem;
     }
 }
 

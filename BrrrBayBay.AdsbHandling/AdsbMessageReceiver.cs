@@ -19,9 +19,9 @@ namespace BrrrBayBay.AdsbHandling
         private BackgroundThreadQueue<FrameReceivedEventArgs> frameProcessingQueue;
         private IAdsbDataReceiver dataReceiver;
         public event ModeSMessageEventHandler AdsbMessageReceived;
-        private AdsbMessageReceiverSettings Settings;
+        private AdsbDataProcessorSettings Settings;
 
-        public AdsbMessageReceiver(AdsbMessageReceiverSettings settings)
+        public AdsbMessageReceiver(AdsbDataProcessorSettings settings)
         {
             Settings = settings;
 
@@ -111,6 +111,9 @@ namespace BrrrBayBay.AdsbHandling
 
         public void Dispose()
         {
+            AdsbMessageReceived = null;
+            frameProcessingQueue.Dispose();
+
             if (_isDecoding)
             {
                 stop();

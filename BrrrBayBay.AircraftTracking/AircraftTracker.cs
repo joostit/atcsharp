@@ -54,7 +54,9 @@ namespace BrrrBayBay.AircraftTracking
 
         public void Dispose()
         {
+
             receiver.Dispose();
+            RealtimeDatabase.Dispose();
         }
     }
 }

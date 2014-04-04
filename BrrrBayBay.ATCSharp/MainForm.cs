@@ -134,5 +134,31 @@ namespace BrrrBayBay.ATCSharp
             return retVal;
         }
 
+        private void exitToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void systemToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SettingsForm frm = new SettingsForm();
+            frm.SettingsFile = settingsFile;
+            DialogResult res = frm.ShowDialog(this);
+            frm.Dispose();
+            if (res == System.Windows.Forms.DialogResult.OK)
+            {
+                MessageBox.Show("The appplication needs to be restarted.", "Restart required", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                Program.RestartAfterClose = true;
+                this.Close();
+            }
+        }
+
+        private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            updateTimer.Dispose();
+            tracker.Dispose();
+        }
+
+        
     }
 }
