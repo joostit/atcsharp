@@ -27,6 +27,7 @@ namespace BrrrBayBay.OsmLibrary
         private Point pendingMouseMovePoint = new Point(0, 0);
         private TileManager tileManager;
         private MapSettings Settings;
+        private volatile Boolean isRedrawing = true;
 
         protected TileManager Tiles
         {
@@ -171,6 +172,7 @@ namespace BrrrBayBay.OsmLibrary
 
                     this.ZoomLevel += ticks;
                     lastZoomEvent = DateTime.Now;
+
                     drawFastZoomLevelChange(ticks);
                     triggerAsyncRedraw();
                 }
@@ -182,7 +184,7 @@ namespace BrrrBayBay.OsmLibrary
         private void drawFastZoomLevelChange(int direction)
         {
             RectangleF drawRect = default(RectangleF);
-            
+            isRedrawing = true;
 
             if (direction < 0)  // Shrink
             {
@@ -248,6 +250,9 @@ namespace BrrrBayBay.OsmLibrary
         {
             if (Settings != null)
             {
+                isRedrawing = true;
+                this.Refresh();
+
                 PointF tileDist = new PointF();
                 tileDist.X = (float)pendingMouseMovePoint.X / (float)tileManager.Utils.TileSize;
                 tileDist.Y = (float)pendingMouseMovePoint.Y / (float)tileManager.Utils.TileSize;
@@ -261,7 +266,6 @@ namespace BrrrBayBay.OsmLibrary
                 Longtitude = tileManager.Utils.GetLongitude(centerTileX, zoomLevel);
                 Lattitude = tileManager.Utils.GetLatitude(centerTileY, zoomLevel);
 
-                pendingMouseMovePoint = new Point(0, 0);
                 triggerAsyncRedraw();
             }
         }
@@ -279,6 +283,7 @@ namespace BrrrBayBay.OsmLibrary
 
         private void triggerAsyncRedraw()
         {
+            isRedrawing = true;
             ThreadPool.QueueUserWorkItem(redrawTiles, true);
         }
 
@@ -339,10 +344,18 @@ namespace BrrrBayBay.OsmLibrary
                     }
                 }
 
-                // Draw the centerPoint
-                Brush blk = Brushes.Black;
-                g.FillEllipse(blk, center.X - 5, center.Y - 5, 10, 10);
+                // crosshair
+                int crossOuterWidth = 15;
+                int crossInnerWidth = 5;
+                Pen thinBlack = new Pen(Color.Black);
+                g.DrawLine(thinBlack, center.X, center.Y - crossOuterWidth, center.X, center.Y - crossInnerWidth);
+                g.DrawLine(thinBlack, center.X, center.Y + crossOuterWidth, center.X, center.Y + crossInnerWidth);
 
+                g.DrawLine(thinBlack, center.X - crossOuterWidth, center.Y, center.X - crossInnerWidth, center.Y);
+                g.DrawLine(thinBlack, center.X + crossOuterWidth, center.Y, center.X + crossInnerWidth, center.Y);
+
+                isRedrawing = false;
+                pendingMouseMovePoint = new Point(0, 0);
             }
 
             if ((bool)boolAutoInvalidate)
@@ -472,6 +485,9 @@ namespace BrrrBayBay.OsmLibrary
                 }
             }
 
+            g.SmoothingMode = SmoothingMode.HighQuality;
+            g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+
             if (mouseDragging)
             {
                 Pen centerLinePen = new Pen(Color.FromArgb(128, Color.Black));
@@ -479,9 +495,24 @@ namespace BrrrBayBay.OsmLibrary
                 g.DrawLine(centerLinePen, 0, this.Height / 2, this.Width, this.Height / 2);
             }
 
-            if (Settings != null)
+            
+
+            if (isRedrawing)
             {
-                drawScaleBar(g);
+                string loadingString = "   Loading...   ";
+                Brush stringBrush = Brushes.White;
+                Pen WhitePen = new Pen(Color.White, 2);
+                SizeF stringSize = g.MeasureString(loadingString, SystemFonts.DefaultFont);
+                g.FillRectangle(Brushes.Black, this.Width - stringSize.Width - 8, this.Height - stringSize.Height - 8, stringSize.Width + 4, stringSize.Height + 4);
+                g.DrawRectangle(WhitePen, this.Width - stringSize.Width - 8, this.Height - stringSize.Height - 8, stringSize.Width + 4, stringSize.Height + 4);
+                g.DrawString(loadingString, SystemFonts.DefaultFont, stringBrush, this.Width - stringSize.Width - 6, this.Height - stringSize.Height - 6);
+            }
+            else
+            {
+                if (Settings != null)
+                {
+                    drawScaleBar(g);
+                }
             }
         }
 

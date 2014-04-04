@@ -62,8 +62,9 @@ namespace BrrrBayBay.ATCSharp
         {
             Brush white = new SolidBrush(Color.FromArgb(150, Color.White));
             Brush blk = Brushes.Black;
-            Pen blkPen = new Pen(Color.Black);
-            Pen WhithePen = new Pen(Color.FromArgb(180, Color.White), 3);
+            Pen thinBlackPen = new Pen(Color.Black, 1);
+            Pen thickBlackPen = new Pen(Color.Black, 2);
+            Pen WhithePen = new Pen(Color.FromArgb(180, Color.White), 5);
             double heading = 0;
             g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
             g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
@@ -71,19 +72,21 @@ namespace BrrrBayBay.ATCSharp
 
             int x = getScreenXPixelFromLongtitude(ac.Aircraft.Longitude.Value);
             int y = getScreenYPixelFromLattitude(ac.Aircraft.Latitude.Value);
-            
+
+            // Aircraft backgrond dot
+            g.FillEllipse(white, x - 7, y - 7, 14, 14);
 
             // Heading indicator line
             if (ac.Aircraft.Track != null)
             {
                 heading = ac.Aircraft.Track.Value;
-                g.DrawLine(WhithePen, x, y, x + (int)(Math.Sin(heading * RAD) * 20.0), y - (int)(Math.Cos(heading * RAD) * 20.0));
-                g.DrawLine(blkPen, x, y, x + (int)(Math.Sin(heading * RAD) * 20.0), y - (int)(Math.Cos(heading * RAD) * 20.0));
+                g.DrawLine(WhithePen, x, y, x + (int)(Math.Sin(heading * RAD) * 22.0), y - (int)(Math.Cos(heading * RAD) * 22.0));
+                g.DrawLine(thickBlackPen, x, y, x + (int)(Math.Sin(heading * RAD) * 20.0), y - (int)(Math.Cos(heading * RAD) * 20.0));
+                g.DrawLine(thinBlackPen, x, y, x + (int)(Math.Sin(heading * RAD) * 22.0), y - (int)(Math.Cos(heading * RAD) * 22.0));
             }
 
-            // Aircraft dot
-            g.FillEllipse(white, x - 5, y - 5, 10, 10);
-            g.FillEllipse(blk, x - 3, y - 3, 6, 6);
+            
+            g.FillEllipse(blk, x - 5, y - 5, 10, 10);
 
             string id = ac.Aircraft.Icao24;
             if (ac.Aircraft.Callsign != null)
