@@ -19,7 +19,7 @@ namespace BrrrBayBay.AdsbHandling
         private Boolean run = true;
         private NetworkListenerSettings Settings;
         private Thread clientThread;
-
+        private TcpClient server;
         
 
         public NetworkListener()
@@ -27,34 +27,36 @@ namespace BrrrBayBay.AdsbHandling
 
         }
 
+       
 
         public void start()
         {
             clientThread = new Thread(listenerThreadMethod);
             clientThread.IsBackground = true;
             clientThread.Name = "TCPClientThread";
-            clientThread.Start();
+
+            // initialize the connection on this thread, so we can catch connection exceptions on the initialisation caller
+            try
+            {
+                server = new TcpClient(Settings.ServerIP, Settings.ServerPort);
+                clientThread.Start();
+            }
+            catch (Exception exc)
+            {
+                throw exc;
+            }
+            
         }
 
 
         private void listenerThreadMethod(object na)
         {
             NetworkStream ns = null;
-            TcpClient server = null;
 
             try
             {
                 byte[] data = new byte[1024];
                 int recv;
-
-                try
-                {
-                    server = new TcpClient(Settings.ServerIP, Settings.ServerPort);
-                }
-                catch (SocketException e)
-                {
-                    //throw e;
-                }
 
                 ns = server.GetStream();
                 ns.Flush();
@@ -170,6 +172,8 @@ namespace BrrrBayBay.AdsbHandling
                 stop();
             }
             catch { }
+            server = null;
+
         }
     }
 }

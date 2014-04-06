@@ -80,11 +80,34 @@ namespace BrrrBayBay.ATCSharp
 
         private void initTracking(object na)
         {
-            tracker = new AircraftTracker(Settings.TrackingSettings);
-            tracker.RealtimeDatabase.AircraftAdded += RealtimeDatabase_AircraftAdded;
-            tracker.RealtimeDatabase.AircraftRemoved += RealtimeDatabase_AircraftRemoved;
-            tracker.initialize();
-            tracker.start();
+            try
+            {
+                tracker = new AircraftTracker(Settings.TrackingSettings);
+                tracker.RealtimeDatabase.AircraftAdded += RealtimeDatabase_AircraftAdded;
+                tracker.RealtimeDatabase.AircraftRemoved += RealtimeDatabase_AircraftRemoved;
+                tracker.initialize();
+                tracker.start();
+            }
+            catch (Exception exc)
+            {
+                DialogResult res = MessageBox.Show("Error while initialising aircraft tracking:\n\n" + exc.Message + "\n\n\nShow system settings? (Choosing 'No' will close the application)", "Error", MessageBoxButtons.YesNo, MessageBoxIcon.Error);
+
+                if (res == System.Windows.Forms.DialogResult.Yes)
+                {
+                    this.Invoke(new MethodInvoker(delegate()
+                    {
+                        showSettings(true);
+                    }));
+                }
+                else
+                {
+                    this.Invoke(new MethodInvoker(delegate()
+                    {
+                        this.Close();
+                    }));
+                }
+
+            }
         }
 
         void RealtimeDatabase_AircraftRemoved(object sender, AircraftEventArgs e)
@@ -145,18 +168,24 @@ namespace BrrrBayBay.ATCSharp
 
         private void systemToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            showSettings(false);
+        }
+
+        private void showSettings(bool forceRestart)
+        {
             Settings.SaveToFile(Program.SettingsFile);
             SystemSettingsForm frm = new SystemSettingsForm();
             frm.SettingsFile = Program.SettingsFile;
             DialogResult res = frm.ShowDialog(this);
             frm.Dispose();
-            if (res == System.Windows.Forms.DialogResult.OK)
+            if ((res == System.Windows.Forms.DialogResult.OK) || forceRestart)
             {
                 MessageBox.Show("The appplication needs to be restarted.", "Restart required", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 Program.RestartAfterClose = true;
                 this.Close();
             }
         }
+
 
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
         {
