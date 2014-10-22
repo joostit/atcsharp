@@ -75,6 +75,8 @@ namespace BrrrBayBay.AircraftTracking
         internal void processAdsbMessage(AdsbMessage adsbMsg, BaseStationMessage bsMsg)
         {
             bool newlyAdded = false;
+            if ((adsbMsg == null) || (bsMsg == null)) return;
+            
             lock (colletionLock)
             {
                 if (!collection.ContainsKey(bsMsg.Icao24))
