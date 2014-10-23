@@ -17,6 +17,8 @@ namespace BrrrBayBay.AircraftTracking
 
         private int idleTimerInterval = 10;
 
+        private int ShortTraceTime = 300;
+
         /// <summary>
         /// The dictionary of aircraft with their ICAO24 as key
         /// </summary>
@@ -159,6 +161,8 @@ namespace BrrrBayBay.AircraftTracking
 
         private void processBaseStationTransmissionMessage(Aircraft ac, BaseStationMessage bsMsg)
         {
+            bool updateCoordinates = false;
+
             switch (bsMsg.TransmissionType)
             {
                 case BaseStationTransmissionType.None:
@@ -180,12 +184,14 @@ namespace BrrrBayBay.AircraftTracking
                     ac.Emergency = bsMsg.Emergency;
                     ac.Ident = bsMsg.IdentActive;
                     ac.OnGround = bsMsg.OnGround;
+                    updateCoordinates = true;
                     break;
 
                 case BaseStationTransmissionType.AirborneVelocity:
                     ac.GroundSpeed = bsMsg.GroundSpeed;
                     ac.VerticalRate = bsMsg.VerticalRate;
                     ac.Track = bsMsg.Track;
+                    updateCoordinates = true;
                     break;
 
                 case BaseStationTransmissionType.SurveillanceAlt:
@@ -206,6 +212,11 @@ namespace BrrrBayBay.AircraftTracking
 
                 default:
                     break;
+            }
+
+            if (updateCoordinates)
+            {
+                ac.UpdateCoordinates(DateTime.UtcNow, ShortTraceTime);
             }
         }
 

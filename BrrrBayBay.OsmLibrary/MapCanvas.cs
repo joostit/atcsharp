@@ -183,24 +183,6 @@ namespace BrrrBayBay.OsmLibrary
             base.OnResize(e);
         }
 
-        //protected override void OnMouseWheel(MouseEventArgs e)
-        //{
-        //    if (Settings != null)
-        //    {
-        //        if ((DateTime.Now - lastZoomEvent).TotalMilliseconds > zoomDebounceTime)
-        //        {
-        //            int ticks = Math.Sign(e.Delta);
-
-        //            this.ZoomLevel += ticks;
-        //            lastZoomEvent = DateTime.Now;
-
-        //            drawFastZoomLevelChange(ticks);
-        //            triggerAsyncRedraw();
-        //        }
-        //    }
-        //    base.OnMouseWheel(e);
-        //}
-
 
         protected void performZoom(int steps)
         {

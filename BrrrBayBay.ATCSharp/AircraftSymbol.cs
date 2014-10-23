@@ -16,10 +16,10 @@ namespace BrrrBayBay.ATCSharp
 
         public AircraftSymbol()
         {
-
         }
 
         public AircraftSymbol(Aircraft aircraft)
+            : this()
         {
             this.Aircraft = aircraft;
         }

@@ -24,13 +24,18 @@ namespace BrrrBayBay.ATCSharp
         private Color SymbolForeBackColor = Color.FromArgb(150, Color.White);
         private Font selectedSmallFont = new Font("Courier New", 8.5f, FontStyle.Bold);
         private Font smallFont = new Font("Courier New", 8f);
-        private Font verrySmallFont = new Font(SystemFonts.DefaultFont.FontFamily, 7);
+        private Font verySmallFont = new Font(SystemFonts.DefaultFont.FontFamily, 7);
+        private Pen tracePen = new Pen(Color.Gray);
+        private Pen selectedTracePen = new Pen(Color.Red, 2);
 
         public RuntimeSettings RuntimeConfig { get; set; }
+
+        public Boolean DrawAllTraces { get; set; }
 
         public FlightChartCanvas()
         {
             this.BackColor = Color.Black;
+            DrawAllTraces = true;
         }
 
         public void ApplyPlotSettings()
@@ -169,36 +174,42 @@ namespace BrrrBayBay.ATCSharp
         protected override void OnPaint(System.Windows.Forms.PaintEventArgs e)
         {
             Graphics g = e.Graphics;
-
-            // For the visual studio designer
-            if (RuntimeConfig == null)
+            try
             {
-                e.Graphics.Clear(Color.LightBlue);
-                e.Graphics.DrawString("Flight chart canvas designer mode", SystemFonts.DefaultFont, Brushes.Black, new PointF(20, 20));
-                return;
-            }
-            
-            // Only if we're in Map mode, we let the mapCanvas to the plotting
-            if (RuntimeConfig.PlotSettings.PlotType == AircraftPlotTypes.Map)
-            {
-                base.OnPaint(e);
-            }
-            else
-            {
-                g.Clear(BackColor);
-                drawCrosshairAndScale(g);
-            }
-
-
-            if (!base.mouseIsDragging)
-            {
-                List<AircraftSymbol> aircraftsToDraw = getAircraftsWithinView();
-                foreach (AircraftSymbol ac in aircraftsToDraw)
+                // For the visual studio designer
+                if (RuntimeConfig == null)
                 {
-                    int x = getScreenXPixelFromLongtitude(ac.Aircraft.Longitude.Value);
-                    int y = getScreenYPixelFromLattitude(ac.Aircraft.Latitude.Value);
-                    drawAircraft(g, ac);
+                    e.Graphics.Clear(Color.LightBlue);
+                    e.Graphics.DrawString("Flight chart canvas designer mode", SystemFonts.DefaultFont, Brushes.Black, new PointF(20, 20));
+                    return;
                 }
+
+                // Only if we're in Map mode, we let the mapCanvas to the plotting
+                if (RuntimeConfig.PlotSettings.PlotType == AircraftPlotTypes.Map)
+                {
+                    base.OnPaint(e);
+                }
+                else
+                {
+                    g.Clear(BackColor);
+                    drawCrosshairAndScale(g);
+                }
+
+
+                if (!base.mouseIsDragging)
+                {
+                    List<AircraftSymbol> aircraftsToDraw = getAircraftsWithinView();
+                    foreach (AircraftSymbol ac in aircraftsToDraw)
+                    {
+                        int x = getScreenXPixelFromLongtitude(ac.Aircraft.Longitude.Value);
+                        int y = getScreenYPixelFromLattitude(ac.Aircraft.Latitude.Value);
+                        drawAircraft(g, ac);
+                    }
+                }
+            }
+            catch (Exception exc)
+            {
+                System.Diagnostics.Trace.WriteLine(exc);
             }
         }
 
@@ -222,6 +233,8 @@ namespace BrrrBayBay.ATCSharp
 
             int x = getScreenXPixelFromLongtitude(ac.Aircraft.Longitude.Value);
             int y = getScreenYPixelFromLattitude(ac.Aircraft.Latitude.Value);
+
+            drawAircraftTrace(g, ac);
 
             // Aircraft backgrond dot
             if (ac.IsSelected)
@@ -283,6 +296,38 @@ namespace BrrrBayBay.ATCSharp
 
         }
 
+        private void drawAircraftTrace(Graphics g, AircraftSymbol ac)
+        {
+            int? lastX = null;
+            int? lastY = null;
+
+            foreach (Coordinate co in ac.Aircraft.ShortCoordinates)
+            {
+                int x = getScreenXPixelFromLongtitude(co.Longitude);
+                int y = getScreenYPixelFromLattitude(co.Latitude);
+
+                if ((lastX != null) && (lastY != null))
+                {
+                    if (isPointInBounds(x, y) && isPointInBounds(lastX.Value, lastY.Value))
+                    {
+                        if (ac.IsSelected)
+                        {
+                            g.DrawLine(selectedTracePen, x, y, lastX.Value, lastY.Value);
+                        }
+                        else
+                        {
+                            if (DrawAllTraces)
+                            {
+                                g.DrawLine(tracePen, x, y, lastX.Value, lastY.Value);
+                            }
+                        }
+                    }
+                }
+                lastX = x;
+                lastY = y;
+            }
+        }
+
 
         private void drawCrosshairAndScale(Graphics g)
         {
@@ -315,7 +360,7 @@ namespace BrrrBayBay.ATCSharp
             Point center = new Point((int)Math.Round(this.Width / 2.0), (int)Math.Round(this.Height / 2.0));
             int pixels = (int)Math.Round(base.getPixelsFromMeters(meters));
             g.DrawEllipse(linePen, center.X - pixels, center.Y - pixels, pixels * 2, pixels * 2);
-            g.DrawString(base.getLengthString((int)Math.Round(meters)), verrySmallFont, txtBrush, center.X, center.Y - pixels);
+            g.DrawString(base.getLengthString((int)Math.Round(meters)), verySmallFont, txtBrush, center.X, center.Y - pixels);
         }
 
         private List<AircraftSymbol> getAircraftsWithinView()
@@ -349,6 +394,22 @@ namespace BrrrBayBay.ATCSharp
                 }
             }
             return list;
+        }
+
+
+        private bool isPointInBounds(int x, int y)
+        {
+            if ((x < 0) ||
+                (y < 0) ||
+                (x > this.Width) ||
+                (y > this.Height))
+            {
+                return false;
+            }
+            else
+            {
+                return true;
+            }
         }
 
         public void updateAircraft()
