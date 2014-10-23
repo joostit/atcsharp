@@ -30,10 +30,12 @@ namespace BrrrBayBay.ATCSharp
             Settings = loadSettings();
             plot.setSettings(Settings.MapControlSettings);
             plot.RuntimeConfig = Settings.RuntimeSettings;
+            plot.AircraftSelected += plot_AircraftSelected;
             updateTimer.Tick += updateTimer_Tick;
             updateTimer.Interval = updateInterval;
             aircraftListView.SetDoubleBuffered(true);
         }
+
 
         void updateTimer_Tick(object sender, EventArgs e)
         {
@@ -219,11 +221,31 @@ namespace BrrrBayBay.ATCSharp
             }
             else
             {
-                if (aircraftListView.SelectedItems.Count == 0)
-                {
-                    plot.selectSingleAircraft(aircraftListView.SelectedItems[0].Name);
-                }
+                plot.selectSingleAircraft(aircraftListView.SelectedItems[0].Name);
             }
+        }
+
+
+        void plot_AircraftSelected(object sender, AircraftSelectedEventArgs e)
+        {
+            if (e.HasSelectection)
+            {
+                aircraftListView.Items[e.ICAO24].Selected = true;
+            }
+            else
+            {
+                aircraftListView.SelectedItems.Clear();
+            }
+        }
+
+        private void zoomInButton_Click(object sender, EventArgs e)
+        {
+            plot.ZoomIn();
+        }
+
+        private void zoomOutButton_Click(object sender, EventArgs e)
+        {
+            plot.ZoomOut();
         }
 
         

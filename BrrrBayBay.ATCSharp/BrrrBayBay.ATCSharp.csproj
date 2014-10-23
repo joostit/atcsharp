@@ -44,6 +44,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AircraftSelectedEventArgs.cs" />
     <Compile Include="Settings\AircraftPlotSettings.cs" />
     <Compile Include="AircraftSymbol.cs" />
     <Compile Include="Settings\AircraftPlotTypes.cs" />

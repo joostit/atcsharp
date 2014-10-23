@@ -51,6 +51,9 @@
             this.settingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.systemToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.helpToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.zoomGroup = new System.Windows.Forms.GroupBox();
+            this.zoomInButton = new System.Windows.Forms.Button();
+            this.zoomOutButton = new System.Windows.Forms.Button();
             this.plot = new BrrrBayBay.ATCSharp.FlightChartCanvas();
             this.mapGroup.SuspendLayout();
             this.chartInfoGroup.SuspendLayout();
@@ -61,6 +64,7 @@
             this.splitContainer1.SuspendLayout();
             this.viewGroup.SuspendLayout();
             this.menuStrip1.SuspendLayout();
+            this.zoomGroup.SuspendLayout();
             this.SuspendLayout();
             // 
             // mapGroup
@@ -197,6 +201,7 @@
             // 
             // splitContainer1.Panel1
             // 
+            this.splitContainer1.Panel1.Controls.Add(this.zoomGroup);
             this.splitContainer1.Panel1.Controls.Add(this.viewGroup);
             this.splitContainer1.Panel1.Controls.Add(this.mapGroup);
             this.splitContainer1.Panel1.Controls.Add(this.chartInfoGroup);
@@ -294,6 +299,38 @@
             this.helpToolStripMenuItem.Size = new System.Drawing.Size(44, 20);
             this.helpToolStripMenuItem.Text = "&Help";
             // 
+            // zoomGroup
+            // 
+            this.zoomGroup.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.zoomGroup.Controls.Add(this.zoomOutButton);
+            this.zoomGroup.Controls.Add(this.zoomInButton);
+            this.zoomGroup.Location = new System.Drawing.Point(527, 461);
+            this.zoomGroup.Name = "zoomGroup";
+            this.zoomGroup.Size = new System.Drawing.Size(175, 49);
+            this.zoomGroup.TabIndex = 4;
+            this.zoomGroup.TabStop = false;
+            this.zoomGroup.Text = "Zoom";
+            // 
+            // zoomInButton
+            // 
+            this.zoomInButton.Location = new System.Drawing.Point(6, 17);
+            this.zoomInButton.Name = "zoomInButton";
+            this.zoomInButton.Size = new System.Drawing.Size(75, 23);
+            this.zoomInButton.TabIndex = 0;
+            this.zoomInButton.Text = "Zoom in";
+            this.zoomInButton.UseVisualStyleBackColor = true;
+            this.zoomInButton.Click += new System.EventHandler(this.zoomInButton_Click);
+            // 
+            // zoomOutButton
+            // 
+            this.zoomOutButton.Location = new System.Drawing.Point(87, 17);
+            this.zoomOutButton.Name = "zoomOutButton";
+            this.zoomOutButton.Size = new System.Drawing.Size(75, 23);
+            this.zoomOutButton.TabIndex = 1;
+            this.zoomOutButton.Text = "Zoom out";
+            this.zoomOutButton.UseVisualStyleBackColor = true;
+            this.zoomOutButton.Click += new System.EventHandler(this.zoomOutButton_Click);
+            // 
             // plot
             // 
             this.plot.BackColor = System.Drawing.Color.Black;
@@ -331,6 +368,7 @@
             this.viewGroup.PerformLayout();
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
+            this.zoomGroup.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -362,6 +400,9 @@
         private System.Windows.Forms.GroupBox viewGroup;
         private System.Windows.Forms.RadioButton mapViewButton;
         private System.Windows.Forms.RadioButton radarViewButton;
+        private System.Windows.Forms.GroupBox zoomGroup;
+        private System.Windows.Forms.Button zoomOutButton;
+        private System.Windows.Forms.Button zoomInButton;
     }
 }
 

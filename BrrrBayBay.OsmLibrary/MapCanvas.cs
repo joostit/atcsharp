@@ -31,6 +31,8 @@ namespace BrrrBayBay.OsmLibrary
         public bool DrawScaleBar { get; set; }
         protected bool MouseMapDraggingEnabled { get; set; }
         private bool mapAvailable = false;
+        private bool mouseHasBeenDragged = false;
+
 
         public bool MapEnabled { get; set; }
 
@@ -181,22 +183,30 @@ namespace BrrrBayBay.OsmLibrary
             base.OnResize(e);
         }
 
-        protected override void OnMouseWheel(MouseEventArgs e)
+        //protected override void OnMouseWheel(MouseEventArgs e)
+        //{
+        //    if (Settings != null)
+        //    {
+        //        if ((DateTime.Now - lastZoomEvent).TotalMilliseconds > zoomDebounceTime)
+        //        {
+        //            int ticks = Math.Sign(e.Delta);
+
+        //            this.ZoomLevel += ticks;
+        //            lastZoomEvent = DateTime.Now;
+
+        //            drawFastZoomLevelChange(ticks);
+        //            triggerAsyncRedraw();
+        //        }
+        //    }
+        //    base.OnMouseWheel(e);
+        //}
+
+
+        protected void performZoom(int steps)
         {
-            if (Settings != null)
-            {
-                if ((DateTime.Now - lastZoomEvent).TotalMilliseconds > zoomDebounceTime)
-                {
-                    int ticks = Math.Sign(e.Delta);
-
-                    this.ZoomLevel += ticks;
-                    lastZoomEvent = DateTime.Now;
-
-                    drawFastZoomLevelChange(ticks);
-                    triggerAsyncRedraw();
-                }
-            }
-            base.OnMouseWheel(e);
+            this.ZoomLevel += steps;
+            drawFastZoomLevelChange(steps);
+            triggerAsyncRedraw();
         }
 
 
@@ -237,10 +247,11 @@ namespace BrrrBayBay.OsmLibrary
                         pendingMouseMovePoint = new Point(0, 0);
                         lastMousePoint = e.Location;
                         mouseIsDragging = true;
+                        mouseHasBeenDragged = false;
                     }
                 }
             }
-            base.OnMouseDown(e);
+            base.OnMouseUp(e);
         }
 
         protected override void OnMouseUp(MouseEventArgs e)
@@ -249,8 +260,11 @@ namespace BrrrBayBay.OsmLibrary
             {
                 if (mouseIsDragging)
                 {
-                    applyMouseMove();
                     mouseIsDragging = false;
+                    if (mouseHasBeenDragged)
+                    {
+                        applyMouseMove();
+                    }
                 }
             }
             base.OnMouseUp(e);
@@ -266,6 +280,7 @@ namespace BrrrBayBay.OsmLibrary
                     pendingMouseMovePoint.Y += e.Location.Y - lastMousePoint.Y;
 
                     lastMousePoint = e.Location;
+                    mouseHasBeenDragged = true;
                     this.Invalidate();
                 }
             }
