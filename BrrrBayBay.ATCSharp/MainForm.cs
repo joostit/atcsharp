@@ -54,15 +54,18 @@ namespace BrrrBayBay.ATCSharp
                 }
                 else
                 {
-                    lvi = new ListViewItem();
-                    lvi.Name = ac.Icao24;
-                    lvi.SubItems.Add("");
-                    lvi.SubItems.Add("");
-                    lvi.SubItems.Add("");
-                    updateListViewItem(lvi, ac);
-                    aircraftListView.Items.Add(lvi);
+                    if ((ac.Longitude != null) && (ac.Latitude != null))
+                    {
+                        lvi = new ListViewItem();
+                        lvi.Name = ac.Icao24;
+                        lvi.SubItems.Add("");
+                        lvi.SubItems.Add("");
+                        lvi.SubItems.Add("");
+                        updateListViewItem(lvi, ac);
+                        aircraftListView.Items.Add(lvi);
 
-                    plot.addAircraft(ac);
+                        plot.addAircraft(ac);
+                    }
                 }
             }
             plot.updateAircraft();

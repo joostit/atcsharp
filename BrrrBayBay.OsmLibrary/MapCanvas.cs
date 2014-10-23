@@ -242,11 +242,11 @@ namespace BrrrBayBay.OsmLibrary
             {
                 if (mouseIsDragging)
                 {
-                    mouseIsDragging = false;
                     if (mouseHasBeenDragged)
                     {
                         applyMouseMove();
                     }
+                    mouseIsDragging = false;
                 }
             }
             base.OnMouseUp(e);

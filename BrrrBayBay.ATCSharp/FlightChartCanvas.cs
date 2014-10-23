@@ -19,7 +19,7 @@ namespace BrrrBayBay.ATCSharp
         private const double RAD = Math.PI / 180.0;
         private Dictionary<string, AircraftSymbol> aircraftList = new Dictionary<string, AircraftSymbol>();
         private Color SymbolForeColor = Color.Black;
-        private Color SymbolSelectedColor = Color.White;
+        private Color SymbolSelectedColor = Color.Red;
         private Color SymbolDimForeColor = Color.Black;
         private Color SymbolForeBackColor = Color.FromArgb(150, Color.White);
         private Font selectedSmallFont = new Font("Courier New", 8.5f, FontStyle.Bold);
@@ -195,15 +195,26 @@ namespace BrrrBayBay.ATCSharp
                     drawCrosshairAndScale(g);
                 }
 
-
                 if (!base.mouseIsDragging)
                 {
                     List<AircraftSymbol> aircraftsToDraw = getAircraftsWithinView();
+                    AircraftSymbol selectedAc = null;
+                    
                     foreach (AircraftSymbol ac in aircraftsToDraw)
                     {
-                        int x = getScreenXPixelFromLongtitude(ac.Aircraft.Longitude.Value);
-                        int y = getScreenYPixelFromLattitude(ac.Aircraft.Latitude.Value);
-                        drawAircraft(g, ac);
+                        if (ac.IsSelected)
+                        {
+                            selectedAc = ac;
+                        }
+                        else
+                        {
+                            drawAircraft(g, ac);
+                        }
+                    }
+                    // Always draw the selected aircraft last so that it will be drawn over all others
+                    if (selectedAc != null)
+                    {
+                        drawAircraft(g, selectedAc);
                     }
                 }
             }
