@@ -106,6 +106,10 @@
       <Project>{a024e753-7bb5-415a-86a0-e43a291c1e81}</Project>
       <Name>BrrrBayBay.AircraftTracking</Name>
     </ProjectReference>
+    <ProjectReference Include="..\BrrrBayBay.AirspaceLib\BrrrBayBay.AirspaceLib.csproj">
+      <Project>{25d24ab5-9e46-4f8f-946b-adef08943332}</Project>
+      <Name>BrrrBayBay.AirspaceLib</Name>
+    </ProjectReference>
     <ProjectReference Include="..\BrrrBayBay.ATCSharp.Common\BrrrBayBay.ATCSharp.Common.csproj">
       <Project>{be967bbd-6829-4677-90b8-161371491c14}</Project>
       <Name>BrrrBayBay.ATCSharp.Common</Name>
@@ -114,6 +118,14 @@
       <Project>{bb2e1b58-358a-4faf-877c-83eb8f8d7176}</Project>
       <Name>BrrrBayBay.OsmLibrary</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Airspaces\EHv14_5.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Airspaces\Germany20140306OpenAir.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

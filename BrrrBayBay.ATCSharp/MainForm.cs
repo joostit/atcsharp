@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using BrrrBayBay.ATCSharp.Common;
 using BrrrBayBay.ATCSharp.Settings;
+using BrrrBayBay.AirspaceLib;
 
 namespace BrrrBayBay.ATCSharp
 {
@@ -24,6 +25,9 @@ namespace BrrrBayBay.ATCSharp
 
         public MainForm()
         {
+            // ToDo remove this function call (and the function itself)
+            ThreadPool.QueueUserWorkItem(debugCode);
+
             InitializeComponent();
             this.DoubleBuffered = true;
             this.SetStyle(ControlStyles.OptimizedDoubleBuffer, true);
@@ -81,6 +85,13 @@ namespace BrrrBayBay.ATCSharp
             else radarViewButton.Checked = true;
         }
 
+
+        private void debugCode(object na)
+        {
+            OpenAirHandler oah = new OpenAirHandler();
+            oah.Load("Airspaces\\EHv14_5.txt");
+            GC.KeepAlive(oah);
+        }
 
 
         private void initTracking(object na)
