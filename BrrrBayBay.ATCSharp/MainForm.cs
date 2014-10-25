@@ -251,6 +251,11 @@ namespace BrrrBayBay.ATCSharp
             plot.ZoomOut();
         }
 
+        private void traceAllCheck_CheckedChanged(object sender, EventArgs e)
+        {
+            plot.DrawAllTraces = traceAllCheck.Checked;
+        }
+
         
     }
 }

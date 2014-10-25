@@ -30,12 +30,28 @@ namespace BrrrBayBay.ATCSharp
 
         public RuntimeSettings RuntimeConfig { get; set; }
 
-        public Boolean DrawAllTraces { get; set; }
+        private bool drawAllTraces = false;
+
+        public Boolean DrawAllTraces
+        {
+            get
+            {
+                return drawAllTraces;
+            }
+            set
+            {
+                drawAllTraces = value;
+                if (this.IsHandleCreated)
+                {
+                    this.Invalidate();
+                }
+            }
+        }
 
         public FlightChartCanvas()
         {
             this.BackColor = Color.Black;
-            DrawAllTraces = true;
+            drawAllTraces = true;
         }
 
         public void ApplyPlotSettings()
