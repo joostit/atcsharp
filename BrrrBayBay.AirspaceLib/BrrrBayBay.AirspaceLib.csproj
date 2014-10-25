@@ -45,6 +45,7 @@
     <Compile Include="OpenAirHandler.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Types\AirspaceBorder.cs" />
+    <Compile Include="Types\AirspaceBorderArc.cs" />
     <Compile Include="Types\AirspaceBorderCircle.cs" />
     <Compile Include="Types\AirspaceBorderPoint.cs" />
     <Compile Include="Types\AirspaceBorderPointsArc.cs" />

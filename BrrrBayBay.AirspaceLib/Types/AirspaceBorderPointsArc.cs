@@ -9,20 +9,37 @@ namespace BrrrBayBay.AirspaceLib.Types
     class AirspaceBorderPointsArc : AirspaceBorder
     {
 
-        public Coordinate PoinA { get; set; }
+        public Coordinate PointA { get; set; }
 
-        public Coordinate PoinB { get; set; }
+        public Coordinate PointB { get; set; }
 
-        public string VariableString { get; set; }
+        public Coordinate Center { get; set; }
+
+        public bool ClockWise { get; set; }
 
         public AirspaceBorderPointsArc()
         {
 
         }
 
-        public AirspaceBorderPointsArc(string OpenAirCommand, string variableString)
+        public AirspaceBorderPointsArc(Coordinate pointA, Coordinate pointB, Coordinate center, bool clockWise)
         {
-            VariableString = variableString;
+            this.PointA = pointA;
+            this.PointB = pointB;
+            this.Center = center;
+            this.ClockWise = clockWise;
+        }
+
+        public override string ToString()
+        {
+            if (PointA != null && PointB != null & Center != null)
+            {
+                return "Arc from " + PointA.ToString() + " to " + PointB.ToString();
+            }
+            else
+            {
+                return base.ToString();
+            }
         }
 
     }

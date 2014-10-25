@@ -90,6 +90,8 @@ namespace BrrrBayBay.ATCSharp
         {
             OpenAirHandler oah = new OpenAirHandler();
             oah.Load("Airspaces\\EHv14_5.txt");
+            oah.Load("Airspaces\\Germany20140306OpenAir.txt");
+
             GC.KeepAlive(oah);
         }
 

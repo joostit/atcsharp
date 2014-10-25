@@ -133,12 +133,32 @@ namespace BrrrBayBay.AirspaceLib
 
         private void AddPointArc(string line)
         {
-            // ToDo: Implement
+            string paramString = line.Remove(0, 2).Trim();
+            int splitPoint = paramString.IndexOf(',');
+            string p1String = paramString.Substring(0, splitPoint).Trim();
+            string p2String = paramString.Substring(splitPoint + 1).Trim();
+            
+            AirspaceBorderPointsArc arc = new AirspaceBorderPointsArc();
+
+            arc.PointA = coordinateStringToCoordinate(p1String);
+            arc.PointB = coordinateStringToCoordinate(p2String);
+            arc.Center = coordinateStringToCoordinate(var_X);
+            arc.ClockWise = !(var_D == "-");
+            currentAirspace.Points.Add(arc);
         }
 
         private void AddArc(string line)
         {
-            // ToDo: Implement
+            string paramString = line.Remove(0, 2).Trim();
+            string[] pars = paramString.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+
+            AirspaceBorderArc arc = new AirspaceBorderArc();
+            arc.Radius = Convert.ToDouble(pars[0].Trim(), CultureInfo.InvariantCulture);
+            arc.AngleStart = Convert.ToDouble(pars[1].Trim(), CultureInfo.InvariantCulture);
+            arc.AngleEnd = Convert.ToDouble(pars[2].Trim(), CultureInfo.InvariantCulture);
+            arc.ClockWise = !(var_D == "-");
+            arc.Center = coordinateStringToCoordinate(var_X);
+            currentAirspace.Points.Add(arc);
         }
 
         private void AddPolygonPoint(string line)
