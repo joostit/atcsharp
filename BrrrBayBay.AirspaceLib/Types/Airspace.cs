@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace BrrrBayBay.AirspaceLib.Types
 {
-    public class Airspace
+    public  class Airspace
     {
         public AirspaceTypes AirspaceType { get; set; }
 
@@ -39,5 +39,31 @@ namespace BrrrBayBay.AirspaceLib.Types
             }
         }
 
+
+        /// <summary>
+        /// Returns if this airspace is within the specified viewport
+        /// </summary>
+        /// <param name="minLon"></param>
+        /// <param name="minLat"></param>
+        /// <param name="maxLon"></param>
+        /// <param name="maxLat"></param>
+        /// <returns></returns>
+        public bool IsInViewport(double minLon, double minLat, double maxLon, double maxLat)
+        {
+            bool retVal = true;
+
+
+            // ToDo: Add more intelligent determination algorithm, using point-in-polygon.
+
+            foreach (AirspaceBorder b in Points)
+            {
+                if (b.isInViewPort(minLon, minLat, maxLon, maxLat))
+                {
+                    retVal = true;
+                    break;
+                }
+            }
+            return retVal;
+        }
     }
 }

@@ -48,6 +48,17 @@ namespace BrrrBayBay.AirspaceLib
         private AirspaceCollection airspaces = new AirspaceCollection();
 
         /// <summary>
+        /// Gets the collection of loaded airspaces
+        /// </summary>
+        public AirspaceCollection Airspaces
+        {
+            get
+            {
+                return airspaces;
+            }
+        }
+
+        /// <summary>
         /// The character which identifies a comments line
         /// </summary>
         private static char commentsChar = '*';

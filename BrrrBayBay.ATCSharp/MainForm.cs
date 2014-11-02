@@ -22,17 +22,19 @@ namespace BrrrBayBay.ATCSharp
         private AircraftTracker tracker;
         private System.Windows.Forms.Timer updateTimer = new System.Windows.Forms.Timer();
         private int updateInterval = 500;
+        private AirspaceCollection airspaces = null;
+        private string AirspaceFolder = "Airspaces\\";
 
         public MainForm()
         {
-            // ToDo remove this function call (and the function itself)
-            ThreadPool.QueueUserWorkItem(debugCode);
-
             InitializeComponent();
             this.DoubleBuffered = true;
             this.SetStyle(ControlStyles.OptimizedDoubleBuffer, true);
             Settings = loadSettings();
-            plot.setSettings(Settings.MapControlSettings);
+            loadAirspaces();
+            Settings.MapControlSettings.MapDataPath = "D:\\ATCSharp\\Maps";
+            Settings.MapControlSettings.TileSource = OsmLibrary.TileSources.Files;
+            plot.setSettings(Settings.MapControlSettings, airspaces);
             plot.RuntimeConfig = Settings.RuntimeSettings;
             plot.AircraftSelected += plot_AircraftSelected;
             updateTimer.Tick += updateTimer_Tick;
@@ -83,16 +85,6 @@ namespace BrrrBayBay.ATCSharp
 
             if (Settings.RuntimeSettings.PlotSettings.PlotType == AircraftPlotTypes.Map) mapViewButton.Checked = true;
             else radarViewButton.Checked = true;
-        }
-
-
-        private void debugCode(object na)
-        {
-            OpenAirHandler oah = new OpenAirHandler();
-            oah.Load("Airspaces\\EHv14_5.txt");
-            oah.Load("Airspaces\\Germany20140306OpenAir.txt");
-
-            GC.KeepAlive(oah);
         }
 
 
@@ -157,6 +149,27 @@ namespace BrrrBayBay.ATCSharp
             longtitudeBox.DataBindings.Add(new Binding("Text", plot, "Longtitude"));
             LattitudeBox.DataBindings.Add(new Binding("Text", plot, "Lattitude"));
             zoomLevelBox.DataBindings.Add(new Binding("Text", plot, "ZoomLevel"));
+        }
+
+
+        private void loadAirspaces()
+        {
+            string[] files = Directory.GetFiles(AirspaceFolder);
+            
+            OpenAirHandler oah = new OpenAirHandler();
+
+            foreach (string path in files)
+            {
+                try
+                {
+                    oah.Load("Airspaces\\EHv14_5.txt");
+                }
+                catch (Exception exc)
+                {
+                    MessageBox.Show("Error while loading OpenAir airspace file'" + Path.GetFileName(path) + "':\n" + exc.Message, "Airspace definition error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            airspaces = oah.Airspaces;
         }
 
 

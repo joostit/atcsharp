@@ -418,6 +418,24 @@ namespace BrrrBayBay.OsmLibrary
             return (int)Math.Round(val);
         }
 
+        protected int getLongtitudeFromScreenXPixel(double xPx)
+        {
+            // ToDo: Implement
+            double tileXCoordinate = tileManager.Utils.GetTileX(lonPoint, zoomLevel);
+            double centerTileX = getCenterTileX();
+            double val = ((tileXCoordinate - centerTileX) * tileManager.Utils.TileSize) + (this.Width / 2.0);
+            return (int)Math.Round(val);
+        }
+
+        protected int getLattitudeScreenYPixel(double yPx)
+        {
+            // ToDo: Implement
+            double tileYCoordinate = tileManager.Utils.GetTileY(latPoint, zoomLevel);
+            double centerTileY = getCenterTileY();
+            double val = ((tileYCoordinate - centerTileY) * tileManager.Utils.TileSize) + (this.Height / 2.0);
+            return (int)Math.Round(val);
+        }
+
         protected int getBufferXPixelFromLongtitude(double longtitude)
         {
             double tileXCoordinate = tileManager.Utils.GetTileX(longtitude, zoomLevel);

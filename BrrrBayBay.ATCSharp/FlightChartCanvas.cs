@@ -1,4 +1,5 @@
 ﻿using BrrrBayBay.AircraftTracking;
+using BrrrBayBay.AirspaceLib;
 using BrrrBayBay.ATCSharp.Settings;
 using BrrrBayBay.OsmLibrary;
 using System;
@@ -28,9 +29,12 @@ namespace BrrrBayBay.ATCSharp
         private Pen tracePen = new Pen(Color.Gray);
         private Pen selectedTracePen = new Pen(Color.Red, 2);
 
+        private Pen AirspaceBorderPen = new Pen(Color.Orange, 2);
+
         public RuntimeSettings RuntimeConfig { get; set; }
 
         private bool drawAllTraces = false;
+        private AirspaceCollection airspaces;
 
         public Boolean DrawAllTraces
         {
@@ -53,6 +57,14 @@ namespace BrrrBayBay.ATCSharp
             this.BackColor = Color.Black;
             drawAllTraces = true;
         }
+
+
+        public void setSettings(MapSettings settings, AirspaceCollection airspaces)
+        {
+            this.airspaces = airspaces;
+            base.setSettings(settings);
+        }
+
 
         public void ApplyPlotSettings()
         {
@@ -209,6 +221,7 @@ namespace BrrrBayBay.ATCSharp
                 {
                     g.Clear(BackColor);
                     drawCrosshairAndScale(g);
+                    drawAirspaces(g);
                 }
 
                 if (!base.mouseIsDragging)
@@ -380,6 +393,17 @@ namespace BrrrBayBay.ATCSharp
             g.DrawLine(crosshairPen, center.X, 0, center.X, this.Height);
             g.DrawLine(crosshairPen, 0, center.Y, this.Width, center.Y);
         }
+
+
+
+        private void drawAirspaces(Graphics g)
+        {
+            // ToDo: Implement
+            //AirspaceCollection inView = airspaces.getAirspacesWithinViewPort(getBufferXPixelFromLongtitude
+
+
+        }
+
 
 
         private void drawScaleCircle(Graphics g, Pen linePen, Brush txtBrush, double meters)
