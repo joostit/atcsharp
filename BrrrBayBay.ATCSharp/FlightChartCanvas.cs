@@ -1,5 +1,6 @@
 ﻿using BrrrBayBay.AircraftTracking;
 using BrrrBayBay.AirspaceLib;
+using BrrrBayBay.AirspaceLib.Types;
 using BrrrBayBay.ATCSharp.Settings;
 using BrrrBayBay.OsmLibrary;
 using System;
@@ -212,7 +213,7 @@ namespace BrrrBayBay.ATCSharp
                     return;
                 }
 
-                // Only if we're in Map mode, we let the mapCanvas to the plotting
+                // Only if we're in Map mode, we let the mapCanvas do the plotting
                 if (RuntimeConfig.PlotSettings.PlotType == AircraftPlotTypes.Map)
                 {
                     base.OnPaint(e);
@@ -221,6 +222,10 @@ namespace BrrrBayBay.ATCSharp
                 {
                     g.Clear(BackColor);
                     drawCrosshairAndScale(g);
+                }
+
+                if (!mouseIsDragging)
+                {
                     drawAirspaces(g);
                 }
 
@@ -341,7 +346,7 @@ namespace BrrrBayBay.ATCSharp
             int? lastX = null;
             int? lastY = null;
 
-            foreach (Coordinate co in ac.Aircraft.ShortCoordinates)
+            foreach (BrrrBayBay.AircraftTracking.Coordinate co in ac.Aircraft.ShortCoordinates)
             {
                 int x = getScreenXPixelFromLongtitude(co.Longitude);
                 int y = getScreenYPixelFromLattitude(co.Latitude);
@@ -399,11 +404,56 @@ namespace BrrrBayBay.ATCSharp
         private void drawAirspaces(Graphics g)
         {
             // ToDo: Implement
-            //AirspaceCollection inView = airspaces.getAirspacesWithinViewPort(getBufferXPixelFromLongtitude
+            AirspaceCollection toDraw = getAllAirspacesInView();
 
+            int x1;
+            int y1;
+            int x2;
+            int y2;
+
+            foreach (Airspace ap in toDraw)
+            {
+                for (int i = 0; i < ap.Points.Count; i++)
+                {
+                    // First get two connecting points
+                    AirspaceBorderPoint ptTo;
+                    AirspaceBorderPoint ptFrom = ap.Points[i] as AirspaceBorderPoint;
+                    if (ptFrom == null) continue;
+
+                    if (i == 0)
+                    {
+                        ptTo = ap.Points[ap.Points.Count - 1] as AirspaceBorderPoint;
+                        if (ptTo == null) continue;
+                    }
+                    else
+                    {
+                        ptTo = ap.Points[i - 1] as AirspaceBorderPoint;
+                        if (ptTo == null) continue;
+                    }
+
+                    x1 = getScreenXPixelFromLongtitude(ptFrom.Point.Longtitude);
+                    y1 = getScreenYPixelFromLattitude(ptFrom.Point.Lattitude);
+                    x2 = getScreenXPixelFromLongtitude(ptTo.Point.Longtitude);
+                    y2 = getScreenYPixelFromLattitude(ptTo.Point.Lattitude);
+
+                    g.DrawLine(AirspaceBorderPen, x1, y1, x2, y2);
+
+                }
+
+
+
+
+            }
 
         }
 
+
+        private AirspaceCollection getAllAirspacesInView()
+        {
+            PointF upperLeft = getLonLatFromScreenPixel(0, 0);
+            PointF topRight = getLonLatFromScreenPixel(this.Size.Height, this.Size.Width);
+            return airspaces.getAirspacesWithinViewPort(upperLeft.X, upperLeft.Y, topRight.X, topRight.Y);
+        }
 
 
         private void drawScaleCircle(Graphics g, Pen linePen, Brush txtBrush, double meters)

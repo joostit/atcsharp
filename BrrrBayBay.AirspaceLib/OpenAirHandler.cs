@@ -139,7 +139,7 @@ namespace BrrrBayBay.AirspaceLib
         {
             double circleRadius = Convert.ToDouble(line.Remove(0, 2).Trim(), CultureInfo.InvariantCulture);
             Coordinate center = coordinateStringToCoordinate(var_X);
-            currentAirspace.Points.Add(new AirspaceBorderCircle(center, circleRadius));
+            currentAirspace.Points.Add(new AirspaceBorderCircle(center, CoordinateConversion.NmtoKm(circleRadius)));
         }
 
         private void AddPointArc(string line)

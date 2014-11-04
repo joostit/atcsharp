@@ -34,8 +34,17 @@ namespace BrrrBayBay.AirspaceLib.Types
 
         public override bool isInViewPort(double minLon, double minLat, double maxLon, double maxLat)
         {
-            // ToDo: Implement
-            return true;
+            if((Point.Lattitude > minLat)
+                && (Point.Lattitude < maxLat)
+                && (Point.Longtitude > minLon)
+                && (Point.Longtitude < maxLon))
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
         }
 
     }

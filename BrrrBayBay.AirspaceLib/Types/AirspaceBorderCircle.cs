@@ -12,8 +12,16 @@ namespace BrrrBayBay.AirspaceLib.Types
 
         public Coordinate Center { get; set; }
 
+        /// <summary>
+        /// Gets or sets the radius in km
+        /// </summary>
         public double Radius { get; set; }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="center"></param>
+        /// <param name="radius">The radius in km</param>
         public AirspaceBorderCircle(Coordinate center, double radius)
         {
             this.Center = center;
@@ -34,7 +42,7 @@ namespace BrrrBayBay.AirspaceLib.Types
 
         public override bool isInViewPort(double minLon, double minLat, double maxLon, double maxLat)
         {
-            Coordinate[] minMaxPoints = BoundingCoordinates(CoordinateConversion.NmtoKm(Radius));
+            Coordinate[] minMaxPoints = BoundingCoordinates(Radius);
 
             if ((minMaxPoints[0].Longtitude > minLon)
                 && (minMaxPoints[1].Longtitude < maxLon)

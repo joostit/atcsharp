@@ -46,12 +46,15 @@ namespace BrrrBayBay.AirspaceLib
         {
             AirspaceCollection retVal = new AirspaceCollection();
 
-            // ToDo: Use Point-in-polygon algorithm to determine airspaces which have their points outside the viewport, but do have borders inside.
-
+            // Make sure the minimums are the lowest values, compared to the maximums
+            double minLattitude = minLat < maxLat ? minLat : maxLat;
+            double maxLattitude = maxLat > minLat ? maxLat : minLat;
+            double minLongtitude = minLon < maxLon ? minLon : maxLon;
+            double maxLontitude = maxLon > minLon ? maxLon : minLon;
 
             foreach (Airspace airspace in this.airspaces)
             {
-                if (airspace.IsInViewport(minLon, minLat, maxLon, maxLat))
+                if (airspace.IsInViewport(minLongtitude, minLattitude, maxLontitude, maxLattitude))
                 {
                     retVal.Add(airspace);
                 }

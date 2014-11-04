@@ -50,11 +50,8 @@ namespace BrrrBayBay.AirspaceLib.Types
         /// <returns></returns>
         public bool IsInViewport(double minLon, double minLat, double maxLon, double maxLat)
         {
-            bool retVal = true;
-
-
+            bool retVal = false;
             // ToDo: Add more intelligent determination algorithm, using point-in-polygon.
-
             foreach (AirspaceBorder b in Points)
             {
                 if (b.isInViewPort(minLon, minLat, maxLon, maxLat))

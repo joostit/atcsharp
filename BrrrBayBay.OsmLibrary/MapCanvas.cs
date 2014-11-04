@@ -282,7 +282,7 @@ namespace BrrrBayBay.OsmLibrary
 
         private void calculateMousePosition(int x, int y)
         {
-            PointF coord = getLongLatFromScreenPixel(x, y);
+            PointF coord = getLonLatFromScreenPixel(x, y);
             raiseCursorChangedEvent(coord.X, coord.Y);
         }
 
@@ -434,7 +434,7 @@ namespace BrrrBayBay.OsmLibrary
             return (int)Math.Round(val);
         }
 
-        protected PointF getLongLatFromScreenPixel(int xPx, int yPx)
+        protected PointF getLonLatFromScreenPixel(int xPx, int yPx)
         {
             double centerTileX = getCenterTileX();
             double centerX = this.Width / 2;
