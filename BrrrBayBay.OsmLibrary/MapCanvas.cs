@@ -33,6 +33,7 @@ namespace BrrrBayBay.OsmLibrary
         private bool mapAvailable = false;
         private bool mouseHasBeenDragged = false;
 
+        public event EventHandler<MapCursorChangedEventArgs> CursorPositionChanged;
 
         public bool MapEnabled { get; set; }
 
@@ -267,9 +268,23 @@ namespace BrrrBayBay.OsmLibrary
                 }
             }
 
+            if (!mouseIsDragging)
+            {
+                calculateMousePosition(e.X, e.Y);
+            }
+            else
+            {
+                raiseCursorChangedEvent();
+            }
+
             base.OnMouseMove(e);
         }
 
+        private void calculateMousePosition(int x, int y)
+        {
+            PointF coord = getLongLatFromScreenPixel(x, y);
+            raiseCursorChangedEvent(coord.X, coord.Y);
+        }
 
         private void applyMouseMove()
         {
@@ -299,6 +314,7 @@ namespace BrrrBayBay.OsmLibrary
         protected override void OnMouseLeave(EventArgs e)
         {
             mouseIsDragging = false;
+            raiseCursorChangedEvent();
         }
 
         protected override void OnInvalidated(InvalidateEventArgs e)
@@ -418,22 +434,32 @@ namespace BrrrBayBay.OsmLibrary
             return (int)Math.Round(val);
         }
 
-        protected int getLongtitudeFromScreenXPixel(double xPx)
+        protected PointF getLongLatFromScreenPixel(int xPx, int yPx)
         {
-            // ToDo: Implement
-            double tileXCoordinate = tileManager.Utils.GetTileX(lonPoint, zoomLevel);
             double centerTileX = getCenterTileX();
-            double val = ((tileXCoordinate - centerTileX) * tileManager.Utils.TileSize) + (this.Width / 2.0);
-            return (int)Math.Round(val);
+            double centerX = this.Width / 2;
+            double pointerXTileIndex = xPx - centerX;
+            double xTileIndex = centerTileX + (pointerXTileIndex / tileManager.Utils.TileSize);
+
+            double centerTileY = getCenterTileY();
+            double centerY = this.Height / 2;
+            double pointerYTileIndex = yPx - centerY;
+            double yTileIndex = centerTileY + (pointerYTileIndex / tileManager.Utils.TileSize);
+
+            PointF coord = TileToWorldPos(xTileIndex, yTileIndex, zoomLevel);
+            return coord;
         }
 
-        protected int getLattitudeScreenYPixel(double yPx)
+
+        public PointF TileToWorldPos(double tile_x, double tile_y, int zoom)
         {
-            // ToDo: Implement
-            double tileYCoordinate = tileManager.Utils.GetTileY(latPoint, zoomLevel);
-            double centerTileY = getCenterTileY();
-            double val = ((tileYCoordinate - centerTileY) * tileManager.Utils.TileSize) + (this.Height / 2.0);
-            return (int)Math.Round(val);
+            PointF p = new Point();
+            double n = Math.PI - ((2.0 * Math.PI * tile_y) / Math.Pow(2.0, zoom));
+
+            p.X = (float)((tile_x / Math.Pow(2.0, zoom) * 360.0) - 180.0);
+            p.Y = (float)(180.0 / Math.PI * Math.Atan(Math.Sinh(n)));
+
+            return p;
         }
 
         protected int getBufferXPixelFromLongtitude(double longtitude)
@@ -647,6 +673,21 @@ namespace BrrrBayBay.OsmLibrary
             if (PropertyChanged != null)
             {
                 PropertyChanged.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            }
+        }
+
+        protected void raiseCursorChangedEvent(double? lon = null, double? lat = null)
+        {
+            if (CursorPositionChanged != null)
+            {
+                if (lon != null && lat != null)
+                {
+                    CursorPositionChanged.Invoke(this, new MapCursorChangedEventArgs(lon.Value, lat.Value));
+                }
+                else
+                {
+                    CursorPositionChanged.Invoke(this, new MapCursorChangedEventArgs());
+                }
             }
         }
 

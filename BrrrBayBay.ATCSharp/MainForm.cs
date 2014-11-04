@@ -13,6 +13,7 @@ using System.Windows.Forms;
 using BrrrBayBay.ATCSharp.Common;
 using BrrrBayBay.ATCSharp.Settings;
 using BrrrBayBay.AirspaceLib;
+using BrrrBayBay.OsmLibrary;
 
 namespace BrrrBayBay.ATCSharp
 {
@@ -37,9 +38,24 @@ namespace BrrrBayBay.ATCSharp
             plot.setSettings(Settings.MapControlSettings, airspaces);
             plot.RuntimeConfig = Settings.RuntimeSettings;
             plot.AircraftSelected += plot_AircraftSelected;
+            plot.CursorPositionChanged += plot_CursorPositionChanged;
             updateTimer.Tick += updateTimer_Tick;
             updateTimer.Interval = updateInterval;
             aircraftListView.SetDoubleBuffered(true);
+        }
+
+        void plot_CursorPositionChanged(object sender, MapCursorChangedEventArgs e)
+        {
+            if (e.IsValid)
+            {
+                cursorLonBox.Text = Math.Round(e.Lontitude, 6).ToString();
+                cursorLatBox.Text = Math.Round(e.Lattitude, 7).ToString();
+            }
+            else
+            {
+                cursorLatBox.Text = "-";
+                cursorLonBox.Text = "-";
+            }
         }
 
 
@@ -146,8 +162,8 @@ namespace BrrrBayBay.ATCSharp
 
         private void initControls()
         {
-            longtitudeBox.DataBindings.Add(new Binding("Text", plot, "Longtitude"));
-            LattitudeBox.DataBindings.Add(new Binding("Text", plot, "Lattitude"));
+            centerLongtitudeBox.DataBindings.Add(new Binding("Text", plot, "Longtitude"));
+            centerLattitudeBox.DataBindings.Add(new Binding("Text", plot, "Lattitude"));
             zoomLevelBox.DataBindings.Add(new Binding("Text", plot, "ZoomLevel"));
         }
 

@@ -33,8 +33,8 @@
             this.label3 = new System.Windows.Forms.Label();
             this.zoomLevelBox = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.longtitudeBox = new System.Windows.Forms.TextBox();
-            this.LattitudeBox = new System.Windows.Forms.TextBox();
+            this.centerLongtitudeBox = new System.Windows.Forms.TextBox();
+            this.centerLattitudeBox = new System.Windows.Forms.TextBox();
             this.aircraftGroup = new System.Windows.Forms.GroupBox();
             this.aircraftListView = new System.Windows.Forms.ListView();
             this.callSignHeader = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
@@ -42,6 +42,8 @@
             this.groundspeedColumn = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.headingColumn = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
+            this.traceGroup = new System.Windows.Forms.GroupBox();
+            this.traceAllCheck = new System.Windows.Forms.CheckBox();
             this.zoomGroup = new System.Windows.Forms.GroupBox();
             this.zoomOutButton = new System.Windows.Forms.Button();
             this.zoomInButton = new System.Windows.Forms.Button();
@@ -54,8 +56,9 @@
             this.settingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.systemToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.helpToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.traceGroup = new System.Windows.Forms.GroupBox();
-            this.traceAllCheck = new System.Windows.Forms.CheckBox();
+            this.cursorGroup = new System.Windows.Forms.GroupBox();
+            this.cursorLonBox = new System.Windows.Forms.TextBox();
+            this.cursorLatBox = new System.Windows.Forms.TextBox();
             this.plot = new BrrrBayBay.ATCSharp.FlightChartCanvas();
             this.mapGroup.SuspendLayout();
             this.chartInfoGroup.SuspendLayout();
@@ -64,10 +67,11 @@
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
             this.splitContainer1.SuspendLayout();
+            this.traceGroup.SuspendLayout();
             this.zoomGroup.SuspendLayout();
             this.viewGroup.SuspendLayout();
             this.menuStrip1.SuspendLayout();
-            this.traceGroup.SuspendLayout();
+            this.cursorGroup.SuspendLayout();
             this.SuspendLayout();
             // 
             // mapGroup
@@ -76,9 +80,9 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.mapGroup.Controls.Add(this.plot);
-            this.mapGroup.Location = new System.Drawing.Point(3, 3);
+            this.mapGroup.Location = new System.Drawing.Point(116, 3);
             this.mapGroup.Name = "mapGroup";
-            this.mapGroup.Size = new System.Drawing.Size(810, 444);
+            this.mapGroup.Size = new System.Drawing.Size(697, 444);
             this.mapGroup.TabIndex = 1;
             this.mapGroup.TabStop = false;
             this.mapGroup.Text = "Chart";
@@ -89,9 +93,9 @@
             this.chartInfoGroup.Controls.Add(this.label3);
             this.chartInfoGroup.Controls.Add(this.zoomLevelBox);
             this.chartInfoGroup.Controls.Add(this.label1);
-            this.chartInfoGroup.Controls.Add(this.longtitudeBox);
-            this.chartInfoGroup.Controls.Add(this.LattitudeBox);
-            this.chartInfoGroup.Location = new System.Drawing.Point(3, 453);
+            this.chartInfoGroup.Controls.Add(this.centerLongtitudeBox);
+            this.chartInfoGroup.Controls.Add(this.centerLattitudeBox);
+            this.chartInfoGroup.Location = new System.Drawing.Point(116, 450);
             this.chartInfoGroup.Name = "chartInfoGroup";
             this.chartInfoGroup.Size = new System.Drawing.Size(377, 49);
             this.chartInfoGroup.TabIndex = 2;
@@ -124,21 +128,21 @@
             this.label1.TabIndex = 2;
             this.label1.Text = "Center:";
             // 
-            // longtitudeBox
+            // centerLongtitudeBox
             // 
-            this.longtitudeBox.Location = new System.Drawing.Point(161, 19);
-            this.longtitudeBox.Name = "longtitudeBox";
-            this.longtitudeBox.ReadOnly = true;
-            this.longtitudeBox.Size = new System.Drawing.Size(100, 20);
-            this.longtitudeBox.TabIndex = 1;
+            this.centerLongtitudeBox.Location = new System.Drawing.Point(161, 19);
+            this.centerLongtitudeBox.Name = "centerLongtitudeBox";
+            this.centerLongtitudeBox.ReadOnly = true;
+            this.centerLongtitudeBox.Size = new System.Drawing.Size(100, 20);
+            this.centerLongtitudeBox.TabIndex = 1;
             // 
-            // LattitudeBox
+            // centerLattitudeBox
             // 
-            this.LattitudeBox.Location = new System.Drawing.Point(55, 19);
-            this.LattitudeBox.Name = "LattitudeBox";
-            this.LattitudeBox.ReadOnly = true;
-            this.LattitudeBox.Size = new System.Drawing.Size(100, 20);
-            this.LattitudeBox.TabIndex = 0;
+            this.centerLattitudeBox.Location = new System.Drawing.Point(55, 19);
+            this.centerLattitudeBox.Name = "centerLattitudeBox";
+            this.centerLattitudeBox.ReadOnly = true;
+            this.centerLattitudeBox.Size = new System.Drawing.Size(100, 20);
+            this.centerLattitudeBox.TabIndex = 0;
             // 
             // aircraftGroup
             // 
@@ -204,6 +208,7 @@
             // 
             // splitContainer1.Panel1
             // 
+            this.splitContainer1.Panel1.Controls.Add(this.cursorGroup);
             this.splitContainer1.Panel1.Controls.Add(this.traceGroup);
             this.splitContainer1.Panel1.Controls.Add(this.zoomGroup);
             this.splitContainer1.Panel1.Controls.Add(this.viewGroup);
@@ -219,23 +224,43 @@
             this.splitContainer1.SplitterDistance = 816;
             this.splitContainer1.TabIndex = 4;
             // 
+            // traceGroup
+            // 
+            this.traceGroup.Controls.Add(this.traceAllCheck);
+            this.traceGroup.Location = new System.Drawing.Point(12, 180);
+            this.traceGroup.Name = "traceGroup";
+            this.traceGroup.Size = new System.Drawing.Size(98, 49);
+            this.traceGroup.TabIndex = 5;
+            this.traceGroup.TabStop = false;
+            this.traceGroup.Text = "Trace";
+            // 
+            // traceAllCheck
+            // 
+            this.traceAllCheck.AutoSize = true;
+            this.traceAllCheck.Location = new System.Drawing.Point(6, 21);
+            this.traceAllCheck.Name = "traceAllCheck";
+            this.traceAllCheck.Size = new System.Drawing.Size(37, 17);
+            this.traceAllCheck.TabIndex = 0;
+            this.traceAllCheck.Text = "All";
+            this.traceAllCheck.UseVisualStyleBackColor = true;
+            this.traceAllCheck.CheckedChanged += new System.EventHandler(this.traceAllCheck_CheckedChanged);
+            // 
             // zoomGroup
             // 
-            this.zoomGroup.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.zoomGroup.Controls.Add(this.zoomOutButton);
             this.zoomGroup.Controls.Add(this.zoomInButton);
-            this.zoomGroup.Location = new System.Drawing.Point(527, 453);
+            this.zoomGroup.Location = new System.Drawing.Point(12, 91);
             this.zoomGroup.Name = "zoomGroup";
-            this.zoomGroup.Size = new System.Drawing.Size(175, 49);
+            this.zoomGroup.Size = new System.Drawing.Size(98, 83);
             this.zoomGroup.TabIndex = 4;
             this.zoomGroup.TabStop = false;
             this.zoomGroup.Text = "Zoom";
             // 
             // zoomOutButton
             // 
-            this.zoomOutButton.Location = new System.Drawing.Point(87, 17);
+            this.zoomOutButton.Location = new System.Drawing.Point(6, 46);
             this.zoomOutButton.Name = "zoomOutButton";
-            this.zoomOutButton.Size = new System.Drawing.Size(75, 23);
+            this.zoomOutButton.Size = new System.Drawing.Size(86, 23);
             this.zoomOutButton.TabIndex = 1;
             this.zoomOutButton.Text = "Zoom out";
             this.zoomOutButton.UseVisualStyleBackColor = true;
@@ -245,7 +270,7 @@
             // 
             this.zoomInButton.Location = new System.Drawing.Point(6, 17);
             this.zoomInButton.Name = "zoomInButton";
-            this.zoomInButton.Size = new System.Drawing.Size(75, 23);
+            this.zoomInButton.Size = new System.Drawing.Size(86, 23);
             this.zoomInButton.TabIndex = 0;
             this.zoomInButton.Text = "Zoom in";
             this.zoomInButton.UseVisualStyleBackColor = true;
@@ -253,12 +278,11 @@
             // 
             // viewGroup
             // 
-            this.viewGroup.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.viewGroup.Controls.Add(this.mapViewButton);
             this.viewGroup.Controls.Add(this.radarViewButton);
-            this.viewGroup.Location = new System.Drawing.Point(386, 453);
+            this.viewGroup.Location = new System.Drawing.Point(12, 3);
             this.viewGroup.Name = "viewGroup";
-            this.viewGroup.Size = new System.Drawing.Size(135, 49);
+            this.viewGroup.Size = new System.Drawing.Size(98, 82);
             this.viewGroup.TabIndex = 3;
             this.viewGroup.TabStop = false;
             this.viewGroup.Text = "View";
@@ -278,7 +302,7 @@
             // radarViewButton
             // 
             this.radarViewButton.AutoSize = true;
-            this.radarViewButton.Location = new System.Drawing.Point(58, 20);
+            this.radarViewButton.Location = new System.Drawing.Point(6, 43);
             this.radarViewButton.Name = "radarViewButton";
             this.radarViewButton.Size = new System.Drawing.Size(54, 17);
             this.radarViewButton.TabIndex = 7;
@@ -335,27 +359,33 @@
             this.helpToolStripMenuItem.Size = new System.Drawing.Size(44, 20);
             this.helpToolStripMenuItem.Text = "&Help";
             // 
-            // traceGroup
+            // cursorGroup
             // 
-            this.traceGroup.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.traceGroup.Controls.Add(this.traceAllCheck);
-            this.traceGroup.Location = new System.Drawing.Point(708, 453);
-            this.traceGroup.Name = "traceGroup";
-            this.traceGroup.Size = new System.Drawing.Size(86, 49);
-            this.traceGroup.TabIndex = 5;
-            this.traceGroup.TabStop = false;
-            this.traceGroup.Text = "Trace";
+            this.cursorGroup.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.cursorGroup.Controls.Add(this.cursorLonBox);
+            this.cursorGroup.Controls.Add(this.cursorLatBox);
+            this.cursorGroup.Location = new System.Drawing.Point(499, 450);
+            this.cursorGroup.Name = "cursorGroup";
+            this.cursorGroup.Size = new System.Drawing.Size(222, 49);
+            this.cursorGroup.TabIndex = 6;
+            this.cursorGroup.TabStop = false;
+            this.cursorGroup.Text = "Cursor";
             // 
-            // traceAllCheck
+            // cursorLonBox
             // 
-            this.traceAllCheck.AutoSize = true;
-            this.traceAllCheck.Location = new System.Drawing.Point(6, 21);
-            this.traceAllCheck.Name = "traceAllCheck";
-            this.traceAllCheck.Size = new System.Drawing.Size(37, 17);
-            this.traceAllCheck.TabIndex = 0;
-            this.traceAllCheck.Text = "All";
-            this.traceAllCheck.UseVisualStyleBackColor = true;
-            this.traceAllCheck.CheckedChanged += new System.EventHandler(this.traceAllCheck_CheckedChanged);
+            this.cursorLonBox.Location = new System.Drawing.Point(112, 19);
+            this.cursorLonBox.Name = "cursorLonBox";
+            this.cursorLonBox.ReadOnly = true;
+            this.cursorLonBox.Size = new System.Drawing.Size(100, 20);
+            this.cursorLonBox.TabIndex = 1;
+            // 
+            // cursorLatBox
+            // 
+            this.cursorLatBox.Location = new System.Drawing.Point(6, 19);
+            this.cursorLatBox.Name = "cursorLatBox";
+            this.cursorLatBox.ReadOnly = true;
+            this.cursorLatBox.Size = new System.Drawing.Size(100, 20);
+            this.cursorLatBox.TabIndex = 0;
             // 
             // plot
             // 
@@ -367,7 +397,7 @@
             this.plot.MapEnabled = true;
             this.plot.Name = "plot";
             this.plot.RuntimeConfig = null;
-            this.plot.Size = new System.Drawing.Size(804, 425);
+            this.plot.Size = new System.Drawing.Size(691, 425);
             this.plot.TabIndex = 0;
             // 
             // MainForm
@@ -391,13 +421,15 @@
             this.splitContainer1.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).EndInit();
             this.splitContainer1.ResumeLayout(false);
+            this.traceGroup.ResumeLayout(false);
+            this.traceGroup.PerformLayout();
             this.zoomGroup.ResumeLayout(false);
             this.viewGroup.ResumeLayout(false);
             this.viewGroup.PerformLayout();
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
-            this.traceGroup.ResumeLayout(false);
-            this.traceGroup.PerformLayout();
+            this.cursorGroup.ResumeLayout(false);
+            this.cursorGroup.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -408,8 +440,8 @@
         private BrrrBayBay.ATCSharp.FlightChartCanvas plot;
         private System.Windows.Forms.GroupBox mapGroup;
         private System.Windows.Forms.GroupBox chartInfoGroup;
-        private System.Windows.Forms.TextBox LattitudeBox;
-        private System.Windows.Forms.TextBox longtitudeBox;
+        private System.Windows.Forms.TextBox centerLattitudeBox;
+        private System.Windows.Forms.TextBox centerLongtitudeBox;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TextBox zoomLevelBox;
         private System.Windows.Forms.Label label1;
@@ -434,6 +466,9 @@
         private System.Windows.Forms.Button zoomInButton;
         private System.Windows.Forms.GroupBox traceGroup;
         private System.Windows.Forms.CheckBox traceAllCheck;
+        private System.Windows.Forms.GroupBox cursorGroup;
+        private System.Windows.Forms.TextBox cursorLonBox;
+        private System.Windows.Forms.TextBox cursorLatBox;
     }
 }
 
