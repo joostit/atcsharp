@@ -16,7 +16,7 @@ namespace BrrrBayBay.AirspaceLib.Types
 
         public bool ClockWise { get; set; }
 
-        public Coordinate Center { get; set; }
+        public LatLon Center { get; set; }
 
         public AirspaceBorderArc()
         {

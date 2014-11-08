@@ -138,7 +138,7 @@ namespace BrrrBayBay.AirspaceLib
         private void DrawCircle(string line)
         {
             double circleRadius = Convert.ToDouble(line.Remove(0, 2).Trim(), CultureInfo.InvariantCulture);
-            Coordinate center = coordinateStringToCoordinate(var_X);
+            LatLon center = coordinateStringToCoordinate(var_X);
             currentAirspace.Points.Add(new AirspaceBorderCircle(center, CoordinateConversion.NmtoKm(circleRadius)));
         }
 
@@ -175,7 +175,7 @@ namespace BrrrBayBay.AirspaceLib
         private void AddPolygonPoint(string line)
         {
             string coordString = line.Remove(0, 2).Trim();
-            Coordinate coord = coordinateStringToCoordinate(coordString);
+            LatLon coord = coordinateStringToCoordinate(coordString);
             currentAirspace.Points.Add(new AirspaceBorderPoint(coord));
         }
 
@@ -334,9 +334,9 @@ namespace BrrrBayBay.AirspaceLib
         /// </summary>
         /// <param name="coordString"></param>
         /// <returns></returns>
-        private Coordinate coordinateStringToCoordinate(string coordString)
+        private LatLon coordinateStringToCoordinate(string coordString)
         {
-            Coordinate retVal = new Coordinate();
+            LatLon retVal = new LatLon();
             bool positiveLattitude = false;
             bool positiveLongtitude = false;
             int latLonSplit;

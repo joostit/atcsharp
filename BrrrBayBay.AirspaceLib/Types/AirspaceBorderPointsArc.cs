@@ -9,11 +9,11 @@ namespace BrrrBayBay.AirspaceLib.Types
     class AirspaceBorderPointsArc : AirspaceBorder
     {
 
-        public Coordinate PointA { get; set; }
+        public LatLon PointA { get; set; }
 
-        public Coordinate PointB { get; set; }
+        public LatLon PointB { get; set; }
 
-        public Coordinate Center { get; set; }
+        public LatLon Center { get; set; }
 
         public bool ClockWise { get; set; }
 
@@ -22,7 +22,7 @@ namespace BrrrBayBay.AirspaceLib.Types
 
         }
 
-        public AirspaceBorderPointsArc(Coordinate pointA, Coordinate pointB, Coordinate center, bool clockWise)
+        public AirspaceBorderPointsArc(LatLon pointA, LatLon pointB, LatLon center, bool clockWise)
         {
             this.PointA = pointA;
             this.PointB = pointB;

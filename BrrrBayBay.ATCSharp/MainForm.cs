@@ -116,21 +116,30 @@ namespace BrrrBayBay.ATCSharp
             }
             catch (Exception exc)
             {
-                DialogResult res = MessageBox.Show("Error while initialising aircraft tracking:\n\n" + exc.Message + "\n\n\nShow system settings? (Choosing 'No' will close the application)", "Error", MessageBoxButtons.YesNo, MessageBoxIcon.Error);
+                DialogResult res = MessageBox.Show("Error while initialising aircraft tracking:\n\n" + exc.Message + "\n\n\nShow system settings? (Choosing 'No' will run the application in offline mode)", "Error", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Error);
 
-                if (res == System.Windows.Forms.DialogResult.Yes)
+                switch (res)
                 {
-                    this.Invoke(new MethodInvoker(delegate()
-                    {
-                        showSettings(true);
-                    }));
-                }
-                else
-                {
-                    this.Invoke(new MethodInvoker(delegate()
-                    {
-                        this.Close();
-                    }));
+                    case System.Windows.Forms.DialogResult.Yes:
+                        this.Invoke(new MethodInvoker(delegate()
+                        {
+                            showSettings(true);
+                        }));
+                        break;
+
+                    case System.Windows.Forms.DialogResult.No:
+
+                        break;
+
+                    case System.Windows.Forms.DialogResult.Cancel:
+                        this.Invoke(new MethodInvoker(delegate()
+                        {
+                            this.Close();
+                        }));
+                        break;
+
+                    default:
+                        throw new Exception("Invalid DialogResult");
                 }
 
             }

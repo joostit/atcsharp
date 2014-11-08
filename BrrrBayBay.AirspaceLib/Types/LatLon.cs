@@ -7,18 +7,18 @@ using System.Threading.Tasks;
 
 namespace BrrrBayBay.AirspaceLib.Types
 {
-    public class Coordinate
+    public class LatLon
     {
         public double Lattitude { get; set; }
         public double Longtitude { get; set; }
         
         
-        public Coordinate()
+        public LatLon()
         {
 
         }
 
-        public Coordinate(double lon, double lat)
+        public LatLon(double lon, double lat)
         {
             Lattitude = lat;
             Longtitude = lon;

@@ -8,14 +8,14 @@ namespace BrrrBayBay.AirspaceLib.Types
 {
     public class AirspaceBorderPoint : AirspaceBorder
     {
-        public Coordinate Point { get; set; }
+        public LatLon Point { get; set; }
 
         public AirspaceBorderPoint()
         {
 
         }
 
-        public AirspaceBorderPoint(Coordinate point)
+        public AirspaceBorderPoint(LatLon point)
         {
             this.Point = point;
         }

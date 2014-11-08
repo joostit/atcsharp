@@ -7,10 +7,10 @@ using System.Threading.Tasks;
 
 namespace BrrrBayBay.AirspaceLib.Types
 {
-    class AirspaceBorderCircle : AirspaceBorder
+    public class AirspaceBorderCircle : AirspaceBorder
     {
 
-        public Coordinate Center { get; set; }
+        public LatLon Center { get; set; }
 
         /// <summary>
         /// Gets or sets the radius in km
@@ -22,7 +22,7 @@ namespace BrrrBayBay.AirspaceLib.Types
         /// </summary>
         /// <param name="center"></param>
         /// <param name="radius">The radius in km</param>
-        public AirspaceBorderCircle(Coordinate center, double radius)
+        public AirspaceBorderCircle(LatLon center, double radius)
         {
             this.Center = center;
             this.Radius = radius;
@@ -42,7 +42,7 @@ namespace BrrrBayBay.AirspaceLib.Types
 
         public override bool isInViewPort(double minLon, double minLat, double maxLon, double maxLat)
         {
-            Coordinate[] minMaxPoints = BoundingCoordinates(Radius);
+            LatLon[] minMaxPoints = BoundingCoordinates(Radius);
 
             if ((minMaxPoints[0].Longtitude > minLon)
                 && (minMaxPoints[1].Longtitude < maxLon)
@@ -63,7 +63,7 @@ namespace BrrrBayBay.AirspaceLib.Types
         /// </summary>
         /// <param name="distance">distance in km</param>
         /// <returns></returns>
-        public Coordinate[] BoundingCoordinates(double distance)
+        public LatLon[] BoundingCoordinates(double distance)
         {
 
             if (distance < 0d)
@@ -97,10 +97,10 @@ namespace BrrrBayBay.AirspaceLib.Types
                 maxLon = MAX_LON;
             }
 
-            return new Coordinate[]
+            return new LatLon[]
             {
-                new Coordinate(minLat  / Math.PI / 180, minLon  / Math.PI / 180),
-                new Coordinate(maxLat / Math.PI / 180, maxLon  / Math.PI / 180)
+                new LatLon(minLat  / Math.PI / 180, minLon  / Math.PI / 180),
+                new LatLon(maxLat / Math.PI / 180, maxLon  / Math.PI / 180)
             };
         }
 

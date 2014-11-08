@@ -50,7 +50,7 @@
     <Compile Include="Types\AirspaceBorderPoint.cs" />
     <Compile Include="Types\AirspaceBorderPointsArc.cs" />
     <Compile Include="Types\AirspaceTypes.cs" />
-    <Compile Include="Types\Coordinate.cs" />
+    <Compile Include="Types\LatLon.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\BrrrBayBay.ATCSharp.Common\BrrrBayBay.ATCSharp.Common.csproj">

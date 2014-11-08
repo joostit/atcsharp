@@ -405,38 +405,42 @@ namespace BrrrBayBay.ATCSharp
         {
             // ToDo: Implement
             AirspaceCollection toDraw = getAllAirspacesInView();
-
-            int x1;
-            int y1;
-            int x2;
-            int y2;
+            AirspaceBorderPoint ptTo;
+            AirspaceBorderCircle circle;
+            AirspaceBorderPoint ptFrom;
 
             foreach (Airspace ap in toDraw)
             {
                 for (int i = 0; i < ap.Points.Count; i++)
                 {
                     // First get two connecting points
-                    AirspaceBorderPoint ptTo;
-                    AirspaceBorderPoint ptFrom = ap.Points[i] as AirspaceBorderPoint;
-                    if (ptFrom == null) continue;
-
-                    if (i == 0)
+                    
+                    ptFrom = ap.Points[i] as AirspaceBorderPoint;
+                    if (ptFrom != null)
                     {
-                        ptTo = ap.Points[ap.Points.Count - 1] as AirspaceBorderPoint;
-                        if (ptTo == null) continue;
+                        if (i == 0)
+                        {
+                            ptTo = ap.Points[ap.Points.Count - 1] as AirspaceBorderPoint;
+                            if (ptTo == null) continue;
+                        }
+                        else
+                        {
+                            ptTo = ap.Points[i - 1] as AirspaceBorderPoint;
+                            if (ptTo == null) continue;
+                        }
+
+                        drawAirspaceBorderPointLine(g, ptTo, ptFrom);
                     }
                     else
                     {
-                        ptTo = ap.Points[i - 1] as AirspaceBorderPoint;
-                        if (ptTo == null) continue;
+                        circle = ap.Points[i] as AirspaceBorderCircle;
+                        if (circle != null)
+                        {
+                            drawAirspaceBorderCircle(g, circle);
+                        }
+
+
                     }
-
-                    x1 = getScreenXPixelFromLongtitude(ptFrom.Point.Longtitude);
-                    y1 = getScreenYPixelFromLattitude(ptFrom.Point.Lattitude);
-                    x2 = getScreenXPixelFromLongtitude(ptTo.Point.Longtitude);
-                    y2 = getScreenYPixelFromLattitude(ptTo.Point.Lattitude);
-
-                    g.DrawLine(AirspaceBorderPen, x1, y1, x2, y2);
 
                 }
 
@@ -447,6 +451,20 @@ namespace BrrrBayBay.ATCSharp
 
         }
 
+        private void drawAirspaceBorderCircle(Graphics g, AirspaceBorderCircle circle)
+        {
+            
+        }
+
+        private void drawAirspaceBorderPointLine(Graphics g, AirspaceBorderPoint ptTo, AirspaceBorderPoint ptFrom)
+        {
+            int x1 = getScreenXPixelFromLongtitude(ptFrom.Point.Longtitude);
+            int y1 = getScreenYPixelFromLattitude(ptFrom.Point.Lattitude);
+            int x2 = getScreenXPixelFromLongtitude(ptTo.Point.Longtitude);
+            int y2 = getScreenYPixelFromLattitude(ptTo.Point.Lattitude);
+
+            g.DrawLine(AirspaceBorderPen, x1, y1, x2, y2);
+        }
 
         private AirspaceCollection getAllAirspacesInView()
         {
