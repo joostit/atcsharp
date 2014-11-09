@@ -1,4 +1,5 @@
 ﻿using BrrrBayBay.ATCSharp.Common;
+using BrrrBayBay.Geography;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace BrrrBayBay.AirspaceLib.Types
 {
-    public class AirspaceBorderCircle : AirspaceBorder
+    public class AirspaceBorderCircle : AirspaceBorderSection
     {
 
         public LatLon Center { get; set; }
@@ -16,6 +17,21 @@ namespace BrrrBayBay.AirspaceLib.Types
         /// Gets or sets the radius in km
         /// </summary>
         public double Radius { get; set; }
+
+        public override LatLon StartPoint
+        {
+            get
+            {
+                return Center;
+            }
+        }
+        public override LatLon EndPoint
+        {
+            get
+            {
+                return Center;
+            }
+        }
 
         /// <summary>
         /// 
@@ -79,22 +95,22 @@ namespace BrrrBayBay.AirspaceLib.Types
             double maxLat = radLon + radDist;
 
             double minLon, maxLon;
-            if (minLat > MIN_LAT && maxLat < MAX_LAT)
+            if (minLat > CoordinateConversion.MIN_LAT_RAD && maxLat < CoordinateConversion.MAX_LAT_RAD)
             {
                 double deltaLon = Math.Asin(Math.Sin(radDist) /
                     Math.Cos(radLat));
                 minLon = radLon - deltaLon;
-                if (minLon < MIN_LON) minLon += 2d * Math.PI;
+                if (minLon < CoordinateConversion.MIN_LON_RAD) minLon += 2d * Math.PI;
                 maxLon = radLon + deltaLon;
-                if (maxLon > MAX_LON) maxLon -= 2d * Math.PI;
+                if (maxLon > CoordinateConversion.MAX_LON_RAD) maxLon -= 2d * Math.PI;
             }
             else
             {
                 // a pole is within the distance
-                minLat = Math.Max(minLat, MIN_LAT);
-                maxLat = Math.Min(maxLat, MAX_LAT);
-                minLon = MIN_LON;
-                maxLon = MAX_LON;
+                minLat = Math.Max(minLat, CoordinateConversion.MIN_LAT_RAD);
+                maxLat = Math.Min(maxLat, CoordinateConversion.MAX_LAT_RAD);
+                minLon = CoordinateConversion.MIN_LON_RAD;
+                maxLon = CoordinateConversion.MAX_LON_RAD;
             }
 
             return new LatLon[]

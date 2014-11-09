@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BrrrBayBay.Geography;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace BrrrBayBay.AirspaceLib.Types
 {
-    public class AirspaceBorderArc : AirspaceBorder
+    public class AirspaceBorderArc : AirspaceBorderSection
     {
         public double Radius { get; set; }
 
@@ -17,6 +18,23 @@ namespace BrrrBayBay.AirspaceLib.Types
         public bool ClockWise { get; set; }
 
         public LatLon Center { get; set; }
+
+        public override LatLon StartPoint
+        {
+            get
+            {
+                // ToDo: Calculate real start point for border arc
+                return Center;
+            }
+        }
+        public override LatLon EndPoint
+        {
+            get
+            {
+                // ToDo: Calculate real endpoint for Border arc
+                return Center;
+            }
+        }
 
         public AirspaceBorderArc()
         {

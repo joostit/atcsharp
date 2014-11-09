@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BrrrBayBay.AirspaceLib.Types
+namespace BrrrBayBay.Geography
 {
     public class LatLon
     {

@@ -44,18 +44,21 @@
     <Compile Include="AirspaceCollection.cs" />
     <Compile Include="OpenAirHandler.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Types\AirspaceBorder.cs" />
+    <Compile Include="Types\AirspaceBorderSection.cs" />
     <Compile Include="Types\AirspaceBorderArc.cs" />
     <Compile Include="Types\AirspaceBorderCircle.cs" />
     <Compile Include="Types\AirspaceBorderPoint.cs" />
     <Compile Include="Types\AirspaceBorderPointsArc.cs" />
     <Compile Include="Types\AirspaceTypes.cs" />
-    <Compile Include="Types\LatLon.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\BrrrBayBay.ATCSharp.Common\BrrrBayBay.ATCSharp.Common.csproj">
       <Project>{be967bbd-6829-4677-90b8-161371491c14}</Project>
       <Name>BrrrBayBay.ATCSharp.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\BrrrBayBay.Geography\BrrrBayBay.Geography.csproj">
+      <Project>{9245f215-bce2-45c9-9758-7cd52456a82a}</Project>
+      <Name>BrrrBayBay.Geography</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -5,12 +5,19 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BrrrBayBay.ATCSharp.Common
+namespace BrrrBayBay.Geography
 {
     public static class CoordinateConversion
     {
 
         private static char[] degMinSeparator = new char[] { ':' };
+
+
+        public static double MIN_LAT_RAD = -90d * Math.PI / 180;  // -PI/2
+        public static double MAX_LAT_RAD = 90d * Math.PI / 180;   //  PI/2
+        public static double MIN_LON_RAD = -180d * Math.PI / 180; // -PI
+        public static double MAX_LON_RAD = 180d * Math.PI / 180;  //  PI
+
 
         /// <summary>
         /// Converts a string in D:MM.mm format tou a double value for degrees

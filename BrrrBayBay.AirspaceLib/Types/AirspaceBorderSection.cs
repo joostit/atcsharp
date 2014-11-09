@@ -1,19 +1,15 @@
-﻿using System;
+﻿using BrrrBayBay.Geography;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
 namespace BrrrBayBay.AirspaceLib.Types
 {
-    public abstract class AirspaceBorder
+    public abstract class AirspaceBorderSection
     {
 
-        public static double MIN_LAT = -90d * Math.PI / 180;  // -PI/2
-        public static double MAX_LAT = 90d * Math.PI / 180;   //  PI/2
-        public static double MIN_LON = -180d * Math.PI / 180; // -PI
-        public static double MAX_LON = 180d * Math.PI / 180;  //  PI
-
-        public AirspaceBorder()
+        public AirspaceBorderSection()
         {
 
         }
@@ -27,6 +23,10 @@ namespace BrrrBayBay.AirspaceLib.Types
         /// <param name="maxLat"></param>
         /// <returns></returns>
         public abstract bool isInViewPort(double minLon, double minLat, double maxLon, double maxLat);
+
+        public abstract LatLon StartPoint { get; }
+
+        public abstract LatLon EndPoint { get; }
 
     }
 }

@@ -114,6 +114,10 @@
       <Project>{be967bbd-6829-4677-90b8-161371491c14}</Project>
       <Name>BrrrBayBay.ATCSharp.Common</Name>
     </ProjectReference>
+    <ProjectReference Include="..\BrrrBayBay.Geography\BrrrBayBay.Geography.csproj">
+      <Project>{9245f215-bce2-45c9-9758-7cd52456a82a}</Project>
+      <Name>BrrrBayBay.Geography</Name>
+    </ProjectReference>
     <ProjectReference Include="..\BrrrBayBay.OsmLibrary\BrrrBayBay.OsmLibrary.csproj">
       <Project>{bb2e1b58-358a-4faf-877c-83eb8f8d7176}</Project>
       <Name>BrrrBayBay.OsmLibrary</Name>

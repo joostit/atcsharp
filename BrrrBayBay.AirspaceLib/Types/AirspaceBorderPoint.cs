@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BrrrBayBay.Geography;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,9 +7,24 @@ using System.Threading.Tasks;
 
 namespace BrrrBayBay.AirspaceLib.Types
 {
-    public class AirspaceBorderPoint : AirspaceBorder
+    public class AirspaceBorderPoint : AirspaceBorderSection
     {
         public LatLon Point { get; set; }
+
+        public override LatLon StartPoint
+        {
+            get
+            {
+                return Point;
+            }
+        }
+        public override LatLon EndPoint
+        {
+            get
+            {
+                return Point;
+            }
+        }
 
         public AirspaceBorderPoint()
         {

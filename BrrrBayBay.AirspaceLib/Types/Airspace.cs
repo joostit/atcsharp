@@ -10,7 +10,7 @@ namespace BrrrBayBay.AirspaceLib.Types
     {
         public AirspaceTypes AirspaceType { get; set; }
 
-        public List<AirspaceBorder> Points { get; set; }
+        public List<AirspaceBorderSection> Points { get; set; }
 
         public string Name { get; set; }
 
@@ -22,7 +22,7 @@ namespace BrrrBayBay.AirspaceLib.Types
         {
             Name = "";
             AirspaceType = AirspaceTypes.Unknown;
-            Points = new List<AirspaceBorder>();
+            Points = new List<AirspaceBorderSection>();
             Ceiling = "";
             Floor = "";
         }
@@ -52,7 +52,7 @@ namespace BrrrBayBay.AirspaceLib.Types
         {
             bool retVal = false;
             // ToDo: Add more intelligent determination algorithm, using point-in-polygon.
-            foreach (AirspaceBorder b in Points)
+            foreach (AirspaceBorderSection b in Points)
             {
                 if (b.isInViewPort(minLon, minLat, maxLon, maxLat))
                 {
