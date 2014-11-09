@@ -22,14 +22,14 @@ namespace BrrrBayBay.AirspaceLib.Types
         {
             get
             {
-                return Center;
+                return null;
             }
         }
         public override LatLon EndPoint
         {
             get
             {
-                return Center;
+                return null;
             }
         }
 
@@ -59,7 +59,9 @@ namespace BrrrBayBay.AirspaceLib.Types
         public override bool isInViewPort(double minLon, double minLat, double maxLon, double maxLat)
         {
             LatLon[] minMaxPoints = BoundingCoordinates(Radius);
+            return true;
 
+            // TODO: Fix this. BoundingCoordinates doesn't seem to work
             if ((minMaxPoints[0].Longtitude > minLon)
                 && (minMaxPoints[1].Longtitude < maxLon)
                 && (minMaxPoints[0].Lattitude > minLat)
@@ -115,8 +117,8 @@ namespace BrrrBayBay.AirspaceLib.Types
 
             return new LatLon[]
             {
-                new LatLon(minLat  / Math.PI / 180, minLon  / Math.PI / 180),
-                new LatLon(maxLat / Math.PI / 180, maxLon  / Math.PI / 180)
+                new LatLon(minLat / Math.PI / 180, minLon / Math.PI / 180),
+                new LatLon(maxLat / Math.PI / 180, maxLon / Math.PI / 180)
             };
         }
 

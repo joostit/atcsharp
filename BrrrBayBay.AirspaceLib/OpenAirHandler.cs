@@ -140,7 +140,7 @@ namespace BrrrBayBay.AirspaceLib
         {
             double circleRadius = Convert.ToDouble(line.Remove(0, 2).Trim(), CultureInfo.InvariantCulture);
             LatLon center = coordinateStringToCoordinate(var_X);
-            currentAirspace.Points.Add(new AirspaceBorderCircle(center, CoordinateConversion.NmtoKm(circleRadius)));
+            currentAirspace.BorderSections.Add(new AirspaceBorderCircle(center, CoordinateConversion.NmtoKm(circleRadius)));
         }
 
         private void AddPointArc(string line)
@@ -156,7 +156,7 @@ namespace BrrrBayBay.AirspaceLib
             arc.PointB = coordinateStringToCoordinate(p2String);
             arc.Center = coordinateStringToCoordinate(var_X);
             arc.ClockWise = !(var_D == "-");
-            currentAirspace.Points.Add(arc);
+            currentAirspace.BorderSections.Add(arc);
         }
 
         private void AddArc(string line)
@@ -170,14 +170,14 @@ namespace BrrrBayBay.AirspaceLib
             arc.AngleEnd = Convert.ToDouble(pars[2].Trim(), CultureInfo.InvariantCulture);
             arc.ClockWise = !(var_D == "-");
             arc.Center = coordinateStringToCoordinate(var_X);
-            currentAirspace.Points.Add(arc);
+            currentAirspace.BorderSections.Add(arc);
         }
 
         private void AddPolygonPoint(string line)
         {
             string coordString = line.Remove(0, 2).Trim();
             LatLon coord = coordinateStringToCoordinate(coordString);
-            currentAirspace.Points.Add(new AirspaceBorderPoint(coord));
+            currentAirspace.BorderSections.Add(new AirspaceBorderPoint(coord));
         }
 
         private void SetVariable(string line)

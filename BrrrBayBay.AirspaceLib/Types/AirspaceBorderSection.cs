@@ -24,8 +24,14 @@ namespace BrrrBayBay.AirspaceLib.Types
         /// <returns></returns>
         public abstract bool isInViewPort(double minLon, double minLat, double maxLon, double maxLat);
 
+        /// <summary>
+        /// Gets the starting coordinate of this section. Returns null if it doesn't have a starting coordinate
+        /// </summary>
         public abstract LatLon StartPoint { get; }
 
+        /// <summary>
+        /// Gets the end coordinate of this section. Returns null if it doesn't have an end coordinate
+        /// </summary>
         public abstract LatLon EndPoint { get; }
 
     }

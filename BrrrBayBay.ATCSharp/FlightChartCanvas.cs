@@ -2,6 +2,7 @@
 using BrrrBayBay.AirspaceLib;
 using BrrrBayBay.AirspaceLib.Types;
 using BrrrBayBay.ATCSharp.Settings;
+using BrrrBayBay.Geography;
 using BrrrBayBay.OsmLibrary;
 using System;
 using System.Collections.Generic;
@@ -405,63 +406,85 @@ namespace BrrrBayBay.ATCSharp
         {
             // ToDo: Implement
             AirspaceCollection toDraw = getAllAirspacesInView();
-            AirspaceBorderPoint ptTo;
+            LatLon ptTo;
             AirspaceBorderCircle circle;
-            AirspaceBorderPoint ptFrom;
+            AirspaceBorderPointsArc arc;
+            LatLon ptFrom;
 
             foreach (Airspace ap in toDraw)
             {
-                for (int i = 0; i < ap.Points.Count; i++)
+                for (int i = 0; i < ap.BorderSections.Count; i++)
                 {
                     // First get two connecting points
-                    
-                    ptFrom = ap.Points[i] as AirspaceBorderPoint;
-                    if (ptFrom != null)
-                    {
-                        if (i == 0)
-                        {
-                            ptTo = ap.Points[ap.Points.Count - 1] as AirspaceBorderPoint;
-                            if (ptTo == null) continue;
-                        }
-                        else
-                        {
-                            ptTo = ap.Points[i - 1] as AirspaceBorderPoint;
-                            if (ptTo == null) continue;
-                        }
+                    ptFrom = null;
+                    ptTo = null;
 
+                    if ((i == 0) && (ap.BorderSections.Count > 1))
+                    {
+                        ptFrom = ap.BorderSections[ap.BorderSections.Count - 1].EndPoint;
+                    }
+
+                    if (i > 0)
+                    {
+                        ptFrom = ap.BorderSections[i - 1].EndPoint;
+                    }
+
+                    ptTo = ap.BorderSections[i].StartPoint;
+
+                    if ((ptFrom != null) && (ptFrom != null))
+                    {
                         drawAirspaceBorderPointLine(g, ptTo, ptFrom);
                     }
-                    else
+
+                    circle = ap.BorderSections[i] as AirspaceBorderCircle;
+                    arc = ap.BorderSections[i] as AirspaceBorderPointsArc;
+
+                    if (circle != null)
                     {
-                        circle = ap.Points[i] as AirspaceBorderCircle;
-                        if (circle != null)
-                        {
-                            drawAirspaceBorderCircle(g, circle);
-                        }
-
-
+                        drawAirspaceBorderCircle(g, circle);
                     }
 
+                    if (arc != null)
+                    {
+                        drawAirspaceBorderArc(g, arc);
+                    }
                 }
-
-
-
-
             }
 
         }
 
-        private void drawAirspaceBorderCircle(Graphics g, AirspaceBorderCircle circle)
+        private void drawAirspaceBorderArc(Graphics g, AirspaceBorderPointsArc arc)
         {
             
         }
 
-        private void drawAirspaceBorderPointLine(Graphics g, AirspaceBorderPoint ptTo, AirspaceBorderPoint ptFrom)
+        private void drawAirspaceBorderCircle(Graphics g, AirspaceBorderCircle circle)
         {
-            int x1 = getScreenXPixelFromLongtitude(ptFrom.Point.Longtitude);
-            int y1 = getScreenYPixelFromLattitude(ptFrom.Point.Lattitude);
-            int x2 = getScreenXPixelFromLongtitude(ptTo.Point.Longtitude);
-            int y2 = getScreenYPixelFromLattitude(ptTo.Point.Lattitude);
+
+            // ToDo: test this (Untested!)
+            Rectangle rect = new Rectangle();
+            
+            LatLon left = CoordinateConversion.GetDestination(circle.Center, 270, circle.Radius);
+            rect.X = getScreenXPixelFromLongtitude(left.Longtitude);    // Left point
+
+            LatLon upper = CoordinateConversion.GetDestination(circle.Center, 360, circle.Radius);
+            rect.Y = getScreenYPixelFromLattitude(upper.Lattitude);    // upper point
+
+            LatLon right = CoordinateConversion.GetDestination(circle.Center, 90, circle.Radius);
+            rect.Width = getScreenXPixelFromLongtitude(left.Longtitude) - rect.X;    // right
+
+            LatLon bottom = CoordinateConversion.GetDestination(circle.Center, 180, circle.Radius);
+            rect.Height = getScreenYPixelFromLattitude(upper.Lattitude) - rect.Y;    // bottom point
+
+            g.DrawEllipse(AirspaceBorderPen, rect);
+        }
+
+        private void drawAirspaceBorderPointLine(Graphics g, LatLon ptTo, LatLon ptFrom)
+        {
+            int x1 = getScreenXPixelFromLongtitude(ptFrom.Longtitude);
+            int y1 = getScreenYPixelFromLattitude(ptFrom.Lattitude);
+            int x2 = getScreenXPixelFromLongtitude(ptTo.Longtitude);
+            int y2 = getScreenYPixelFromLattitude(ptTo.Lattitude);
 
             g.DrawLine(AirspaceBorderPen, x1, y1, x2, y2);
         }

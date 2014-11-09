@@ -187,7 +187,7 @@ namespace BrrrBayBay.ATCSharp
             {
                 try
                 {
-                    oah.Load("Airspaces\\EHv14_5.txt");
+                    oah.Load(path);
                 }
                 catch (Exception exc)
                 {

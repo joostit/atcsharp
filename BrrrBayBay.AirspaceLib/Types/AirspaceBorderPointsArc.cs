@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace BrrrBayBay.AirspaceLib.Types
 {
-    class AirspaceBorderPointsArc : AirspaceBorderSection
+    public class AirspaceBorderPointsArc : AirspaceBorderSection
     {
 
         public LatLon PointA { get; set; }

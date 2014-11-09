@@ -12,6 +12,7 @@ namespace BrrrBayBay.Geography
 
         private static char[] degMinSeparator = new char[] { ':' };
 
+        public static double EarthRadius = 6371;
 
         public static double MIN_LAT_RAD = -90d * Math.PI / 180;  // -PI/2
         public static double MAX_LAT_RAD = 90d * Math.PI / 180;   //  PI/2
@@ -20,7 +21,7 @@ namespace BrrrBayBay.Geography
 
 
         /// <summary>
-        /// Converts a string in D:MM.mm format tou a double value for degrees
+        /// Converts a string in D:MM.mm format to a double value for degrees
         /// </summary>
         /// <param name="DegDecmin"></param>
         /// <returns></returns>
@@ -42,7 +43,6 @@ namespace BrrrBayBay.Geography
         /// <returns></returns>
         public static double GetDistanceBetweenCoordinates(double lon1, double lat1, double lon2, double lat2)
         {
-            var R = 6371; // radius of earth in km
             var phi1 = lat1 * Math.PI / 180;
             var phi2 = lat2 * Math.PI / 180;
             var deltaPhi = (lat2 - lat1) * Math.PI / 180;
@@ -53,30 +53,46 @@ namespace BrrrBayBay.Geography
                     Math.Sin(deltaLambda / 2.0) * Math.Sin(deltaLambda / 2.0);
             var c = 2 * Math.Atan2(Math.Pow(a, 2), Math.Pow(1 - a, 2));
 
-            var d = R * c;
+            var d = EarthRadius * c;
 
             return d;
         }
 
-        ///// <summary>
-        ///// Returns the distance in miles or kilometers of any two
-        ///// latitude / longitude points.
-        ///// </summary>
-        ///// <param name="pos1">Location 1</param>
-        ///// <param name="pos2">Location 2</param>
-        ///// <param name="unit">Miles or Kilometers</param>
-        ///// <returns>Distance in the requested unit</returns>
-        //public double HaversineDistance(LatLng pos1, LatLng pos2, DistanceUnit unit)
-        //{
-        //    double R = (unit == DistanceUnit.Miles) ? 3960 : 6371;
-        //    var lat = (pos2.Latitude - pos1.Latitude).ToRadians();
-        //    var lng = (pos2.Longitude - pos1.Longitude).ToRadians();
-        //    var h1 = Math.Sin(lat / 2) * Math.Sin(lat / 2) +
-        //                  Math.Cos(pos1.Latitude.ToRadians()) * Math.Cos(pos2.Latitude.ToRadians()) *
-        //                  Math.Sin(lng / 2) * Math.Sin(lng / 2);
-        //    var h2 = 2 * Math.Asin(Math.Min(1, Math.Sqrt(h1)));
-        //    return R * h2;
-        //}
+        /// <summary>
+        /// Returns the bearing in degrees
+        /// </summary>
+        /// <param name="ptFrom"></param>
+        /// <param name="ptTo"></param>
+        /// <returns></returns>
+        public static double getBearing(LatLon ptFrom, LatLon ptTo)
+        {
+            // ToDo: Test this. (Untested!)
+            var y = Math.Sin(ptTo.Longtitude - ptFrom.Longtitude) * Math.Cos(ptTo.Lattitude);
+            var x = Math.Cos(ptFrom.Lattitude) * Math.Sin(ptTo.Lattitude) -
+                    Math.Sin(ptFrom.Lattitude) * Math.Cos(ptTo.Lattitude) * Math.Cos(ptTo.Longtitude - ptFrom.Longtitude);
+            var brng = Math.Atan2(y, x) * (180.0 / Math.PI);
+            return brng;
+        }
+
+
+        /// <summary>
+        /// Gets the destination coordinate, given the start point, bearing and distance
+        /// </summary>
+        /// <param name="start"></param>
+        /// <param name="bearing"></param>
+        /// <param name="distance"></param>
+        /// <returns></returns>
+        public static LatLon GetDestination(LatLon start, double bearing, double distance)
+        {
+            // ToDo: test this (Untested!)
+            LatLon retVal = new LatLon();
+            double bearingRad = bearing / (180 / Math.PI);
+            retVal.Lattitude = Math.Asin(Math.Sin(start.Lattitude) * Math.Cos(distance / EarthRadius) +
+                    Math.Cos(start.Lattitude) * Math.Sin(distance / EarthRadius) * Math.Cos(bearingRad));
+            retVal.Longtitude = start.Longtitude + Math.Atan2(Math.Sin(bearingRad) * Math.Sin(distance / EarthRadius) * Math.Cos(start.Lattitude),
+                                     Math.Cos(distance / EarthRadius) - Math.Sin(start.Lattitude) * Math.Sin(retVal.Lattitude));
+            return retVal;
+        }
 
         /// <summary>
         /// Converts nautical miles to kilometers
@@ -97,6 +113,8 @@ namespace BrrrBayBay.Geography
         {
             return nm * 1.852;
         }
+
+
 
     }
 
