@@ -16,11 +16,11 @@ namespace BrrrBayBay.OsmLibrary
             get { return lontitude; }
         }
 
-        private double lattitude = 0;
+        private double latitude = 0;
 
-        public double Lattitude
+        public double Latitude
         {
-            get { return lattitude; }
+            get { return latitude; }
         }
 
         private bool isValid = false;
@@ -38,7 +38,7 @@ namespace BrrrBayBay.OsmLibrary
         public MapCursorChangedEventArgs(double lon, double lat)
         {
             this.lontitude = lon;
-            this.lattitude = lat;
+            this.latitude = lat;
             isValid = true;
         }
 

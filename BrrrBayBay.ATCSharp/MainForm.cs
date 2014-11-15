@@ -49,7 +49,7 @@ namespace BrrrBayBay.ATCSharp
             if (e.IsValid)
             {
                 cursorLonBox.Text = Math.Round(e.Lontitude, 6).ToString();
-                cursorLatBox.Text = Math.Round(e.Lattitude, 7).ToString();
+                cursorLatBox.Text = Math.Round(e.Latitude, 7).ToString();
             }
             else
             {
@@ -172,7 +172,7 @@ namespace BrrrBayBay.ATCSharp
         private void initControls()
         {
             centerLongtitudeBox.DataBindings.Add(new Binding("Text", plot, "Longtitude"));
-            centerLattitudeBox.DataBindings.Add(new Binding("Text", plot, "Lattitude"));
+            centerLatitudeBox.DataBindings.Add(new Binding("Text", plot, "Latitude"));
             zoomLevelBox.DataBindings.Add(new Binding("Text", plot, "ZoomLevel"));
         }
 

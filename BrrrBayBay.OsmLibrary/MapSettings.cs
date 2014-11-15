@@ -32,12 +32,12 @@ namespace BrrrBayBay.OsmLibrary
         [XmlElement]
         public TileSources TileSource { get; set; }
 
-        [Description("Sets the initial lattitude")]
+        [Description("Sets the initial latitude")]
         //[DefaultValue(52.270276)]
         [Category("Startup")]
         [Browsable(true)]
         [XmlElement]
-        public double InitialLattitude { get; set; }
+        public double InitialLatitude { get; set; }
 
         [Description("Sets the initial longtitude")]
         //[DefaultValue(6.878486)]
@@ -66,7 +66,7 @@ namespace BrrrBayBay.OsmLibrary
             TileCacheSize = 512;
             MapDataPath = @"E:\MapTiles.zip";
             InitialLongtitude = 6.878486;
-            InitialLattitude = 52.270276;
+            InitialLatitude = 52.270276;
             InitialZoomLevel = 12;
             BufferOversizeTiles = 2;
             TileSource = TileSources.Archive;

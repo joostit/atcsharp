@@ -118,7 +118,7 @@ namespace BrrrBayBay.ATCSharp
                 {
                     if ((ac.Aircraft.Longitude == null) || (ac.Aircraft.Latitude == null)) continue;
                     int x = getScreenXPixelFromLongtitude(ac.Aircraft.Longitude.Value);
-                    int y = getScreenYPixelFromLattitude(ac.Aircraft.Latitude.Value);
+                    int y = getScreenYPixelFromLatitude(ac.Aircraft.Latitude.Value);
 
                     if ((x > e.X - diff) && (x < e.X + diff) && (y > e.Y - diff) && (y < e.Y + diff))
                     {
@@ -228,10 +228,7 @@ namespace BrrrBayBay.ATCSharp
                 if (!mouseIsDragging)
                 {
                     drawAirspaces(g);
-                }
 
-                if (!base.mouseIsDragging)
-                {
                     List<AircraftSymbol> aircraftsToDraw = getAircraftsWithinView();
                     AircraftSymbol selectedAc = null;
                     
@@ -259,6 +256,7 @@ namespace BrrrBayBay.ATCSharp
             }
         }
 
+
         private void drawAircraft(Graphics g, AircraftSymbol ac)
         {
             Brush foreSelectedBrush = new SolidBrush(SymbolSelectedColor);
@@ -278,7 +276,7 @@ namespace BrrrBayBay.ATCSharp
             Font annotationFont = ac.IsSelected ? selectedSmallFont : smallFont;
 
             int x = getScreenXPixelFromLongtitude(ac.Aircraft.Longitude.Value);
-            int y = getScreenYPixelFromLattitude(ac.Aircraft.Latitude.Value);
+            int y = getScreenYPixelFromLatitude(ac.Aircraft.Latitude.Value);
 
             drawAircraftTrace(g, ac);
 
@@ -350,7 +348,7 @@ namespace BrrrBayBay.ATCSharp
             foreach (BrrrBayBay.AircraftTracking.Coordinate co in ac.Aircraft.ShortCoordinates)
             {
                 int x = getScreenXPixelFromLongtitude(co.Longitude);
-                int y = getScreenYPixelFromLattitude(co.Latitude);
+                int y = getScreenYPixelFromLatitude(co.Latitude);
 
                 if ((lastX != null) && (lastY != null))
                 {
@@ -404,7 +402,6 @@ namespace BrrrBayBay.ATCSharp
 
         private void drawAirspaces(Graphics g)
         {
-            // ToDo: Implement
             AirspaceCollection toDraw = getAllAirspacesInView();
             LatLon ptTo;
             AirspaceBorderCircle circle;
@@ -455,36 +452,40 @@ namespace BrrrBayBay.ATCSharp
 
         private void drawAirspaceBorderArc(Graphics g, AirspaceBorderPointsArc arc)
         {
-            
+            // ToDo: Implement airspace arcs
         }
 
         private void drawAirspaceBorderCircle(Graphics g, AirspaceBorderCircle circle)
         {
-
-            // ToDo: test this (Untested!)
             Rectangle rect = new Rectangle();
             
             LatLon left = CoordinateConversion.GetDestination(circle.Center, 270, circle.Radius);
             rect.X = getScreenXPixelFromLongtitude(left.Longtitude);    // Left point
 
             LatLon upper = CoordinateConversion.GetDestination(circle.Center, 360, circle.Radius);
-            rect.Y = getScreenYPixelFromLattitude(upper.Lattitude);    // upper point
+            rect.Y = getScreenYPixelFromLatitude(upper.Latitude);    // upper point
 
             LatLon right = CoordinateConversion.GetDestination(circle.Center, 90, circle.Radius);
-            rect.Width = getScreenXPixelFromLongtitude(left.Longtitude) - rect.X;    // right
+            int rightX = getScreenXPixelFromLongtitude(right.Longtitude);
+            rect.Width = rightX - rect.X;    // right
 
             LatLon bottom = CoordinateConversion.GetDestination(circle.Center, 180, circle.Radius);
-            rect.Height = getScreenYPixelFromLattitude(upper.Lattitude) - rect.Y;    // bottom point
+            int lowerY = getScreenYPixelFromLatitude(bottom.Latitude);
+            rect.Height =  lowerY - rect.Y;  // bottom point
 
-            g.DrawEllipse(AirspaceBorderPen, rect);
+            if (!(rect.Width == 0 || rect.Height == 0))
+            {
+                g.DrawEllipse(AirspaceBorderPen, rect);
+            }
+
         }
 
         private void drawAirspaceBorderPointLine(Graphics g, LatLon ptTo, LatLon ptFrom)
         {
             int x1 = getScreenXPixelFromLongtitude(ptFrom.Longtitude);
-            int y1 = getScreenYPixelFromLattitude(ptFrom.Lattitude);
+            int y1 = getScreenYPixelFromLatitude(ptFrom.Latitude);
             int x2 = getScreenXPixelFromLongtitude(ptTo.Longtitude);
-            int y2 = getScreenYPixelFromLattitude(ptTo.Lattitude);
+            int y2 = getScreenYPixelFromLatitude(ptTo.Latitude);
 
             g.DrawLine(AirspaceBorderPen, x1, y1, x2, y2);
         }

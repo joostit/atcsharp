@@ -11,7 +11,7 @@ namespace BrrrBayBay.ATCSharp.Settings
     public class FieldSettings
     {
         [XmlElement]
-        public double Lattitude { get; set; }
+        public double Latitude { get; set; }
 
         [XmlElement]
         public double Longtitude { get; set; }
@@ -25,7 +25,7 @@ namespace BrrrBayBay.ATCSharp.Settings
         public FieldSettings()
         {
             Longtitude = 6.878486;
-            Lattitude = 52.270276;
+            Latitude = 52.270276;
             QFE = 1013.2;
             Elevation = 0;
         }

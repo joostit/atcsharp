@@ -60,18 +60,18 @@ namespace BrrrBayBay.OsmLibrary
             }
         }
         
-        private double lattitude = 52.167423;
+        private double latitude = 52.167423;
 
         [DesignerSerializationVisibilityAttribute(visibility: DesignerSerializationVisibility.Hidden)]
-        public double Lattitude
+        public double Latitude
         {
-            get { return lattitude; }
+            get { return latitude; }
             set
             {
-                if (Math.Round(value, 6) != Math.Round(lattitude, 6))
+                if (Math.Round(value, 6) != Math.Round(latitude, 6))
                 {
-                    lattitude = Math.Round(value, 6);
-                    raisePropertyChanged("Lattitude");
+                    latitude = Math.Round(value, 6);
+                    raisePropertyChanged("Latitude");
                 }
             }
         }
@@ -115,7 +115,7 @@ namespace BrrrBayBay.OsmLibrary
             isRedrawing = true;
             this.Invalidate();
             this.Settings = settings;
-            Lattitude = settings.InitialLattitude;
+            Latitude = settings.InitialLatitude;
             Longtitude = settings.InitialLongtitude;
             ZoomLevel = settings.InitialZoomLevel;
 
@@ -298,13 +298,13 @@ namespace BrrrBayBay.OsmLibrary
                 tileDist.Y = (float)pendingMouseMovePoint.Y / (float)tileManager.Utils.TileSize;
 
                 double centerTileX = tileManager.Utils.GetTileX(Longtitude, zoomLevel);
-                double centerTileY = tileManager.Utils.GetTileY(Lattitude, zoomLevel);
+                double centerTileY = tileManager.Utils.GetTileY(Latitude, zoomLevel);
 
                 centerTileX -= tileDist.X;
                 centerTileY -= tileDist.Y;
 
                 Longtitude = tileManager.Utils.GetLongitude(centerTileX, zoomLevel);
-                Lattitude = tileManager.Utils.GetLatitude(centerTileY, zoomLevel);
+                Latitude = tileManager.Utils.GetLatitude(centerTileY, zoomLevel);
 
                 triggerAsyncRedraw();
             }
@@ -426,9 +426,9 @@ namespace BrrrBayBay.OsmLibrary
             return (int)Math.Round(val);
         }
 
-        protected int getScreenYPixelFromLattitude(double lattitude)
+        protected int getScreenYPixelFromLatitude(double latitude)
         {
-            double tileYCoordinate = tileManager.Utils.GetTileY(lattitude, zoomLevel);
+            double tileYCoordinate = tileManager.Utils.GetTileY(latitude, zoomLevel);
             double centerTileY = getCenterTileY();
             double val = ((tileYCoordinate - centerTileY) * tileManager.Utils.TileSize) + (this.Height / 2.0);
             return (int)Math.Round(val);
@@ -470,9 +470,9 @@ namespace BrrrBayBay.OsmLibrary
             return (int)Math.Round(val);
         }
 
-        protected int getBufferYPixelFromLattitude(double lattitude)
+        protected int getBufferYPixelFromLatitude(double latitude)
         {
-            double tileYCoordinate = tileManager.Utils.GetTileY(lattitude, zoomLevel);
+            double tileYCoordinate = tileManager.Utils.GetTileY(latitude, zoomLevel);
             double centerTileY = getCenterTileY();
             double val = ((tileYCoordinate - centerTileY) * tileManager.Utils.TileSize) + (screenBuffer.Height / 2.0);
             return (int)Math.Round(val);
@@ -504,7 +504,7 @@ namespace BrrrBayBay.OsmLibrary
 
         protected double getCenterTileY()
         {
-            return tileManager.Utils.GetTileY(Lattitude, zoomLevel);
+            return tileManager.Utils.GetTileY(Latitude, zoomLevel);
         }
 
         protected int getLeftBorderTileIndex()
@@ -626,13 +626,13 @@ namespace BrrrBayBay.OsmLibrary
 
         protected double getMetersFromPixels(double pixels)
         {
-            double resolution = 156543.034 * Math.Cos(Lattitude * (Math.PI / 180)) / Math.Pow(2, ZoomLevel);
+            double resolution = 156543.034 * Math.Cos(Latitude * (Math.PI / 180)) / Math.Pow(2, ZoomLevel);
             return resolution * pixels;
         }
 
         protected double getPixelsFromMeters(double meters)
         {
-            double resolution = 156543.034 * Math.Cos(Lattitude * (Math.PI / 180)) / Math.Pow(2, ZoomLevel);
+            double resolution = 156543.034 * Math.Cos(Latitude * (Math.PI / 180)) / Math.Pow(2, ZoomLevel);
             return meters / resolution;
         }
 

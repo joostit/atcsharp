@@ -59,25 +59,48 @@ namespace BrrrBayBay.AirspaceLib.Types
         public override bool isInViewPort(double minLon, double minLat, double maxLon, double maxLat)
         {
             LatLon[] minMaxPoints = BoundingCoordinates(Radius);
-            return true;
 
-            // TODO: Fix this. BoundingCoordinates doesn't seem to work
-            if ((minMaxPoints[0].Longtitude > minLon)
-                && (minMaxPoints[1].Longtitude < maxLon)
-                && (minMaxPoints[0].Lattitude > minLat)
-                && (minMaxPoints[1].Lattitude > maxLat))
+            double bndlonmin = minMaxPoints[0].Longtitude < minMaxPoints[1].Longtitude ? minMaxPoints[0].Longtitude : minMaxPoints[1].Longtitude;
+            double bndlatmin = minMaxPoints[0].Latitude < minMaxPoints[1].Latitude ? minMaxPoints[0].Latitude : minMaxPoints[1].Latitude;
+
+            double bndlonmax = minMaxPoints[0].Longtitude > minMaxPoints[1].Longtitude ? minMaxPoints[0].Longtitude : minMaxPoints[1].Longtitude;
+            double bndlatmax = minMaxPoints[0].Latitude > minMaxPoints[1].Latitude ? minMaxPoints[0].Latitude : minMaxPoints[1].Latitude;
+
+            // UpperLeft point
+            if( (bndlonmin > minLon) && (bndlonmin < maxLon ) &&
+                (bndlatmin > minLat) && (bndlatmin < maxLat))
             {
                 return true;
             }
-            else
+
+            // UpperRight point
+            if ((bndlonmax > minLon) && (bndlonmax < maxLon) &&
+                (bndlatmin > minLat) && (bndlatmin < maxLat))
             {
-                return false;
+                return true;
             }
+
+            // LowerLeft point
+            if ((bndlonmin > minLon) && (bndlonmin < maxLon) &&
+                (bndlatmax > minLat) && (bndlatmax < maxLat))
+            {
+                return true;
+            }
+
+            // LowerRight point
+            if ((bndlonmax > minLon) && (bndlonmax < maxLon) &&
+                (bndlatmax > minLat) && (bndlatmax < maxLat))
+            {
+                return true;
+            }
+
+
+            return false;
         }
 
 
         /// <summary>
-        /// Retrus the two bounding coordinates in an array. The first element is the minimum point, the secend the maximum point
+        /// Retrus the two bounding coordinates in an array. The first element is the upperleft point, the secend the lower right point
         /// </summary>
         /// <param name="distance">distance in km</param>
         /// <returns></returns>
@@ -87,38 +110,15 @@ namespace BrrrBayBay.AirspaceLib.Types
             if (distance < 0d)
                 throw new Exception("Distance cannot be less than 0");
 
-            // angular distance in radians on a great circle
-            double radDist = distance / 6371.0;
-
-            double radLat = Center.Lattitude * Math.PI / 180;
-            double radLon = Center.Longtitude * Math.PI / 180;
-
-            double minLat = radLat - radDist;
-            double maxLat = radLon + radDist;
-
-            double minLon, maxLon;
-            if (minLat > CoordinateConversion.MIN_LAT_RAD && maxLat < CoordinateConversion.MAX_LAT_RAD)
-            {
-                double deltaLon = Math.Asin(Math.Sin(radDist) /
-                    Math.Cos(radLat));
-                minLon = radLon - deltaLon;
-                if (minLon < CoordinateConversion.MIN_LON_RAD) minLon += 2d * Math.PI;
-                maxLon = radLon + deltaLon;
-                if (maxLon > CoordinateConversion.MAX_LON_RAD) maxLon -= 2d * Math.PI;
-            }
-            else
-            {
-                // a pole is within the distance
-                minLat = Math.Max(minLat, CoordinateConversion.MIN_LAT_RAD);
-                maxLat = Math.Min(maxLat, CoordinateConversion.MAX_LAT_RAD);
-                minLon = CoordinateConversion.MIN_LON_RAD;
-                maxLon = CoordinateConversion.MAX_LON_RAD;
-            }
+            LatLon left = CoordinateConversion.GetDestination(Center, 270, Radius);
+            LatLon upper = CoordinateConversion.GetDestination(Center, 360, Radius);
+            LatLon right = CoordinateConversion.GetDestination(Center, 90, Radius);
+            LatLon bottom = CoordinateConversion.GetDestination(Center, 180, Radius);
 
             return new LatLon[]
             {
-                new LatLon(minLat / Math.PI / 180, minLon / Math.PI / 180),
-                new LatLon(maxLat / Math.PI / 180, maxLon / Math.PI / 180)
+                new LatLon(left.Longtitude, upper.Latitude),
+                new LatLon(right.Longtitude, bottom.Latitude)
             };
         }
 

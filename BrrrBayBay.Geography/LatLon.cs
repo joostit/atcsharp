@@ -9,7 +9,7 @@ namespace BrrrBayBay.Geography
 {
     public class LatLon
     {
-        public double Lattitude { get; set; }
+        public double Latitude { get; set; }
         public double Longtitude { get; set; }
         
         
@@ -20,13 +20,13 @@ namespace BrrrBayBay.Geography
 
         public LatLon(double lon, double lat)
         {
-            Lattitude = lat;
+            Latitude = lat;
             Longtitude = lon;
         }
 
         public override string ToString()
         {
-            return Lattitude.ToString(CultureInfo.InvariantCulture) + ", " + Longtitude.ToString(CultureInfo.InvariantCulture);
+            return Latitude.ToString(CultureInfo.InvariantCulture) + ", " + Longtitude.ToString(CultureInfo.InvariantCulture);
         }
 
     }

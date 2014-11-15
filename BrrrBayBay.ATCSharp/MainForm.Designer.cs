@@ -34,7 +34,7 @@
             this.zoomLevelBox = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.centerLongtitudeBox = new System.Windows.Forms.TextBox();
-            this.centerLattitudeBox = new System.Windows.Forms.TextBox();
+            this.centerLatitudeBox = new System.Windows.Forms.TextBox();
             this.aircraftGroup = new System.Windows.Forms.GroupBox();
             this.aircraftListView = new System.Windows.Forms.ListView();
             this.callSignHeader = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
@@ -94,7 +94,7 @@
             this.chartInfoGroup.Controls.Add(this.zoomLevelBox);
             this.chartInfoGroup.Controls.Add(this.label1);
             this.chartInfoGroup.Controls.Add(this.centerLongtitudeBox);
-            this.chartInfoGroup.Controls.Add(this.centerLattitudeBox);
+            this.chartInfoGroup.Controls.Add(this.centerLatitudeBox);
             this.chartInfoGroup.Location = new System.Drawing.Point(116, 450);
             this.chartInfoGroup.Name = "chartInfoGroup";
             this.chartInfoGroup.Size = new System.Drawing.Size(377, 49);
@@ -136,13 +136,13 @@
             this.centerLongtitudeBox.Size = new System.Drawing.Size(100, 20);
             this.centerLongtitudeBox.TabIndex = 1;
             // 
-            // centerLattitudeBox
+            // centerLatitudeBox
             // 
-            this.centerLattitudeBox.Location = new System.Drawing.Point(55, 19);
-            this.centerLattitudeBox.Name = "centerLattitudeBox";
-            this.centerLattitudeBox.ReadOnly = true;
-            this.centerLattitudeBox.Size = new System.Drawing.Size(100, 20);
-            this.centerLattitudeBox.TabIndex = 0;
+            this.centerLatitudeBox.Location = new System.Drawing.Point(55, 19);
+            this.centerLatitudeBox.Name = "centerLatitudeBox";
+            this.centerLatitudeBox.ReadOnly = true;
+            this.centerLatitudeBox.Size = new System.Drawing.Size(100, 20);
+            this.centerLatitudeBox.TabIndex = 0;
             // 
             // aircraftGroup
             // 
@@ -440,7 +440,7 @@
         private BrrrBayBay.ATCSharp.FlightChartCanvas plot;
         private System.Windows.Forms.GroupBox mapGroup;
         private System.Windows.Forms.GroupBox chartInfoGroup;
-        private System.Windows.Forms.TextBox centerLattitudeBox;
+        private System.Windows.Forms.TextBox centerLatitudeBox;
         private System.Windows.Forms.TextBox centerLongtitudeBox;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TextBox zoomLevelBox;

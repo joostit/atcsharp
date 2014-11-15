@@ -40,11 +40,11 @@ namespace BrrrBayBay.TileDownloader
 
         private double upperLeftLongtitude = 3.0;
 
-        private double upperLeftLattitude = 54.0;
+        private double upperLeftLatitude = 54.0;
 
         private double lowerRightLongtitude = 9.0;
 
-        private double lowerRightLattitude = 50.0;
+        private double lowerRightLatitude = 50.0;
 
         private volatile TileDescriptor upperLeftTile = new TileDescriptor(7, 64, 41);
 
@@ -124,12 +124,12 @@ namespace BrrrBayBay.TileDownloader
             {
                 upperLeftTile = new TileDescriptor();
                 upperLeftTile.X = (int)Math.Floor(GetTileX(upperLeftLongtitude, zoomLevel));
-                upperLeftTile.Y = (int)Math.Floor(GetTileY(upperLeftLattitude, zoomLevel));
+                upperLeftTile.Y = (int)Math.Floor(GetTileY(upperLeftLatitude, zoomLevel));
                 upperLeftTile.Zoom = zoomLevel;
 
                 lowerRightTile = new TileDescriptor();
                 lowerRightTile.X = (int)Math.Floor(GetTileX(lowerRightLongtitude, zoomLevel));
-                lowerRightTile.Y = (int)Math.Floor(GetTileY(lowerRightLattitude, zoomLevel));
+                lowerRightTile.Y = (int)Math.Floor(GetTileY(lowerRightLatitude, zoomLevel));
                 upperLeftTile.Zoom = zoomLevel;
             }
             else
@@ -334,7 +334,7 @@ namespace BrrrBayBay.TileDownloader
 
                 logBox.AppendText(line + "\n");
             }
-            catch (InvalidOperationException exc) { }   // Occurs when closing the Form
+            catch (InvalidOperationException) { }   // Occurs when closing the Form
         }
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)

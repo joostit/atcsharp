@@ -67,9 +67,9 @@ namespace BrrrBayBay.Geography
         public static double getBearing(LatLon ptFrom, LatLon ptTo)
         {
             // ToDo: Test this. (Untested!)
-            var y = Math.Sin(ptTo.Longtitude - ptFrom.Longtitude) * Math.Cos(ptTo.Lattitude);
-            var x = Math.Cos(ptFrom.Lattitude) * Math.Sin(ptTo.Lattitude) -
-                    Math.Sin(ptFrom.Lattitude) * Math.Cos(ptTo.Lattitude) * Math.Cos(ptTo.Longtitude - ptFrom.Longtitude);
+            var y = Math.Sin(ptTo.Longtitude - ptFrom.Longtitude) * Math.Cos(ptTo.Latitude);
+            var x = Math.Cos(ptFrom.Latitude) * Math.Sin(ptTo.Latitude) -
+                    Math.Sin(ptFrom.Latitude) * Math.Cos(ptTo.Latitude) * Math.Cos(ptTo.Longtitude - ptFrom.Longtitude);
             var brng = Math.Atan2(y, x) * (180.0 / Math.PI);
             return brng;
         }
@@ -84,13 +84,18 @@ namespace BrrrBayBay.Geography
         /// <returns></returns>
         public static LatLon GetDestination(LatLon start, double bearing, double distance)
         {
-            // ToDo: test this (Untested!)
-            LatLon retVal = new LatLon();
-            double bearingRad = bearing / (180 / Math.PI);
-            retVal.Lattitude = Math.Asin(Math.Sin(start.Lattitude) * Math.Cos(distance / EarthRadius) +
-                    Math.Cos(start.Lattitude) * Math.Sin(distance / EarthRadius) * Math.Cos(bearingRad));
-            retVal.Longtitude = start.Longtitude + Math.Atan2(Math.Sin(bearingRad) * Math.Sin(distance / EarthRadius) * Math.Cos(start.Lattitude),
-                                     Math.Cos(distance / EarthRadius) - Math.Sin(start.Lattitude) * Math.Sin(retVal.Lattitude));
+            LatLon retVal;
+            double dist = distance / 6371;
+            double brng = ConvertToRadians(bearing);
+            double lat1 = ConvertToRadians(start.Latitude);
+            double lon1 = ConvertToRadians(start.Longtitude);
+
+            double lat2 = Math.Asin(Math.Sin(lat1) * Math.Cos(dist) + Math.Cos(lat1) * Math.Sin(dist) * Math.Cos(brng));
+            double a = Math.Atan2(Math.Sin(brng) * Math.Sin(dist) * Math.Cos(lat1), Math.Cos(dist) - Math.Sin(lat1) * Math.Sin(lat2));
+            double lon2 = lon1 + a;
+            lon2 = (lon2 + 3 * Math.PI) % (2 * Math.PI) - Math.PI;
+            retVal = new LatLon(ConvertFromRadians(lon2), ConvertFromRadians(lat2));
+
             return retVal;
         }
 
@@ -114,6 +119,16 @@ namespace BrrrBayBay.Geography
             return nm * 1.852;
         }
 
+
+        public static double ConvertToRadians(double angleDeg)
+        {
+            return (Math.PI / 180) * angleDeg;
+        }
+
+        public static double ConvertFromRadians(double angleRad)
+        {
+            return angleRad / (Math.PI / 180);
+        }
 
 
     }
