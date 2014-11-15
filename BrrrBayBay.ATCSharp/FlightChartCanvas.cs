@@ -443,16 +443,68 @@ namespace BrrrBayBay.ATCSharp
 
                     if (arc != null)
                     {
-                        drawAirspaceBorderArc(g, arc);
+                        drawAirspaceBorderPointArc(g, arc);
                     }
                 }
             }
 
         }
 
-        private void drawAirspaceBorderArc(Graphics g, AirspaceBorderPointsArc arc)
+        private void drawAirspaceBorderPointArc(Graphics g, AirspaceBorderPointsArc arc)
         {
             // ToDo: Implement airspace arcs
+            double toPta = CoordinateConversion.getBearingInitial(arc.Center.Latitude, arc.Center.Longtitude, arc.PointA.Latitude, arc.PointA.Longtitude);
+            double toPtb = CoordinateConversion.getBearingInitial(arc.Center.Latitude, arc.Center.Longtitude, arc.PointB.Latitude, arc.PointB.Longtitude);
+
+            //double toPta = CoordinateConversion.getBearing(arc.Center, arc.PointA);
+            //double toPtB = CoordinateConversion.getBearing(arc.Center, arc.PointB);
+
+            double distA = CoordinateConversion.GetDistanceBetweenCoordinates(arc.Center, arc.PointA);
+            double distB = CoordinateConversion.GetDistanceBetweenCoordinates(arc.Center, arc.PointB);
+
+            double radius = (distA + distB) / 2.0;  // Take the mean  radius in  case the distances are unequal
+
+            // Define the bounding rectangle for the full cirlce
+            Rectangle rect = new Rectangle();
+            LatLon left = CoordinateConversion.GetDestination(arc.Center, 270, radius);
+            rect.X = getScreenXPixelFromLongtitude(left.Longtitude);    // Left point
+
+            LatLon upper = CoordinateConversion.GetDestination(arc.Center, 360, radius);
+            rect.Y = getScreenYPixelFromLatitude(upper.Latitude);    // upper point
+
+            LatLon right = CoordinateConversion.GetDestination(arc.Center, 90, radius);
+            int rightX = getScreenXPixelFromLongtitude(right.Longtitude);
+            rect.Width = rightX - rect.X;    // right
+
+            LatLon bottom = CoordinateConversion.GetDestination(arc.Center, 180, radius);
+            int lowerY = getScreenYPixelFromLatitude(bottom.Latitude);
+            rect.Height =  lowerY - rect.Y;  // bottom point
+
+            if ((rect.Width == 0 || rect.Height == 0))
+            {
+                return;
+            }
+
+            double startAngle;
+            double endAngle;
+            double sweep;
+
+            if (arc.ClockWise)
+            {
+                startAngle = toPta;// > toPtB ? toPta : toPtB;
+                endAngle = toPtb;// < toPtB ? toPta : toPtB;
+                sweep = endAngle - startAngle;
+                g.DrawArc(Pens.White, rect, (float)startAngle, (float)sweep);
+            }
+            else
+            {
+                startAngle = toPta;// < toPtB ? toPta : toPtB;
+                endAngle = toPtb;//> toPtB ? toPta : toPtB;
+                sweep = ((360 + startAngle) - endAngle) * -1;
+            }
+
+            
+
         }
 
         private void drawAirspaceBorderCircle(Graphics g, AirspaceBorderCircle circle)

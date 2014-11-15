@@ -33,6 +33,7 @@ namespace BrrrBayBay.Geography
             return degs + (mins / 60);
         }
 
+
         /// <summary>
         /// Returns the distance between two points in km
         /// </summary>
@@ -41,21 +42,31 @@ namespace BrrrBayBay.Geography
         /// <param name="lon2"></param>
         /// <param name="lat2"></param>
         /// <returns></returns>
-        public static double GetDistanceBetweenCoordinates(double lon1, double lat1, double lon2, double lat2)
+        public static double GetDistanceBetweenCoordinates(LatLon Point1, LatLon point2)
         {
-            var phi1 = lat1 * Math.PI / 180;
-            var phi2 = lat2 * Math.PI / 180;
-            var deltaPhi = (lat2 - lat1) * Math.PI / 180;
-            var deltaLambda = (lon2 - lon1) * Math.PI / 180;
+            double dDistance = Double.MinValue;
+            double dLat1InRad = Point1.LatitudeRad;
+            double dLong1InRad = Point1.LongitudeRad;
+            double dLat2InRad = point2.LatitudeRad;
+            double dLong2InRad = point2.LongitudeRad;
 
-            var a = Math.Sin(deltaPhi / 2.0) * Math.Sin(deltaPhi / 2.0) +
-                    Math.Cos(phi1) * Math.Cos(phi2) *
-                    Math.Sin(deltaLambda / 2.0) * Math.Sin(deltaLambda / 2.0);
-            var c = 2 * Math.Atan2(Math.Pow(a, 2), Math.Pow(1 - a, 2));
+            double dLongitude = dLong2InRad - dLong1InRad;
+            double dLatitude = dLat2InRad - dLat1InRad;
 
-            var d = EarthRadius * c;
+            // Intermediate result a.
+            double a = Math.Pow(Math.Sin(dLatitude / 2.0), 2.0) +
+                       Math.Cos(dLat1InRad) * Math.Cos(dLat2InRad) *
+                       Math.Pow(Math.Sin(dLongitude / 2.0), 2.0);
 
-            return d;
+            // Intermediate result c (great circle distance in Radians).
+            double c = 2.0 * Math.Asin(Math.Sqrt(a));
+
+            // Distance.
+            // const Double kEarthRadiusMiles = 3956.0;
+            const Double kEarthRadiusKms = 6376.5;
+            dDistance = kEarthRadiusKms * c;
+
+            return dDistance;
         }
 
         /// <summary>
@@ -66,12 +77,43 @@ namespace BrrrBayBay.Geography
         /// <returns></returns>
         public static double getBearing(LatLon ptFrom, LatLon ptTo)
         {
-            // ToDo: Test this. (Untested!)
-            var y = Math.Sin(ptTo.Longtitude - ptFrom.Longtitude) * Math.Cos(ptTo.Latitude);
-            var x = Math.Cos(ptFrom.Latitude) * Math.Sin(ptTo.Latitude) -
-                    Math.Sin(ptFrom.Latitude) * Math.Cos(ptTo.Latitude) * Math.Cos(ptTo.Longtitude - ptFrom.Longtitude);
-            var brng = Math.Atan2(y, x) * (180.0 / Math.PI);
-            return brng;
+            var dLon = ptTo.LongitudeRad - ptFrom.LongitudeRad;
+            var dPhi = Math.Log(Math.Tan(ptTo.LatitudeRad / 2 + Math.PI / 4) / Math.Tan(ptFrom.LatitudeRad) / 2 + Math.PI / 4);
+            if (Math.Abs(dLon) > Math.PI)
+            {
+                dLon = dLon > 0 ? -(2 * Math.PI - dLon) : (2 * Math.PI + dLon);
+            }
+            return ToBearing(Math.Atan2(dLon, dPhi));
+        }
+
+        public static double ToBearing(double radians)
+        {
+            // convert radians to degrees (as bearing: 0...360)
+            return (ConvertFromRadians(radians) + 360) % 360;
+        }
+
+        static Double degToRad = Math.PI / 180.0;
+
+        static public Double getBearingInitial(Double lat1, Double long1, Double lat2, Double long2)
+        {
+            return (getbearing(lat1, long1, lat2, long2) + 360.0) % 360;
+        }
+
+        static public Double getBearingFinal(Double lat1, Double long1, Double lat2, Double long2)
+        {
+            return (getbearing(lat2, long2, lat1, long1) + 180.0) % 360;
+        }
+
+        static private Double getbearing(Double lat1, Double long1, Double lat2, Double long2)
+        {
+            Double phi1 = lat1 * degToRad;
+            Double phi2 = lat2 * degToRad;
+            Double lam1 = long1 * degToRad;
+            Double lam2 = long2 * degToRad;
+
+            return Math.Atan2(Math.Sin(lam2 - lam1) * Math.Cos(phi2),
+                Math.Cos(phi1) * Math.Sin(phi2) - Math.Sin(phi1) * Math.Cos(phi2) * Math.Cos(lam2 - lam1)
+            ) * 180 / Math.PI;
         }
 
 

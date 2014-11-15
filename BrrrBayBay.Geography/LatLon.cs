@@ -11,7 +11,30 @@ namespace BrrrBayBay.Geography
     {
         public double Latitude { get; set; }
         public double Longtitude { get; set; }
-        
+
+        public double LongitudeRad
+        {
+            get
+            {
+                return CoordinateConversion.ConvertToRadians(Longtitude);
+            }
+            set
+            {
+                Longtitude = CoordinateConversion.ConvertFromRadians(value);
+            }
+        }
+
+        public double LatitudeRad
+        {
+            get
+            {
+                return CoordinateConversion.ConvertToRadians(Latitude);
+            }
+            set
+            {
+                Latitude = CoordinateConversion.ConvertFromRadians(value);
+            }
+        }
         
         public LatLon()
         {
