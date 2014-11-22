@@ -60,6 +60,12 @@
     <Compile Include="TileSources.cs" />
     <Compile Include="TileUtils.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BrrrBayBay.Geography\BrrrBayBay.Geography.csproj">
+      <Project>{9245f215-bce2-45c9-9758-7cd52456a82a}</Project>
+      <Name>BrrrBayBay.Geography</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

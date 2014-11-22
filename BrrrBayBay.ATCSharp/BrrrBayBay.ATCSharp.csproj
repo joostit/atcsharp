@@ -45,6 +45,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AircraftSelectedEventArgs.cs" />
+    <Compile Include="ChartMouseModes.cs" />
+    <Compile Include="CourseEventArgs.cs" />
     <Compile Include="Settings\AircraftPlotSettings.cs" />
     <Compile Include="AircraftSymbol.cs" />
     <Compile Include="Settings\AircraftPlotTypes.cs" />

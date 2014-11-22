@@ -7,6 +7,7 @@ using BrrrBayBay.OsmLibrary;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -17,6 +18,7 @@ namespace BrrrBayBay.ATCSharp
     public class FlightChartCanvas : MapCanvas
     {
         public event EventHandler<AircraftSelectedEventArgs> AircraftSelected;
+        public event EventHandler<CourseEventArgs> NewCourse;
 
         private object aircraftListLock = new object();
         private const double RAD = Math.PI / 180.0;
@@ -30,13 +32,28 @@ namespace BrrrBayBay.ATCSharp
         private Font verySmallFont = new Font(SystemFonts.DefaultFont.FontFamily, 7);
         private Pen tracePen = new Pen(Color.Gray);
         private Pen selectedTracePen = new Pen(Color.Red, 2);
+        private Pen courseLinePen = new Pen(Color.Yellow, 1.5f);
 
         private Pen AirspaceBorderPen = new Pen(Color.Orange, 2);
 
         public RuntimeSettings RuntimeConfig { get; set; }
+        private LatLon CourseStartPoint = null;
+        private LatLon CourseEndPoint = null;
 
         private bool drawAllTraces = false;
         private AirspaceCollection airspaces;
+        
+        private ChartMouseModes mouseDragMode = ChartMouseModes.MoveMap;
+
+        public ChartMouseModes MouseDragMode
+        {
+            get { return mouseDragMode; }
+            set
+            {
+                mouseDragMode = value;
+                base.MouseMapDraggingEnabled = mouseDragMode == ChartMouseModes.MoveMap;
+            }
+        }
 
         public Boolean DrawAllTraces
         {
@@ -58,6 +75,27 @@ namespace BrrrBayBay.ATCSharp
         {
             this.BackColor = Color.Black;
             drawAllTraces = true;
+
+            createCourseLinePen();
+        }
+
+        private void createCourseLinePen()
+        {
+            // Create two AdjustableArrowCap objects
+            AdjustableArrowCap cap1 = new AdjustableArrowCap(1, 1, false);
+            AdjustableArrowCap cap2 = new AdjustableArrowCap(2, 1);
+
+            // Set cap properties
+            cap1.BaseCap = LineCap.Round;
+            cap1.BaseInset = 5;
+            cap1.StrokeJoin = LineJoin.Bevel;
+            cap2.WidthScale = 3;
+            cap2.BaseCap = LineCap.Square;
+            cap2.Height = 1;
+
+            // Set CustomStartCap and CustomEndCap properties
+            courseLinePen.CustomStartCap = cap1;
+            courseLinePen.CustomEndCap = cap2;
         }
 
 
@@ -100,6 +138,7 @@ namespace BrrrBayBay.ATCSharp
         {
             base.MapEnabled = true;
             base.MouseMapDraggingEnabled = true;
+            mouseDragMode = ChartMouseModes.MoveMap;
             SymbolForeColor = Color.Black;
             SymbolForeBackColor = Color.FromArgb(150, Color.White);
             SymbolDimForeColor = ControlPaint.DarkDark(Color.DarkGray);
@@ -140,6 +179,67 @@ namespace BrrrBayBay.ATCSharp
             base.OnMouseClick(e);
         }
 
+
+        protected override void OnMouseDown(MouseEventArgs e)
+        {
+            if (mouseDragMode == ChartMouseModes.CoursePlot)
+            {
+                CourseStartPoint = getLonLatFromScreenPixel(e.X, e.Y);
+                CourseEndPoint = null;
+            }
+            base.OnMouseDown(e);
+        }
+
+
+        protected override void OnMouseUp(MouseEventArgs e)
+        {
+            if (CourseStartPoint != null)
+            {
+                raiseNewCourse();
+                this.Invalidate();
+            }
+
+            CourseStartPoint = null;
+            CourseEndPoint = null;
+
+            base.OnMouseUp(e);
+        }
+
+
+        protected override void OnMouseMove(MouseEventArgs e)
+        {
+            if (CourseStartPoint != null)
+            {
+                CourseEndPoint = getLonLatFromScreenPixel(e.X, e.Y);
+
+                double distance = CoordinateConversion.GetDistanceBetweenCoordinates(CourseStartPoint, CourseEndPoint);
+                double course = CoordinateConversion.GetBearing(CourseStartPoint, CourseEndPoint);
+
+                raiseNewCourse(course, distance);
+                this.Invalidate();
+            }
+
+            base.OnMouseMove(e);
+        }
+
+
+
+        private void raiseNewCourse(double? course = null, double? distance = null)
+        {
+            if (NewCourse != null)
+            {
+                CourseEventArgs args;
+                if (course != null && distance != null)
+                {
+                    args = new CourseEventArgs(course.Value, distance.Value);
+                }
+                else
+                {
+                    args = new CourseEventArgs();
+                }
+                NewCourse.Invoke(this, args);
+            }
+        }
 
         private void raiseAircraftSelected(string icao24)
         {
@@ -249,11 +349,28 @@ namespace BrrrBayBay.ATCSharp
                         drawAircraft(g, selectedAc);
                     }
                 }
+
+                if (CourseStartPoint != null && CourseEndPoint != null)
+                {
+                    DrawCourseLine(g, CourseStartPoint, CourseEndPoint);
+                }
             }
             catch (Exception exc)
             {
                 System.Diagnostics.Trace.WriteLine(exc);
             }
+        }
+
+        private void DrawCourseLine(Graphics g, LatLon start, LatLon end)
+        {
+            int startX = getScreenXPixelFromLongtitude(start.Longtitude);
+            int startY = getScreenYPixelFromLatitude(start.Latitude);
+
+            int endX = getScreenXPixelFromLongtitude(end.Longtitude);
+            int endY = getScreenYPixelFromLatitude(end.Latitude);
+
+            // Draw line
+            g.DrawLine(courseLinePen, startX, startY, endX, endY);
         }
 
 
@@ -453,8 +570,8 @@ namespace BrrrBayBay.ATCSharp
         private void drawAirspaceBorderPointArc(Graphics g, AirspaceBorderPointsArc arc)
         {
             // ToDo: Implement airspace arcs
-            double toPta = CoordinateConversion.getBearingInitial(arc.Center.Latitude, arc.Center.Longtitude, arc.PointA.Latitude, arc.PointA.Longtitude);
-            double toPtb = CoordinateConversion.getBearingInitial(arc.Center.Latitude, arc.Center.Longtitude, arc.PointB.Latitude, arc.PointB.Longtitude);
+            double toPta = CoordinateConversion.GetBearing(arc.Center, arc.PointA);
+            double toPtb = CoordinateConversion.GetBearing(arc.Center, arc.PointB);
 
             //double toPta = CoordinateConversion.getBearing(arc.Center, arc.PointA);
             //double toPtB = CoordinateConversion.getBearing(arc.Center, arc.PointB);
@@ -502,9 +619,6 @@ namespace BrrrBayBay.ATCSharp
                 endAngle = toPtb;//> toPtB ? toPta : toPtB;
                 sweep = ((360 + startAngle) - endAngle) * -1;
             }
-
-            
-
         }
 
         private void drawAirspaceBorderCircle(Graphics g, AirspaceBorderCircle circle)
@@ -529,7 +643,6 @@ namespace BrrrBayBay.ATCSharp
             {
                 g.DrawEllipse(AirspaceBorderPen, rect);
             }
-
         }
 
         private void drawAirspaceBorderPointLine(Graphics g, LatLon ptTo, LatLon ptFrom)
@@ -544,9 +657,9 @@ namespace BrrrBayBay.ATCSharp
 
         private AirspaceCollection getAllAirspacesInView()
         {
-            PointF upperLeft = getLonLatFromScreenPixel(0, 0);
-            PointF topRight = getLonLatFromScreenPixel(this.Size.Height, this.Size.Width);
-            return airspaces.getAirspacesWithinViewPort(upperLeft.X, upperLeft.Y, topRight.X, topRight.Y);
+            LatLon upperLeft = getLonLatFromScreenPixel(0, 0);
+            LatLon topRight = getLonLatFromScreenPixel(this.Size.Height, this.Size.Width);
+            return airspaces.getAirspacesWithinViewPort(upperLeft.Longtitude, upperLeft.Latitude, topRight.Longtitude, topRight.Latitude);
         }
 
 

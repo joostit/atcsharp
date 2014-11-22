@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using System.Drawing.Imaging;
 using System.Threading;
 using System.Drawing.Drawing2D;
+using BrrrBayBay.Geography;
 
 namespace BrrrBayBay.OsmLibrary
 {
@@ -282,8 +283,8 @@ namespace BrrrBayBay.OsmLibrary
 
         private void calculateMousePosition(int x, int y)
         {
-            PointF coord = getLonLatFromScreenPixel(x, y);
-            raiseCursorChangedEvent(coord.X, coord.Y);
+            LatLon coord = getLonLatFromScreenPixel(x, y);
+            raiseCursorChangedEvent(coord.Longtitude, coord.Latitude);
         }
 
         private void applyMouseMove()
@@ -434,7 +435,7 @@ namespace BrrrBayBay.OsmLibrary
             return (int)Math.Round(val);
         }
 
-        protected PointF getLonLatFromScreenPixel(int xPx, int yPx)
+        protected LatLon getLonLatFromScreenPixel(int xPx, int yPx)
         {
             double centerTileX = getCenterTileX();
             double centerX = this.Width / 2;
@@ -446,18 +447,18 @@ namespace BrrrBayBay.OsmLibrary
             double pointerYTileIndex = yPx - centerY;
             double yTileIndex = centerTileY + (pointerYTileIndex / tileManager.Utils.TileSize);
 
-            PointF coord = TileToWorldPos(xTileIndex, yTileIndex, zoomLevel);
+            LatLon coord = TileToWorldPos(xTileIndex, yTileIndex, zoomLevel);
             return coord;
         }
 
 
-        public PointF TileToWorldPos(double tile_x, double tile_y, int zoom)
+        public LatLon TileToWorldPos(double tile_x, double tile_y, int zoom)
         {
-            PointF p = new Point();
+            LatLon p = new LatLon();
             double n = Math.PI - ((2.0 * Math.PI * tile_y) / Math.Pow(2.0, zoom));
 
-            p.X = (float)((tile_x / Math.Pow(2.0, zoom) * 360.0) - 180.0);
-            p.Y = (float)(180.0 / Math.PI * Math.Atan(Math.Sinh(n)));
+            p.Longtitude = (float)((tile_x / Math.Pow(2.0, zoom) * 360.0) - 180.0);
+            p.Latitude = (float)(180.0 / Math.PI * Math.Atan(Math.Sinh(n)));
 
             return p;
         }

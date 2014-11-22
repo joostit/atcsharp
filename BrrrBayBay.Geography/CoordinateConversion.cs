@@ -75,45 +75,34 @@ namespace BrrrBayBay.Geography
         /// <param name="ptFrom"></param>
         /// <param name="ptTo"></param>
         /// <returns></returns>
-        public static double getBearing(LatLon ptFrom, LatLon ptTo)
+        public static double GetBearing(LatLon from, LatLon to, double? relativeTo = null)
         {
-            var dLon = ptTo.LongitudeRad - ptFrom.LongitudeRad;
-            var dPhi = Math.Log(Math.Tan(ptTo.LatitudeRad / 2 + Math.PI / 4) / Math.Tan(ptFrom.LatitudeRad) / 2 + Math.PI / 4);
-            if (Math.Abs(dLon) > Math.PI)
+            double lat1 = from.LatitudeRad;
+            double lon1 = from.LongitudeRad; 
+            double lat2 = to.LatitudeRad;
+            double lon2 = to.LongitudeRad;
+
+            double dLon = lon2 - lon1;
+            double y = Math.Sin(dLon) * Math.Cos(lat2);
+            double x = Math.Cos(lat1) * Math.Sin(lat2) - Math.Sin(lat1) * Math.Cos(lat2) * Math.Cos(dLon);
+            double bearing = ConvertFromRadians(Math.Atan2(y, x));  // This is the heading relative to 0, from -180 to 180
+
+            if (bearing < 0) bearing += 360;
+
+            if (relativeTo != null)
             {
-                dLon = dLon > 0 ? -(2 * Math.PI - dLon) : (2 * Math.PI + dLon);
+                double relVal = relativeTo.Value;
+
+                if (relVal > 180) relVal -= 360;
+
+                bearing -= relVal;
+                if (bearing > 180)
+                {
+                    bearing -= 360;
+                }
             }
-            return ToBearing(Math.Atan2(dLon, dPhi));
-        }
 
-        public static double ToBearing(double radians)
-        {
-            // convert radians to degrees (as bearing: 0...360)
-            return (ConvertFromRadians(radians) + 360) % 360;
-        }
-
-        static Double degToRad = Math.PI / 180.0;
-
-        static public Double getBearingInitial(Double lat1, Double long1, Double lat2, Double long2)
-        {
-            return (getbearing(lat1, long1, lat2, long2) + 360.0) % 360;
-        }
-
-        static public Double getBearingFinal(Double lat1, Double long1, Double lat2, Double long2)
-        {
-            return (getbearing(lat2, long2, lat1, long1) + 180.0) % 360;
-        }
-
-        static private Double getbearing(Double lat1, Double long1, Double lat2, Double long2)
-        {
-            Double phi1 = lat1 * degToRad;
-            Double phi2 = lat2 * degToRad;
-            Double lam1 = long1 * degToRad;
-            Double lam2 = long2 * degToRad;
-
-            return Math.Atan2(Math.Sin(lam2 - lam1) * Math.Cos(phi2),
-                Math.Cos(phi1) * Math.Sin(phi2) - Math.Sin(phi1) * Math.Cos(phi2) * Math.Cos(lam2 - lam1)
-            ) * 180 / Math.PI;
+            return bearing;
         }
 
 

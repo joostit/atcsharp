@@ -38,10 +38,25 @@ namespace BrrrBayBay.ATCSharp
             plot.setSettings(Settings.MapControlSettings, airspaces);
             plot.RuntimeConfig = Settings.RuntimeSettings;
             plot.AircraftSelected += plot_AircraftSelected;
+            plot.NewCourse += plot_NewCourse;
             plot.CursorPositionChanged += plot_CursorPositionChanged;
             updateTimer.Tick += updateTimer_Tick;
             updateTimer.Interval = updateInterval;
             aircraftListView.SetDoubleBuffered(true);
+        }
+
+        void plot_NewCourse(object sender, CourseEventArgs e)
+        {
+            if (e.ValidCourse)
+            {
+                courseBox.Text = Math.Round(e.Course, 1).ToString();
+                courseDistanceBox.Text = Math.Round(e.Distance, 2).ToString();
+            }
+            else
+            {
+                courseBox.Text = "";
+                courseDistanceBox.Text = "";
+            }
         }
 
         void plot_CursorPositionChanged(object sender, MapCursorChangedEventArgs e)
@@ -49,7 +64,7 @@ namespace BrrrBayBay.ATCSharp
             if (e.IsValid)
             {
                 cursorLonBox.Text = Math.Round(e.Lontitude, 6).ToString();
-                cursorLatBox.Text = Math.Round(e.Latitude, 7).ToString();
+                cursorLatBox.Text = Math.Round(e.Latitude, 6).ToString();
             }
             else
             {
@@ -253,6 +268,8 @@ namespace BrrrBayBay.ATCSharp
         {
             if (radarViewButton.Checked)
             {
+                mousePlotCourseButton.Checked = true;
+                mouseDragMapButton.Enabled = false;
                 Settings.RuntimeSettings.PlotSettings.PlotType = AircraftPlotTypes.Radar;
                 plot.ApplyPlotSettings();
             }
@@ -263,6 +280,7 @@ namespace BrrrBayBay.ATCSharp
             if (mapViewButton.Checked)
             {
                 Settings.RuntimeSettings.PlotSettings.PlotType = AircraftPlotTypes.Map;
+                mouseDragMapButton.Enabled = true;
                 plot.ApplyPlotSettings();
             }  
         }
@@ -305,6 +323,19 @@ namespace BrrrBayBay.ATCSharp
         private void traceAllCheck_CheckedChanged(object sender, EventArgs e)
         {
             plot.DrawAllTraces = traceAllCheck.Checked;
+        }
+
+        private void mouseModeButton_CheckedChanged(object sender, EventArgs e)
+        {
+            if (mouseDragMapButton.Checked)
+            {
+                plot.MouseDragMode = ChartMouseModes.MoveMap;
+            }
+
+            if (mousePlotCourseButton.Checked)
+            {
+                plot.MouseDragMode = ChartMouseModes.CoursePlot;
+            }
         }
 
         

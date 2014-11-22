@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.mapGroup = new System.Windows.Forms.GroupBox();
+            this.plot = new BrrrBayBay.ATCSharp.FlightChartCanvas();
             this.chartInfoGroup = new System.Windows.Forms.GroupBox();
             this.label3 = new System.Windows.Forms.Label();
             this.zoomLevelBox = new System.Windows.Forms.TextBox();
@@ -42,6 +43,17 @@
             this.groundspeedColumn = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.headingColumn = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
+            this.mouseModeGroup = new System.Windows.Forms.GroupBox();
+            this.mouseDragMapButton = new System.Windows.Forms.RadioButton();
+            this.mousePlotCourseButton = new System.Windows.Forms.RadioButton();
+            this.courseGroup = new System.Windows.Forms.GroupBox();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.courseDistanceBox = new System.Windows.Forms.TextBox();
+            this.courseBox = new System.Windows.Forms.TextBox();
+            this.cursorGroup = new System.Windows.Forms.GroupBox();
+            this.cursorLonBox = new System.Windows.Forms.TextBox();
+            this.cursorLatBox = new System.Windows.Forms.TextBox();
             this.traceGroup = new System.Windows.Forms.GroupBox();
             this.traceAllCheck = new System.Windows.Forms.CheckBox();
             this.zoomGroup = new System.Windows.Forms.GroupBox();
@@ -56,10 +68,6 @@
             this.settingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.systemToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.helpToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.cursorGroup = new System.Windows.Forms.GroupBox();
-            this.cursorLonBox = new System.Windows.Forms.TextBox();
-            this.cursorLatBox = new System.Windows.Forms.TextBox();
-            this.plot = new BrrrBayBay.ATCSharp.FlightChartCanvas();
             this.mapGroup.SuspendLayout();
             this.chartInfoGroup.SuspendLayout();
             this.aircraftGroup.SuspendLayout();
@@ -67,11 +75,13 @@
             this.splitContainer1.Panel1.SuspendLayout();
             this.splitContainer1.Panel2.SuspendLayout();
             this.splitContainer1.SuspendLayout();
+            this.mouseModeGroup.SuspendLayout();
+            this.courseGroup.SuspendLayout();
+            this.cursorGroup.SuspendLayout();
             this.traceGroup.SuspendLayout();
             this.zoomGroup.SuspendLayout();
             this.viewGroup.SuspendLayout();
             this.menuStrip1.SuspendLayout();
-            this.cursorGroup.SuspendLayout();
             this.SuspendLayout();
             // 
             // mapGroup
@@ -82,10 +92,24 @@
             this.mapGroup.Controls.Add(this.plot);
             this.mapGroup.Location = new System.Drawing.Point(116, 3);
             this.mapGroup.Name = "mapGroup";
-            this.mapGroup.Size = new System.Drawing.Size(697, 444);
+            this.mapGroup.Size = new System.Drawing.Size(731, 444);
             this.mapGroup.TabIndex = 1;
             this.mapGroup.TabStop = false;
             this.mapGroup.Text = "Chart";
+            // 
+            // plot
+            // 
+            this.plot.BackColor = System.Drawing.Color.Black;
+            this.plot.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.plot.DrawAllTraces = true;
+            this.plot.DrawScaleBar = true;
+            this.plot.Location = new System.Drawing.Point(3, 16);
+            this.plot.MapEnabled = true;
+            this.plot.MouseDragMode = BrrrBayBay.ATCSharp.ChartMouseModes.MoveMap;
+            this.plot.Name = "plot";
+            this.plot.RuntimeConfig = null;
+            this.plot.Size = new System.Drawing.Size(725, 425);
+            this.plot.TabIndex = 0;
             // 
             // chartInfoGroup
             // 
@@ -152,7 +176,7 @@
             this.aircraftGroup.Controls.Add(this.aircraftListView);
             this.aircraftGroup.Location = new System.Drawing.Point(3, 3);
             this.aircraftGroup.Name = "aircraftGroup";
-            this.aircraftGroup.Size = new System.Drawing.Size(416, 502);
+            this.aircraftGroup.Size = new System.Drawing.Size(382, 502);
             this.aircraftGroup.TabIndex = 3;
             this.aircraftGroup.TabStop = false;
             this.aircraftGroup.Text = "Aircraft";
@@ -172,7 +196,7 @@
             this.aircraftListView.Location = new System.Drawing.Point(6, 19);
             this.aircraftListView.MultiSelect = false;
             this.aircraftListView.Name = "aircraftListView";
-            this.aircraftListView.Size = new System.Drawing.Size(404, 477);
+            this.aircraftListView.Size = new System.Drawing.Size(370, 477);
             this.aircraftListView.TabIndex = 0;
             this.aircraftListView.UseCompatibleStateImageBehavior = false;
             this.aircraftListView.View = System.Windows.Forms.View.Details;
@@ -208,6 +232,8 @@
             // 
             // splitContainer1.Panel1
             // 
+            this.splitContainer1.Panel1.Controls.Add(this.mouseModeGroup);
+            this.splitContainer1.Panel1.Controls.Add(this.courseGroup);
             this.splitContainer1.Panel1.Controls.Add(this.cursorGroup);
             this.splitContainer1.Panel1.Controls.Add(this.traceGroup);
             this.splitContainer1.Panel1.Controls.Add(this.zoomGroup);
@@ -221,13 +247,126 @@
             this.splitContainer1.Panel2.Controls.Add(this.aircraftGroup);
             this.splitContainer1.Panel2MinSize = 370;
             this.splitContainer1.Size = new System.Drawing.Size(1242, 505);
-            this.splitContainer1.SplitterDistance = 816;
+            this.splitContainer1.SplitterDistance = 850;
             this.splitContainer1.TabIndex = 4;
+            // 
+            // mouseModeGroup
+            // 
+            this.mouseModeGroup.Controls.Add(this.mouseDragMapButton);
+            this.mouseModeGroup.Controls.Add(this.mousePlotCourseButton);
+            this.mouseModeGroup.Location = new System.Drawing.Point(12, 168);
+            this.mouseModeGroup.Name = "mouseModeGroup";
+            this.mouseModeGroup.Size = new System.Drawing.Size(98, 70);
+            this.mouseModeGroup.TabIndex = 8;
+            this.mouseModeGroup.TabStop = false;
+            this.mouseModeGroup.Text = "Mouse dragging";
+            // 
+            // mouseDragMapButton
+            // 
+            this.mouseDragMapButton.AutoSize = true;
+            this.mouseDragMapButton.Checked = true;
+            this.mouseDragMapButton.Location = new System.Drawing.Point(6, 20);
+            this.mouseDragMapButton.Name = "mouseDragMapButton";
+            this.mouseDragMapButton.Size = new System.Drawing.Size(75, 17);
+            this.mouseDragMapButton.TabIndex = 6;
+            this.mouseDragMapButton.TabStop = true;
+            this.mouseDragMapButton.Text = "Move map";
+            this.mouseDragMapButton.UseVisualStyleBackColor = true;
+            this.mouseDragMapButton.CheckedChanged += new System.EventHandler(this.mouseModeButton_CheckedChanged);
+            // 
+            // mousePlotCourseButton
+            // 
+            this.mousePlotCourseButton.AutoSize = true;
+            this.mousePlotCourseButton.Location = new System.Drawing.Point(6, 43);
+            this.mousePlotCourseButton.Name = "mousePlotCourseButton";
+            this.mousePlotCourseButton.Size = new System.Drawing.Size(79, 17);
+            this.mousePlotCourseButton.TabIndex = 7;
+            this.mousePlotCourseButton.Text = "Plot Course";
+            this.mousePlotCourseButton.UseVisualStyleBackColor = true;
+            this.mousePlotCourseButton.CheckedChanged += new System.EventHandler(this.mouseModeButton_CheckedChanged);
+            // 
+            // courseGroup
+            // 
+            this.courseGroup.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.courseGroup.Controls.Add(this.label4);
+            this.courseGroup.Controls.Add(this.label2);
+            this.courseGroup.Controls.Add(this.courseDistanceBox);
+            this.courseGroup.Controls.Add(this.courseBox);
+            this.courseGroup.Location = new System.Drawing.Point(667, 450);
+            this.courseGroup.Name = "courseGroup";
+            this.courseGroup.Size = new System.Drawing.Size(162, 49);
+            this.courseGroup.TabIndex = 7;
+            this.courseGroup.TabStop = false;
+            this.courseGroup.Text = "Course";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Location = new System.Drawing.Point(132, 22);
+            this.label4.Margin = new System.Windows.Forms.Padding(0);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(21, 13);
+            this.label4.TabIndex = 3;
+            this.label4.Text = "km";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(60, 22);
+            this.label2.Margin = new System.Windows.Forms.Padding(0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(11, 13);
+            this.label2.TabIndex = 2;
+            this.label2.Text = "°";
+            // 
+            // courseDistanceBox
+            // 
+            this.courseDistanceBox.Location = new System.Drawing.Point(85, 19);
+            this.courseDistanceBox.Name = "courseDistanceBox";
+            this.courseDistanceBox.ReadOnly = true;
+            this.courseDistanceBox.Size = new System.Drawing.Size(44, 20);
+            this.courseDistanceBox.TabIndex = 1;
+            // 
+            // courseBox
+            // 
+            this.courseBox.Location = new System.Drawing.Point(6, 19);
+            this.courseBox.Name = "courseBox";
+            this.courseBox.ReadOnly = true;
+            this.courseBox.Size = new System.Drawing.Size(51, 20);
+            this.courseBox.TabIndex = 0;
+            // 
+            // cursorGroup
+            // 
+            this.cursorGroup.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.cursorGroup.Controls.Add(this.cursorLonBox);
+            this.cursorGroup.Controls.Add(this.cursorLatBox);
+            this.cursorGroup.Location = new System.Drawing.Point(499, 450);
+            this.cursorGroup.Name = "cursorGroup";
+            this.cursorGroup.Size = new System.Drawing.Size(162, 49);
+            this.cursorGroup.TabIndex = 6;
+            this.cursorGroup.TabStop = false;
+            this.cursorGroup.Text = "Cursor";
+            // 
+            // cursorLonBox
+            // 
+            this.cursorLonBox.Location = new System.Drawing.Point(82, 19);
+            this.cursorLonBox.Name = "cursorLonBox";
+            this.cursorLonBox.ReadOnly = true;
+            this.cursorLonBox.Size = new System.Drawing.Size(70, 20);
+            this.cursorLonBox.TabIndex = 1;
+            // 
+            // cursorLatBox
+            // 
+            this.cursorLatBox.Location = new System.Drawing.Point(6, 19);
+            this.cursorLatBox.Name = "cursorLatBox";
+            this.cursorLatBox.ReadOnly = true;
+            this.cursorLatBox.Size = new System.Drawing.Size(70, 20);
+            this.cursorLatBox.TabIndex = 0;
             // 
             // traceGroup
             // 
             this.traceGroup.Controls.Add(this.traceAllCheck);
-            this.traceGroup.Location = new System.Drawing.Point(12, 180);
+            this.traceGroup.Location = new System.Drawing.Point(12, 244);
             this.traceGroup.Name = "traceGroup";
             this.traceGroup.Size = new System.Drawing.Size(98, 49);
             this.traceGroup.TabIndex = 5;
@@ -249,7 +388,7 @@
             // 
             this.zoomGroup.Controls.Add(this.zoomOutButton);
             this.zoomGroup.Controls.Add(this.zoomInButton);
-            this.zoomGroup.Location = new System.Drawing.Point(12, 91);
+            this.zoomGroup.Location = new System.Drawing.Point(12, 79);
             this.zoomGroup.Name = "zoomGroup";
             this.zoomGroup.Size = new System.Drawing.Size(98, 83);
             this.zoomGroup.TabIndex = 4;
@@ -282,7 +421,7 @@
             this.viewGroup.Controls.Add(this.radarViewButton);
             this.viewGroup.Location = new System.Drawing.Point(12, 3);
             this.viewGroup.Name = "viewGroup";
-            this.viewGroup.Size = new System.Drawing.Size(98, 82);
+            this.viewGroup.Size = new System.Drawing.Size(98, 70);
             this.viewGroup.TabIndex = 3;
             this.viewGroup.TabStop = false;
             this.viewGroup.Text = "View";
@@ -359,47 +498,6 @@
             this.helpToolStripMenuItem.Size = new System.Drawing.Size(44, 20);
             this.helpToolStripMenuItem.Text = "&Help";
             // 
-            // cursorGroup
-            // 
-            this.cursorGroup.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.cursorGroup.Controls.Add(this.cursorLonBox);
-            this.cursorGroup.Controls.Add(this.cursorLatBox);
-            this.cursorGroup.Location = new System.Drawing.Point(499, 450);
-            this.cursorGroup.Name = "cursorGroup";
-            this.cursorGroup.Size = new System.Drawing.Size(222, 49);
-            this.cursorGroup.TabIndex = 6;
-            this.cursorGroup.TabStop = false;
-            this.cursorGroup.Text = "Cursor";
-            // 
-            // cursorLonBox
-            // 
-            this.cursorLonBox.Location = new System.Drawing.Point(112, 19);
-            this.cursorLonBox.Name = "cursorLonBox";
-            this.cursorLonBox.ReadOnly = true;
-            this.cursorLonBox.Size = new System.Drawing.Size(100, 20);
-            this.cursorLonBox.TabIndex = 1;
-            // 
-            // cursorLatBox
-            // 
-            this.cursorLatBox.Location = new System.Drawing.Point(6, 19);
-            this.cursorLatBox.Name = "cursorLatBox";
-            this.cursorLatBox.ReadOnly = true;
-            this.cursorLatBox.Size = new System.Drawing.Size(100, 20);
-            this.cursorLatBox.TabIndex = 0;
-            // 
-            // plot
-            // 
-            this.plot.BackColor = System.Drawing.Color.Black;
-            this.plot.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.plot.DrawAllTraces = true;
-            this.plot.DrawScaleBar = true;
-            this.plot.Location = new System.Drawing.Point(3, 16);
-            this.plot.MapEnabled = true;
-            this.plot.Name = "plot";
-            this.plot.RuntimeConfig = null;
-            this.plot.Size = new System.Drawing.Size(691, 425);
-            this.plot.TabIndex = 0;
-            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -421,6 +519,12 @@
             this.splitContainer1.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).EndInit();
             this.splitContainer1.ResumeLayout(false);
+            this.mouseModeGroup.ResumeLayout(false);
+            this.mouseModeGroup.PerformLayout();
+            this.courseGroup.ResumeLayout(false);
+            this.courseGroup.PerformLayout();
+            this.cursorGroup.ResumeLayout(false);
+            this.cursorGroup.PerformLayout();
             this.traceGroup.ResumeLayout(false);
             this.traceGroup.PerformLayout();
             this.zoomGroup.ResumeLayout(false);
@@ -428,8 +532,6 @@
             this.viewGroup.PerformLayout();
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
-            this.cursorGroup.ResumeLayout(false);
-            this.cursorGroup.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -469,6 +571,14 @@
         private System.Windows.Forms.GroupBox cursorGroup;
         private System.Windows.Forms.TextBox cursorLonBox;
         private System.Windows.Forms.TextBox cursorLatBox;
+        private System.Windows.Forms.GroupBox courseGroup;
+        private System.Windows.Forms.TextBox courseDistanceBox;
+        private System.Windows.Forms.TextBox courseBox;
+        private System.Windows.Forms.GroupBox mouseModeGroup;
+        private System.Windows.Forms.RadioButton mouseDragMapButton;
+        private System.Windows.Forms.RadioButton mousePlotCourseButton;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label label2;
     }
 }
 
