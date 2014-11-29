@@ -435,6 +435,15 @@ namespace BrrrBayBay.OsmLibrary
             return (int)Math.Round(val);
         }
 
+
+        protected Point getScreenCoordinateFromLatLon(LatLon point)
+        {
+            Point pt = new Point();
+            pt.X = getScreenXPixelFromLongtitude(point.Longtitude);
+            pt.Y = getScreenYPixelFromLatitude(point.Latitude);
+            return pt;
+        }
+
         protected LatLon getLonLatFromScreenPixel(int xPx, int yPx)
         {
             double centerTileX = getCenterTileX();

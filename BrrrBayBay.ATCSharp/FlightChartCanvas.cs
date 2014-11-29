@@ -34,7 +34,7 @@ namespace BrrrBayBay.ATCSharp
         private Pen selectedTracePen = new Pen(Color.Red, 2);
         private Pen courseLinePen = new Pen(Color.Yellow, 1.5f);
 
-        private Pen AirspaceBorderPen = new Pen(Color.Orange, 2);
+        private Pen AirspaceBorderPen = new Pen(Color.Orange, 0.5f);
 
         public RuntimeSettings RuntimeConfig { get; set; }
         private LatLon CourseStartPoint = null;
@@ -569,12 +569,8 @@ namespace BrrrBayBay.ATCSharp
 
         private void drawAirspaceBorderPointArc(Graphics g, AirspaceBorderPointsArc arc)
         {
-            // ToDo: Implement airspace arcs
             double toPta = CoordinateConversion.GetBearing(arc.Center, arc.PointA);
             double toPtb = CoordinateConversion.GetBearing(arc.Center, arc.PointB);
-
-            //double toPta = CoordinateConversion.getBearing(arc.Center, arc.PointA);
-            //double toPtB = CoordinateConversion.getBearing(arc.Center, arc.PointB);
 
             double distA = CoordinateConversion.GetDistanceBetweenCoordinates(arc.Center, arc.PointA);
             double distB = CoordinateConversion.GetDistanceBetweenCoordinates(arc.Center, arc.PointB);
@@ -602,23 +598,31 @@ namespace BrrrBayBay.ATCSharp
                 return;
             }
 
-            double startAngle;
-            double endAngle;
-            double sweep;
+            Point center = getScreenCoordinateFromLatLon(arc.Center);
+            Point pA = getScreenCoordinateFromLatLon(CoordinateConversion.GetDestination(arc.Center, toPta, radius));
+            Point pB = getScreenCoordinateFromLatLon(CoordinateConversion.GetDestination(arc.Center, toPtb, radius));
+            double sweep = calcSweepAngle(toPta, toPtb, arc.ClockWise);
+            g.DrawArc(AirspaceBorderPen, rect, (float)toPta - 90f, (float)sweep);
+        }
 
-            if (arc.ClockWise)
+
+        private float calcSweepAngle(double start, double end, bool clockwise)
+        {
+            float retVal;
+            double degDist = end - start;
+            if (degDist < 0)
             {
-                startAngle = toPta;// > toPtB ? toPta : toPtB;
-                endAngle = toPtb;// < toPtB ? toPta : toPtB;
-                sweep = endAngle - startAngle;
-                g.DrawArc(Pens.White, rect, (float)startAngle, (float)sweep);
+                degDist = 360 + degDist;
             }
-            else
+
+            if (!clockwise)
             {
-                startAngle = toPta;// < toPtB ? toPta : toPtB;
-                endAngle = toPtb;//> toPtB ? toPta : toPtB;
-                sweep = ((360 + startAngle) - endAngle) * -1;
+                degDist = -360 + degDist;
             }
+
+            retVal = (float)degDist;
+
+            return retVal;
         }
 
         private void drawAirspaceBorderCircle(Graphics g, AirspaceBorderCircle circle)
