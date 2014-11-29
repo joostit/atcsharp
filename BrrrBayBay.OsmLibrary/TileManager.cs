@@ -94,11 +94,14 @@ namespace BrrrBayBay.OsmLibrary
             switch (Settings.TileSource)
             {
                 case TileSources.Files:
-                    try
+                    if (File.Exists(filePath))
                     {
                         retVal = new Bitmap(filePath);
                     }
-                    catch { }
+                    else
+                    {
+                        retVal = new Bitmap(Utils.TileSize, Utils.TileSize);
+                    }
                     break;
 
                 case TileSources.Archive:
@@ -115,7 +118,7 @@ namespace BrrrBayBay.OsmLibrary
             var ze = tilesArchive.GetEntry(filePath);
             if (ze == null)
             {
-                return null;
+                return new Bitmap(Utils.TileSize, Utils.TileSize);
             }
 
             using (var stream = tilesArchive.GetInputStream(ze))
