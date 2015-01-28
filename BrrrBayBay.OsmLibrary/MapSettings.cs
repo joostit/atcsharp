@@ -64,12 +64,12 @@ namespace BrrrBayBay.OsmLibrary
         public MapSettings()
         {
             TileCacheSize = 512;
-            MapDataPath = @"E:\MapTiles.zip";
+            MapDataPath = @"C:\Joost\Projects\ATCSharp\MapData";
             InitialLongtitude = 6.878486;
             InitialLatitude = 52.270276;
             InitialZoomLevel = 12;
             BufferOversizeTiles = 2;
-            TileSource = TileSources.Archive;
+            TileSource = TileSources.Files;
         }
 
         public override string ToString()

@@ -33,8 +33,6 @@ namespace BrrrBayBay.ATCSharp
             this.SetStyle(ControlStyles.OptimizedDoubleBuffer, true);
             Settings = loadSettings();
             loadAirspaces();
-            Settings.MapControlSettings.MapDataPath = "D:\\ATCSharp\\Maps";
-            Settings.MapControlSettings.TileSource = OsmLibrary.TileSources.Files;
             plot.setSettings(Settings.MapControlSettings, airspaces);
             plot.RuntimeConfig = Settings.RuntimeSettings;
             plot.AircraftSelected += plot_AircraftSelected;
