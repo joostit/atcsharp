@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BrrrBayBay.ATCSharp.Common;
+using System;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,7 +10,7 @@ using System.Windows.Media.Imaging;
 namespace BrrrBayBay.WpfMapControlLib
 {
     /// <summary>Displays a map using data from openstreetmap.org.</summary>
-    public sealed partial class MapCanvas : Canvas
+    public sealed partial class MapCanvas : Canvas, IMapPlot
     {
         /// <summary>Identifies the Latitude attached property.</summary>
         public static readonly DependencyProperty LatitudeProperty =

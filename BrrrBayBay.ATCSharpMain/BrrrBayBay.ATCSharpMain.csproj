@@ -55,6 +55,9 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="RadarPlot.xaml.cs">
+      <DependentUpon>RadarPlot.xaml</DependentUpon>
+    </Compile>
     <Page Include="AircraftPlotControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -74,6 +77,10 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="RadarPlot.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs">
@@ -103,6 +110,10 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\BrrrBayBay.ATCSharp.Common\BrrrBayBay.ATCSharp.Common.csproj">
+      <Project>{be967bbd-6829-4677-90b8-161371491c14}</Project>
+      <Name>BrrrBayBay.ATCSharp.Common</Name>
+    </ProjectReference>
     <ProjectReference Include="..\BrrrBayBay.WpfMapControl\BrrrBayBay.WpfMapControlLib.csproj">
       <Project>{0187dfca-0688-4e1d-ab38-57e25772153a}</Project>
       <Name>BrrrBayBay.WpfMapControlLib</Name>

@@ -14,7 +14,9 @@ namespace BrrrBayBay.WpfMapControlLib
         /// <summary>The size of a tile in pixels.</summary>
         internal const double TileSize = 256;
 
-        private const string TileFormat = @"http://tile.openstreetmap.org/{0}/{1}/{2}.png";
+       // private const string TileFormat = @"http://tile.openstreetmap.org/{0}/{1}/{2}.png";
+
+        private const string TileFormat = @"http://openmapsurfer.uni-hd.de/tiles/roads/x={1}&y={2}&z={0}";
 
         /// <summary>This event is never called.</summary>
         [Obsolete("This event has been replaced by DownloadCountChanged.", false)]

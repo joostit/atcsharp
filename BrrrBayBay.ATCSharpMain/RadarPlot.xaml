@@ -1,0 +1,16 @@
+﻿<UserControl x:Class="BrrrBayBay.ATCSharpMain.RadarPlot"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:BrrrBayBay.ATCSharpMain"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300"
+             Loaded="UserControl_Loaded">
+    <Canvas DataContext="{Binding}">
+        <Ellipse x:Name="centerCircle" Stroke="Lime" Width="20" Height="20" Canvas.Top="140" Canvas.Left="140"/>
+        <Ellipse x:Name="c1" Stroke="Lime" Width="100" Height="100" Canvas.Top="100" Canvas.Left="100"/>
+        <Ellipse x:Name="c2" Stroke="Lime" Width="200" Height="200" Canvas.Top="50" Canvas.Left="50"/>
+        <Ellipse x:Name="c3" Stroke="Lime" Width="300" Height="300" Canvas.Top="0" Canvas.Left="0"/>
+    </Canvas>
+</UserControl>
