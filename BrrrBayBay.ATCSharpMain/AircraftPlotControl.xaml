@@ -7,20 +7,11 @@
              xmlns:map="clr-namespace:BrrrBayBay.WpfMapControlLib;assembly=BrrrBayBay.WpfMapControlLib"
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
-    <Grid>
-        <map:MapCanvas x:Name="mapCanvas">
-            <!-- Set a negative margin to center on the location -->
-            <Grid x:Name="searchMarker" Height="45" Width="30" Margin="-15,-45,0,0" Visibility="Hidden"
-                map:MapCanvas.Latitude="{Binding Latitude}" map:MapCanvas.Longitude="{Binding Longitude}">
-                <Path Fill="#E4949494" Stroke="#C222" StrokeThickness="2" Stretch="Uniform" SnapsToDevicePixels="True"
-                  Data="M5,6 H4 L3,9 2,6 H1 Q0,6 0,5 V1 Q0,0 1,0 H5 Q6,0 6,1 V5 Q6,6 5,6" ToolTip="{Binding DisplayName}" />
-                <TextBlock Foreground="#FFF" FontFamily="Consolas" FontSize="18" Margin="0,0,0,15" HorizontalAlignment="Center" VerticalAlignment="Center"
-                       IsHitTestVisible="False" Text="{Binding Index}">
-                    <TextBlock.Effect>
-                        <DropShadowEffect BlurRadius="3" Color="#C222" ShadowDepth="2" />
-                    </TextBlock.Effect>
-                </TextBlock>
-            </Grid>
-        </map:MapCanvas>
-    </Grid>
+    <Canvas x:Name="mainCanvas">
+        <TextBox Canvas.Bottom="50" Canvas.Left="20">Blaat</TextBox>
+        <map:MapCanvas IsDrawMapEnabled="True" x:Name="mapCanvas" Background="{x:Static SystemColors.ControlBrush}" Width="{Binding ActualWidth, ElementName=mainCanvas}" Height="{Binding ActualHeight, ElementName=mainCanvas}" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="0,0,0,0"/>
+
+        <Button x:Name="testButton" Click="testButton_Click" Content="Test"/>
+        
+    </Canvas>
 </UserControl>

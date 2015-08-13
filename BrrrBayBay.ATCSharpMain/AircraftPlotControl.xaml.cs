@@ -1,6 +1,7 @@
 ﻿using BrrrBayBay.WpfMapControlLib;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading;
@@ -20,10 +21,11 @@ namespace BrrrBayBay.ATCSharpMain
     /// <summary>
     /// Interaction logic for AircraftPlotControl.xaml
     /// </summary>
-    public partial class AircraftPlotControl : UserControl
+    public partial class AircraftPlotControl : UserControl, INotifyPropertyChanged
     {
 
         private int _maxDownload = -1;
+        public event PropertyChangedEventHandler PropertyChanged;
 
         public AircraftPlotControl()
         {
@@ -35,7 +37,6 @@ namespace BrrrBayBay.ATCSharpMain
         {
             TileGenerator.CacheFolder = @"ImageCache";
             TileGenerator.DownloadCountChanged += this.OnDownloadCountChanged;
-            TileGenerator.DownloadError += this.OnDownloadError;
         }
 
         private void OnDownloadCountChanged(object sender, EventArgs e)
@@ -45,41 +46,27 @@ namespace BrrrBayBay.ATCSharpMain
                 this.Dispatcher.BeginInvoke(new Action(() => this.OnDownloadCountChanged(sender, e)), null);
                 return;
             }
-            if (TileGenerator.DownloadCount == 0)
+            if (TileGenerator.DownloadCount != 0)
             {
-                //this.label.Visibility = Visibility.Hidden;
-                //this.progress.Visibility = Visibility.Hidden;
-                //_maxDownload = -1;
-            }
-            else
-            {
-                //this.errorBar.Visibility = Visibility.Collapsed;
-
                 if (_maxDownload < TileGenerator.DownloadCount)
                 {
                     _maxDownload = TileGenerator.DownloadCount;
                 }
-             //   this.progress.Value = 100 - (TileGenerator.DownloadCount * 100.0 / _maxDownload);
-             //   this.progress.Visibility = Visibility.Visible;
-             //   this.label.Text = string.Format(
-             //       CultureInfo.CurrentUICulture,
-             //       "Downloading {0} item{1}",
-             //       TileGenerator.DownloadCount,
-             //       TileGenerator.DownloadCount != 1 ? 's' : ' ');
-             //   this.label.Visibility = Visibility.Visible;
             }
         }
 
-        private void OnDownloadError(object sender, EventArgs e)
-        {
-            if (this.Dispatcher.Thread != Thread.CurrentThread)
-            {
-                this.Dispatcher.BeginInvoke(new Action(() => this.OnDownloadError(sender, e)), null);
-                return;
-            }
 
-            //this.errorBar.Text = "Unable to contact the server to download map data.";
-            //this.errorBar.Visibility = Visibility.Visible;
+        private void raisePropertyChanged(string propertyName)
+        {
+            if (PropertyChanged != null)
+            {
+                PropertyChanged.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            }
+        }
+
+        private void testButton_Click(object sender, RoutedEventArgs e)
+        {
+            mapCanvas.IsDrawMapEnabled = !mapCanvas.IsDrawMapEnabled;
         }
     }
 }

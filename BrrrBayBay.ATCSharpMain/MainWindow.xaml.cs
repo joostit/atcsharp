@@ -24,7 +24,6 @@ namespace BrrrBayBay.ATCSharpMain
         public MainWindow()
         {
             InitializeComponent();
-
         }
 
 

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -28,6 +29,26 @@ namespace BrrrBayBay.WpfMapControlLib
         private static readonly DependencyPropertyKey ViewportKey =
             DependencyProperty.RegisterReadOnly("Viewport", typeof(Rect), typeof(MapCanvas), new PropertyMetadata());
 
+
+
+        public bool IsDrawMapEnabled
+        {
+            get
+            {
+                return (bool)GetValue(IsDrawMapEnabledProperty);
+            }
+            set
+            {
+                SetValue(IsDrawMapEnabledProperty, value);
+            }
+        }
+
+        // Using a DependencyProperty as the backing store for ÌsDrawMapenabled.  This enables animation, styling, binding, etc...
+        public static readonly DependencyProperty IsDrawMapEnabledProperty =
+            DependencyProperty.Register("IsDrawMapEnabled", typeof(bool), typeof(MapCanvas), new PropertyMetadata(true));
+
+
+
         private TilePanel _tilePanel = new TilePanel();
         private Image _cache = new Image();
         private int _updateCount;
@@ -55,6 +76,7 @@ namespace BrrrBayBay.WpfMapControlLib
                 typeof(MapCanvas), new CommandBinding(NavigationCommands.DecreaseZoom, (sender, e) => ((MapCanvas)sender).Zoom--));
             CommandManager.RegisterClassCommandBinding(
                 typeof(MapCanvas), new CommandBinding(NavigationCommands.IncreaseZoom, (sender, e) => ((MapCanvas)sender).Zoom++));
+
         }
 
         /// <summary>Initializes a new instance of the MapCanvas class.</summary>
@@ -71,6 +93,29 @@ namespace BrrrBayBay.WpfMapControlLib
             this.Focusable = true;
             this.FocusVisualStyle = null;
             this.SnapsToDevicePixels = true;
+
+            DependencyPropertyDescriptor dpd = DependencyPropertyDescriptor.FromProperty(IsDrawMapEnabledProperty, typeof(MapCanvas));
+            dpd.AddValueChanged(this, IsDrawMapEnabledChangeHander);
+        }
+
+
+
+        private void IsDrawMapEnabledChangeHander(object sender, EventArgs e)
+        {
+            Visibility oldValue = _tilePanel.Visibility;
+            if (this.IsDrawMapEnabled)
+            {
+                _tilePanel.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                _tilePanel.Visibility = Visibility.Hidden;
+            }
+
+            if(_tilePanel.Visibility != oldValue)
+            {
+                _tilePanel.InvalidateVisual();
+            }
         }
 
         /// <summary>Gets the visible area of the map in latitude/longitude coordinates.</summary>
