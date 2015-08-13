@@ -7,10 +7,15 @@
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300"
              Loaded="UserControl_Loaded">
-    <Canvas DataContext="{Binding}">
-        <Ellipse x:Name="centerCircle" Stroke="Lime" Width="20" Height="20" Canvas.Top="140" Canvas.Left="140"/>
+    <Canvas>
+        <Ellipse x:Name="c0" Stroke="Lime" Width="20" Height="20" Canvas.Top="140" Canvas.Left="140"/>
         <Ellipse x:Name="c1" Stroke="Lime" Width="100" Height="100" Canvas.Top="100" Canvas.Left="100"/>
         <Ellipse x:Name="c2" Stroke="Lime" Width="200" Height="200" Canvas.Top="50" Canvas.Left="50"/>
         <Ellipse x:Name="c3" Stroke="Lime" Width="300" Height="300" Canvas.Top="0" Canvas.Left="0"/>
+        <Label x:Name="c0Label" FontSize="10" Foreground="Lime" Canvas.Left="140" Canvas.Top="120" Content="c0km" />
+        <Label x:Name="c1Label" FontSize="10" Foreground="Lime" Canvas.Left="140" Canvas.Top="80" Content="c1km" />
+        <Label x:Name="c2Label" FontSize="10" Foreground="Lime" Canvas.Left="140" Canvas.Top="30" Content="c2km" />
+        <Label x:Name="c3Label" FontSize="10" Foreground="Lime" Canvas.Left="140" Canvas.Top="-20" Content="c3km" />
+        <Label x:Name="debugLabel" Content="debug"/>
     </Canvas>
 </UserControl>

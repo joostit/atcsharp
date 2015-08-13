@@ -75,6 +75,10 @@
       <Project>{be967bbd-6829-4677-90b8-161371491c14}</Project>
       <Name>BrrrBayBay.ATCSharp.Common</Name>
     </ProjectReference>
+    <ProjectReference Include="..\BrrrBayBay.Geography\BrrrBayBay.Geography.csproj">
+      <Project>{9245f215-bce2-45c9-9758-7cd52456a82a}</Project>
+      <Name>BrrrBayBay.Geography</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

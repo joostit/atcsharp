@@ -1,4 +1,5 @@
 ﻿using BrrrBayBay.ATCSharp.Common;
+using BrrrBayBay.Geography;
 using System;
 using System.ComponentModel;
 using System.Windows;
@@ -10,7 +11,7 @@ using System.Windows.Media.Imaging;
 namespace BrrrBayBay.WpfMapControlLib
 {
     /// <summary>Displays a map using data from openstreetmap.org.</summary>
-    public sealed partial class MapCanvas : Canvas, IMapPlot
+    public partial class MapCanvas : Canvas, IMapPlot
     {
         /// <summary>Identifies the Latitude attached property.</summary>
         public static readonly DependencyProperty LatitudeProperty =
@@ -30,7 +31,32 @@ namespace BrrrBayBay.WpfMapControlLib
         private static readonly DependencyPropertyKey ViewportKey =
             DependencyProperty.RegisterReadOnly("Viewport", typeof(Rect), typeof(MapCanvas), new PropertyMetadata());
 
+        /// <summary> Gets raised when the zoom level changes </summary>
+        public event EventHandler ZoomChanged;
 
+        public double Latitude
+        {
+            get
+            {
+                return (double)GetValue(LatitudeProperty);
+            }
+            set
+            {
+                SetValue(LatitudeProperty, value);
+            }
+        }
+
+        public double Longitude
+        {
+            get
+            {
+                return (double)GetValue(LongitudeProperty);
+            }
+            set
+            {
+                SetValue(LongitudeProperty, value);
+            }
+        }
 
         public bool IsDrawMapEnabled
         {
@@ -95,13 +121,11 @@ namespace BrrrBayBay.WpfMapControlLib
             this.FocusVisualStyle = null;
             this.SnapsToDevicePixels = true;
 
-            DependencyPropertyDescriptor dpd = DependencyPropertyDescriptor.FromProperty(IsDrawMapEnabledProperty, typeof(MapCanvas));
-            dpd.AddValueChanged(this, IsDrawMapEnabledChangeHander);
+            DependencyPropertyDescriptor.FromProperty(IsDrawMapEnabledProperty, typeof(MapCanvas)).AddValueChanged(this, IsDrawMapEnabledChangedHandler);
         }
 
 
-
-        private void IsDrawMapEnabledChangeHander(object sender, EventArgs e)
+        private void IsDrawMapEnabledChangedHandler(object sender, EventArgs e)
         {
             Visibility oldValue = _tilePanel.Visibility;
             if (this.IsDrawMapEnabled)
@@ -205,6 +229,18 @@ namespace BrrrBayBay.WpfMapControlLib
             return bitmap;
         }
 
+        /// <summary>
+        /// Returns the latitude and longitude for the given screen coordinates
+        /// </summary>
+        /// <param name="screenCoordinates"></param>
+        /// <returns></returns>
+        public LatLon getLatLonForScreenCoordinate(Point screenCoordinates)
+        {
+            Point pt = GetLocation(screenCoordinates);
+            return new LatLon(pt.X, pt.Y);
+        }
+
+
         /// <summary>Calculates the coordinates of the specifed point.</summary>
         /// <param name="point">A point, in pixels, relative to the top left corner of the control.</param>
         /// <returns>A Point filled with the Latitude (Y) and Longitude (X) of the specifide point.</returns>
@@ -214,6 +250,18 @@ namespace BrrrBayBay.WpfMapControlLib
             output.X = TileGenerator.GetLongitude((_offsetX.Pixels + point.X) / TileGenerator.TileSize, this.Zoom);
             output.Y = TileGenerator.GetLatitude((_offsetY.Pixels + point.Y) / TileGenerator.TileSize, this.Zoom);
             return output;
+        }
+
+        public double getMetersFromPixels(double pixels)
+        {
+            double resolution = 156543.034 * Math.Cos(Latitude * (Math.PI / 180)) / Math.Pow(2, Zoom);
+            return resolution * pixels;
+        }
+
+        public double getPixelsFromMeters(double meters)
+        {
+            double resolution = 156543.034 * Math.Cos(Latitude * (Math.PI / 180)) / Math.Pow(2, Zoom);
+            return meters / resolution;
         }
 
         /// <summary>Tries to capture the mouse to enable dragging of the map.</summary>
@@ -351,7 +399,13 @@ namespace BrrrBayBay.WpfMapControlLib
             MapOffset offset = (MapOffset)sender;
             offset.Property.SetValue(_translate, offset.Offset, null);
             this.EndUpdate();
+
+            Point centerLatLon = GetLocation(new Point(this.ActualWidth / 2, this.ActualHeight / 2));
+            Latitude = centerLatLon.Y;
+            Longitude = centerLatLon.X;
         }
+
+
 
         private void OnZoomChanged()
         {
@@ -360,6 +414,11 @@ namespace BrrrBayBay.WpfMapControlLib
             _offsetY.ChangeZoom(this.Zoom, this.ActualHeight / 2.0);
             _tilePanel.Zoom = this.Zoom;
             this.EndUpdate();
+
+            if(ZoomChanged!= null)
+            {
+                ZoomChanged.Invoke(this, new EventArgs());
+            }
         }
 
         private void BeginUpdate()
