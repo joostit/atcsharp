@@ -55,11 +55,11 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="RadarPlot.xaml.cs">
+    <Compile Include="Controls\RadarPlot.xaml.cs">
       <DependentUpon>RadarPlot.xaml</DependentUpon>
     </Compile>
     <Compile Include="ValueConverters\LatLonToStringConverter.cs" />
-    <Page Include="AircraftPlotControl.xaml">
+    <Page Include="Controls\AircraftPlotControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -67,7 +67,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Compile Include="AircraftPlotControl.xaml.cs">
+    <Compile Include="Controls\AircraftPlotControl.xaml.cs">
       <DependentUpon>AircraftPlotControl.xaml</DependentUpon>
     </Compile>
     <Compile Include="App.xaml.cs">
@@ -78,7 +78,7 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Page Include="RadarPlot.xaml">
+    <Page Include="Controls\RadarPlot.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

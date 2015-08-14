@@ -9,7 +9,16 @@
              d:DesignHeight="300" d:DesignWidth="300">
     <Canvas x:Name="mainCanvas">
         
-        <map:MapCanvas IsDrawMapEnabled="True" MouseMove="mapCanvas_MouseMove" MouseLeave="mapCanvas_MouseLeave" x:Name="mapCanvas" Background="{x:Static SystemColors.ControlBrush}" Width="{Binding ActualWidth, ElementName=mainCanvas}" Height="{Binding ActualHeight, ElementName=mainCanvas}" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="0,0,0,0">
+        <map:MapCanvas IsDrawMapEnabled="True" 
+                       Zoom="2" MouseMove="mapCanvas_MouseMove" 
+                       MouseLeave="mapCanvas_MouseLeave" 
+                       x:Name="mapCanvas" 
+                       Background="{x:Static SystemColors.ControlBrush}" 
+                       Width="{Binding ActualWidth, ElementName=mainCanvas}" 
+                       Height="{Binding ActualHeight, ElementName=mainCanvas}" 
+                       VerticalAlignment="Stretch" 
+                       HorizontalAlignment="Stretch" 
+                       Margin="0,0,0,0">
             <local:RadarPlot Width="{Binding ActualWidth, ElementName=mapCanvas}" Height="{Binding ActualHeight, ElementName=mapCanvas}" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="0,0,0,0"/>
             <!-- Add AircraftPlot here and bind it to the size of the map canvas as the RadarPlot does. Same goes for the airspace layer-->
         </map:MapCanvas>

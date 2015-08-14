@@ -46,7 +46,6 @@ namespace BrrrBayBay.ATCSharpMain
 
         private void initializeMapControl()
         {
-            TileGenerator.CacheFolder = @"MapCache";
             TileGenerator.DownloadCountChanged += this.OnDownloadCountChanged;
         }
 

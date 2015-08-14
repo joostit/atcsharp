@@ -26,7 +26,7 @@ namespace BrrrBayBay.WpfMapControlLib
 
         /// <summary>Identifies the Zoom dependency property.</summary>
         public static readonly DependencyProperty ZoomProperty =
-            DependencyProperty.Register("Zoom", typeof(int), typeof(MapCanvas), new UIPropertyMetadata(0, OnZoomPropertyChanged, OnZoomPropertyCoerceValue));
+            DependencyProperty.Register("Zoom", typeof(int), typeof(MapCanvas), new UIPropertyMetadata(2, OnZoomPropertyChanged, OnZoomPropertyCoerceValue));
 
         private static readonly DependencyPropertyKey ViewportKey =
             DependencyProperty.RegisterReadOnly("Viewport", typeof(Rect), typeof(MapCanvas), new PropertyMetadata());
@@ -111,6 +111,7 @@ namespace BrrrBayBay.WpfMapControlLib
         /// <summary>Initializes a new instance of the MapCanvas class.</summary>
         public MapCanvas()
         {
+            TileGenerator.CacheFolder = @"MapCache";
             _offsetX = new MapOffset(_translate.GetType().GetProperty("X"), this.OnOffsetChanged);
             _offsetY = new MapOffset(_translate.GetType().GetProperty("Y"), this.OnOffsetChanged);
 
@@ -123,9 +124,15 @@ namespace BrrrBayBay.WpfMapControlLib
             this.FocusVisualStyle = null;
             this.SnapsToDevicePixels = true;
 
+            this.Loaded += MapCanvas_Loaded;
+
             DependencyPropertyDescriptor.FromProperty(IsDrawMapEnabledProperty, typeof(MapCanvas)).AddValueChanged(this, IsDrawMapEnabledChangedHandler);
         }
 
+        private void MapCanvas_Loaded(object sender, RoutedEventArgs e)
+        {
+            Zoom = 3;
+        }
 
         private void IsDrawMapEnabledChangedHandler(object sender, EventArgs e)
         {

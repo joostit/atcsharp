@@ -14,7 +14,7 @@ namespace BrrrBayBay.WpfMapControlLib
         private Tile _baseTile;
         private int _columns;
         private int _rows;
-        private int _zoom;
+        private int _zoom = 0;
 
         /// <summary>Initializes a new instance of the TilePanel class.</summary>
         public TilePanel()
