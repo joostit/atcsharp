@@ -8,7 +8,7 @@
              xmlns:ctrls="clr-namespace:BrrrBayBay.ATCSharpMain.Controls"
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
-    <Canvas x:Name="mainCanvas">
+    <Canvas x:Name="mainCanvas" ClipToBounds="True">
         
         <map:MapCanvas IsDrawMapEnabled="True" 
                        Zoom="2" MouseMove="mapCanvas_MouseMove" 
@@ -20,11 +20,8 @@
                        VerticalAlignment="Stretch" 
                        HorizontalAlignment="Stretch" 
                        Margin="0,0,0,0">
-            <ctrls:RadarPlot x:Name="radarPlot" Width="{Binding ActualWidth, ElementName=mapCanvas}" Height="{Binding ActualHeight, ElementName=mapCanvas}" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="0,0,0,0" Visibility="Hidden"/>
-                        <!-- Add AircraftPlot here and bind it to the size of the map canvas as the RadarPlot does. Same goes for the airspace layer-->
         </map:MapCanvas>
-        <ctrls:FlightPlotControl x:Name="flightPlot" MapCanvas="{Binding ElementName=mapCanvas}" Width="{Binding ActualWidth, ElementName=mapCanvas}" Height="{Binding ActualHeight, ElementName=mapCanvas}" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="0,0,0,0"/>
-
-        <Label x:Name="debugLabel" Content="debug" Visibility="Hidden"/>
+        <ctrls:RadarPlotLayer x:Name="radarPlot" MapCanvas="{Binding ElementName=mapCanvas}" ClipToBounds="True" Width="{Binding ActualWidth, ElementName=mapCanvas}" Height="{Binding ActualHeight, ElementName=mapCanvas}" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="0,0,0,0" Visibility="Hidden"/>
+        <ctrls:FlightPlotLayer x:Name="flightPlot" MapCanvas="{Binding ElementName=mapCanvas}" ClipToBounds="True" Width="{Binding ActualWidth, ElementName=mapCanvas}" Height="{Binding ActualHeight, ElementName=mapCanvas}" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="0,0,0,0"/>
     </Canvas>
 </UserControl>

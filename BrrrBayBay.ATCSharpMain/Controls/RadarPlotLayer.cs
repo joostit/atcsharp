@@ -1,79 +1,108 @@
-﻿using BrrrBayBay.ATCSharp.Common;
-using BrrrBayBay.Geography;
+﻿using BrrrBayBay.Geography;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
 using System.Windows.Shapes;
 
 namespace BrrrBayBay.ATCSharpMain.Controls
 {
-    /// <summary>
-    /// Interaction logic for RadarPlot.xaml
-    /// </summary>
-    public partial class RadarPlot : UserControl, INotifyPropertyChanged
+    public class RadarPlotLayer : PlotLayerBase
     {
+        private Brush mainBrush = Brushes.Lime;
 
-        private IMapPlot mapCanvas;
+        private Ellipse c0 = new Ellipse();
+        private Ellipse c1 = new Ellipse();
+        private Ellipse c2 = new Ellipse();
+        private Ellipse c3 = new Ellipse();
 
-        public RadarPlot()
+        private Line crossTop = new Line();
+        private Line crossBottom = new Line();
+        private Line crossLeft = new Line();
+        private Line crossRight = new Line();
+
+        private Label c0Label = new Label();
+        private Label c1Label = new Label();
+        private Label c2Label = new Label();
+        private Label c3Label = new Label();
+
+        public RadarPlotLayer()
         {
-            InitializeComponent();
-            this.Loaded += RadarPlot_Loaded;
+            initGraphics();
+            this.Loaded += RadarPlotLayer_Loaded;
         }
 
-        private void RadarPlot_Loaded(object sender, RoutedEventArgs e)
+        private void RadarPlotLayer_Loaded(object sender, System.Windows.RoutedEventArgs e)
         {
-            mapCanvas = this.Parent as IMapPlot;
-
-            if (mapCanvas == null)
-            {
-                throw new InvalidCastException("A RadarPlot element can only be used inside an IMapPlot element");
-            }
-            mapCanvas.ZoomChanged += MapCanvas_viewChanged;
-            mapCanvas.PanChanged += MapCanvas_viewChanged;
-            resizeCircles();
+            if (MapCanvas == null) throw new InvalidOperationException("The MapCanvas property should be assigned");
+            MapCanvas.ZoomChanged += MapCanvas_viewChanged;
+            MapCanvas.PanChanged += MapCanvas_viewChanged;
+            updateGraphics();
         }
-
-        public event PropertyChangedEventHandler PropertyChanged;
 
         protected override void OnRenderSizeChanged(SizeChangedInfo sizeInfo)
         {
             base.OnRenderSizeChanged(sizeInfo);
-
-            resizeCircles();
-
+            updateGraphics();
         }
+
 
         private void MapCanvas_viewChanged(object sender, EventArgs e)
         {
-            resizeCircles();
+            updateGraphics();
+        }
+
+        private void initGraphics()
+        {
+            c0.Stroke = mainBrush;
+            c1.Stroke = mainBrush;
+            c2.Stroke = mainBrush;
+            c3.Stroke = mainBrush;
+
+            crossTop.Stroke = mainBrush;
+            crossBottom.Stroke = mainBrush;
+            crossLeft.Stroke = mainBrush;
+            crossRight.Stroke = mainBrush;
+
+            c0Label.Foreground = mainBrush;
+            c1Label.Foreground = mainBrush;
+            c2Label.Foreground = mainBrush;
+            c3Label.Foreground = mainBrush;
+
+            this.Children.Add(c0);
+            this.Children.Add(c1);
+            this.Children.Add(c2);
+            this.Children.Add(c3);
+
+            this.Children.Add(crossTop);
+            this.Children.Add(crossBottom);
+            this.Children.Add(crossLeft);
+            this.Children.Add(crossRight);
+
+            this.Children.Add(c0Label);
+            this.Children.Add(c1Label);
+            this.Children.Add(c2Label);
+            this.Children.Add(c3Label);
+
         }
 
 
-        private void resizeCircles()
+
+        private void updateGraphics()
         {
-            if (mapCanvas == null) return;
+            if (MapCanvas == null) return;
             Point center = new Point(this.ActualWidth / 2, this.ActualHeight / 2);
 
             // Get the maximum covered distance
-            LatLon left = mapCanvas.getLatLonForScreenCoordinate(new Point(0, center.Y));
-            LatLon right = mapCanvas.getLatLonForScreenCoordinate(new Point(this.ActualWidth, center.Y));
+            LatLon left = MapCanvas.getLatLonForScreenCoordinate(new Point(0, center.Y));
+            LatLon right = MapCanvas.getLatLonForScreenCoordinate(new Point(this.ActualWidth, center.Y));
 
             double distanceKm = CoordinateConversion.GetDistanceBetweenCoordinates(left, right);
             double suitableDiameterM = getSuitableUnitLength((distanceKm * 1000) / 2);
-
-            debugLabel.Content = "distanceKm = " + distanceKm.ToString();
 
             double c0RadiusM = suitableDiameterM;
             double c1RadiusM = suitableDiameterM * 2;
@@ -81,16 +110,16 @@ namespace BrrrBayBay.ATCSharpMain.Controls
             double c3RadiusM = suitableDiameterM * 8;
 
             // First resize the circles
-            c0.Width = mapCanvas.getPixelsFromMeters(c0RadiusM * 2);
+            c0.Width = MapCanvas.getPixelsFromMeters(c0RadiusM * 2);
             c0.Height = c0.Width;
 
-            c1.Width = mapCanvas.getPixelsFromMeters(c1RadiusM * 2);
+            c1.Width = MapCanvas.getPixelsFromMeters(c1RadiusM * 2);
             c1.Height = c1.Width;
 
-            c2.Width = mapCanvas.getPixelsFromMeters(c2RadiusM * 2);
+            c2.Width = MapCanvas.getPixelsFromMeters(c2RadiusM * 2);
             c2.Height = c2.Width;
 
-            c3.Width = mapCanvas.getPixelsFromMeters(c3RadiusM * 2);
+            c3.Width = MapCanvas.getPixelsFromMeters(c3RadiusM * 2);
             c3.Height = c3.Width;
 
             // Move the circles to the center position
@@ -169,16 +198,5 @@ namespace BrrrBayBay.ATCSharpMain.Controls
             return 50;                                  // 0.05 km
         }
 
-
-        private void raisePropertyChanged(string propertyName)
-        {
-            if (PropertyChanged != null)
-            {
-                PropertyChanged.Invoke(this, new PropertyChangedEventArgs(propertyName));
-            }
-        }
-
-
-       
     }
 }

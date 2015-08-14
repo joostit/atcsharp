@@ -9,12 +9,12 @@ using System.Windows.Controls;
 
 namespace BrrrBayBay.ATCSharpMain.Controls
 {
-    class FlightPlotControl : PlotLayerBase
+    class FlightPlotLayer : PlotLayerBase
     {
 
         Label debugLabel = new Label();
 
-        public FlightPlotControl()
+        public FlightPlotLayer()
         {
             Loaded += AircraftPlotControl_Loaded;
         }
