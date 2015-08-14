@@ -10,17 +10,17 @@ namespace BrrrBayBay.Geography
     public class LatLon
     {
         public double Latitude { get; set; }
-        public double Longtitude { get; set; }
+        public double Longitude { get; set; }
 
         public double LongitudeRad
         {
             get
             {
-                return CoordinateConversion.ConvertToRadians(Longtitude);
+                return CoordinateConversion.ConvertToRadians(Longitude);
             }
             set
             {
-                Longtitude = CoordinateConversion.ConvertFromRadians(value);
+                Longitude = CoordinateConversion.ConvertFromRadians(value);
             }
         }
 
@@ -44,12 +44,12 @@ namespace BrrrBayBay.Geography
         public LatLon(double lon, double lat)
         {
             Latitude = lat;
-            Longtitude = lon;
+            Longitude = lon;
         }
 
         public override string ToString()
         {
-            return Latitude.ToString(CultureInfo.InvariantCulture) + ", " + Longtitude.ToString(CultureInfo.InvariantCulture);
+            return Latitude.ToString(CultureInfo.InvariantCulture) + ", " + Longitude.ToString(CultureInfo.InvariantCulture);
         }
 
     }

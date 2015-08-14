@@ -38,11 +38,11 @@ namespace BrrrBayBay.TileDownloader
 
         private int maxZoomLevel = 15;
 
-        private double upperLeftLongtitude = 3.0;
+        private double upperLeftLongitude = 3.0;
 
         private double upperLeftLatitude = 54.0;
 
-        private double lowerRightLongtitude = 9.0;
+        private double lowerRightLongitude = 9.0;
 
         private double lowerRightLatitude = 50.0;
 
@@ -123,12 +123,12 @@ namespace BrrrBayBay.TileDownloader
             if (zoomLevel > downloadAllTilesUpToZoomLevel)
             {
                 upperLeftTile = new TileDescriptor();
-                upperLeftTile.X = (int)Math.Floor(GetTileX(upperLeftLongtitude, zoomLevel));
+                upperLeftTile.X = (int)Math.Floor(GetTileX(upperLeftLongitude, zoomLevel));
                 upperLeftTile.Y = (int)Math.Floor(GetTileY(upperLeftLatitude, zoomLevel));
                 upperLeftTile.Zoom = zoomLevel;
 
                 lowerRightTile = new TileDescriptor();
-                lowerRightTile.X = (int)Math.Floor(GetTileX(lowerRightLongtitude, zoomLevel));
+                lowerRightTile.X = (int)Math.Floor(GetTileX(lowerRightLongitude, zoomLevel));
                 lowerRightTile.Y = (int)Math.Floor(GetTileY(lowerRightLatitude, zoomLevel));
                 upperLeftTile.Zoom = zoomLevel;
             }

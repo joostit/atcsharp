@@ -49,12 +49,12 @@ namespace BrrrBayBay.AirspaceLib
             // Make sure the minimums are the lowest values, compared to the maximums
             double minLatitude = minLat < maxLat ? minLat : maxLat;
             double maxLatitude = maxLat > minLat ? maxLat : minLat;
-            double minLongtitude = minLon < maxLon ? minLon : maxLon;
+            double minLongitude = minLon < maxLon ? minLon : maxLon;
             double maxLontitude = maxLon > minLon ? maxLon : minLon;
 
             foreach (Airspace airspace in this.airspaces)
             {
-                if (airspace.IsInViewport(minLongtitude, minLatitude, maxLontitude, maxLatitude))
+                if (airspace.IsInViewport(minLongitude, minLatitude, maxLontitude, maxLatitude))
                 {
                     retVal.Add(airspace);
                 }

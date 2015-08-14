@@ -56,7 +56,7 @@ namespace BrrrBayBay.WpfMapControlLib
         {
             get
             {
-                return getLatLonForScreenCoordinate(CenterScreenCoordinates).Longtitude;
+                return getLatLonForScreenCoordinate(CenterScreenCoordinates).Longitude;
             }
         }
 

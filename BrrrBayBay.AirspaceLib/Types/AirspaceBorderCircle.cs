@@ -60,10 +60,10 @@ namespace BrrrBayBay.AirspaceLib.Types
         {
             LatLon[] minMaxPoints = BoundingCoordinates(Radius);
 
-            double bndlonmin = minMaxPoints[0].Longtitude < minMaxPoints[1].Longtitude ? minMaxPoints[0].Longtitude : minMaxPoints[1].Longtitude;
+            double bndlonmin = minMaxPoints[0].Longitude < minMaxPoints[1].Longitude ? minMaxPoints[0].Longitude : minMaxPoints[1].Longitude;
             double bndlatmin = minMaxPoints[0].Latitude < minMaxPoints[1].Latitude ? minMaxPoints[0].Latitude : minMaxPoints[1].Latitude;
 
-            double bndlonmax = minMaxPoints[0].Longtitude > minMaxPoints[1].Longtitude ? minMaxPoints[0].Longtitude : minMaxPoints[1].Longtitude;
+            double bndlonmax = minMaxPoints[0].Longitude > minMaxPoints[1].Longitude ? minMaxPoints[0].Longitude : minMaxPoints[1].Longitude;
             double bndlatmax = minMaxPoints[0].Latitude > minMaxPoints[1].Latitude ? minMaxPoints[0].Latitude : minMaxPoints[1].Latitude;
 
             // UpperLeft point
@@ -117,8 +117,8 @@ namespace BrrrBayBay.AirspaceLib.Types
 
             return new LatLon[]
             {
-                new LatLon(left.Longtitude, upper.Latitude),
-                new LatLon(right.Longtitude, bottom.Latitude)
+                new LatLon(left.Longitude, upper.Latitude),
+                new LatLon(right.Longitude, bottom.Latitude)
             };
         }
 

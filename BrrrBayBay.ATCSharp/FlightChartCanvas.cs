@@ -156,7 +156,7 @@ namespace BrrrBayBay.ATCSharp
                 foreach (AircraftSymbol ac in aircraftList.Values)
                 {
                     if ((ac.Aircraft.Longitude == null) || (ac.Aircraft.Latitude == null)) continue;
-                    int x = getScreenXPixelFromLongtitude(ac.Aircraft.Longitude.Value);
+                    int x = getScreenXPixelFromLongitude(ac.Aircraft.Longitude.Value);
                     int y = getScreenYPixelFromLatitude(ac.Aircraft.Latitude.Value);
 
                     if ((x > e.X - diff) && (x < e.X + diff) && (y > e.Y - diff) && (y < e.Y + diff))
@@ -363,10 +363,10 @@ namespace BrrrBayBay.ATCSharp
 
         private void DrawCourseLine(Graphics g, LatLon start, LatLon end)
         {
-            int startX = getScreenXPixelFromLongtitude(start.Longtitude);
+            int startX = getScreenXPixelFromLongitude(start.Longitude);
             int startY = getScreenYPixelFromLatitude(start.Latitude);
 
-            int endX = getScreenXPixelFromLongtitude(end.Longtitude);
+            int endX = getScreenXPixelFromLongitude(end.Longitude);
             int endY = getScreenYPixelFromLatitude(end.Latitude);
 
             // Draw line
@@ -392,7 +392,7 @@ namespace BrrrBayBay.ATCSharp
 
             Font annotationFont = ac.IsSelected ? selectedSmallFont : smallFont;
 
-            int x = getScreenXPixelFromLongtitude(ac.Aircraft.Longitude.Value);
+            int x = getScreenXPixelFromLongitude(ac.Aircraft.Longitude.Value);
             int y = getScreenYPixelFromLatitude(ac.Aircraft.Latitude.Value);
 
             drawAircraftTrace(g, ac);
@@ -464,7 +464,7 @@ namespace BrrrBayBay.ATCSharp
 
             foreach (BrrrBayBay.AircraftTracking.Coordinate co in ac.Aircraft.ShortCoordinates)
             {
-                int x = getScreenXPixelFromLongtitude(co.Longitude);
+                int x = getScreenXPixelFromLongitude(co.Longitude);
                 int y = getScreenYPixelFromLatitude(co.Latitude);
 
                 if ((lastX != null) && (lastY != null))
@@ -580,13 +580,13 @@ namespace BrrrBayBay.ATCSharp
             // Define the bounding rectangle for the full cirlce
             Rectangle rect = new Rectangle();
             LatLon left = CoordinateConversion.GetDestination(arc.Center, 270, radius);
-            rect.X = getScreenXPixelFromLongtitude(left.Longtitude);    // Left point
+            rect.X = getScreenXPixelFromLongitude(left.Longitude);    // Left point
 
             LatLon upper = CoordinateConversion.GetDestination(arc.Center, 360, radius);
             rect.Y = getScreenYPixelFromLatitude(upper.Latitude);    // upper point
 
             LatLon right = CoordinateConversion.GetDestination(arc.Center, 90, radius);
-            int rightX = getScreenXPixelFromLongtitude(right.Longtitude);
+            int rightX = getScreenXPixelFromLongitude(right.Longitude);
             rect.Width = rightX - rect.X;    // right
 
             LatLon bottom = CoordinateConversion.GetDestination(arc.Center, 180, radius);
@@ -630,13 +630,13 @@ namespace BrrrBayBay.ATCSharp
             Rectangle rect = new Rectangle();
             
             LatLon left = CoordinateConversion.GetDestination(circle.Center, 270, circle.Radius);
-            rect.X = getScreenXPixelFromLongtitude(left.Longtitude);    // Left point
+            rect.X = getScreenXPixelFromLongitude(left.Longitude);    // Left point
 
             LatLon upper = CoordinateConversion.GetDestination(circle.Center, 360, circle.Radius);
             rect.Y = getScreenYPixelFromLatitude(upper.Latitude);    // upper point
 
             LatLon right = CoordinateConversion.GetDestination(circle.Center, 90, circle.Radius);
-            int rightX = getScreenXPixelFromLongtitude(right.Longtitude);
+            int rightX = getScreenXPixelFromLongitude(right.Longitude);
             rect.Width = rightX - rect.X;    // right
 
             LatLon bottom = CoordinateConversion.GetDestination(circle.Center, 180, circle.Radius);
@@ -651,9 +651,9 @@ namespace BrrrBayBay.ATCSharp
 
         private void drawAirspaceBorderPointLine(Graphics g, LatLon ptTo, LatLon ptFrom)
         {
-            int x1 = getScreenXPixelFromLongtitude(ptFrom.Longtitude);
+            int x1 = getScreenXPixelFromLongitude(ptFrom.Longitude);
             int y1 = getScreenYPixelFromLatitude(ptFrom.Latitude);
-            int x2 = getScreenXPixelFromLongtitude(ptTo.Longtitude);
+            int x2 = getScreenXPixelFromLongitude(ptTo.Longitude);
             int y2 = getScreenYPixelFromLatitude(ptTo.Latitude);
 
             g.DrawLine(AirspaceBorderPen, x1, y1, x2, y2);
@@ -663,7 +663,7 @@ namespace BrrrBayBay.ATCSharp
         {
             LatLon upperLeft = getLonLatFromScreenPixel(0, 0);
             LatLon topRight = getLonLatFromScreenPixel(this.Size.Height, this.Size.Width);
-            return airspaces.getAirspacesWithinViewPort(upperLeft.Longtitude, upperLeft.Latitude, topRight.Longtitude, topRight.Latitude);
+            return airspaces.getAirspacesWithinViewPort(upperLeft.Longitude, upperLeft.Latitude, topRight.Longitude, topRight.Latitude);
         }
 
 

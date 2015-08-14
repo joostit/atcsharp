@@ -184,7 +184,7 @@ namespace BrrrBayBay.ATCSharp
 
         private void initControls()
         {
-            centerLongtitudeBox.DataBindings.Add(new Binding("Text", plot, "Longtitude"));
+            centerLongitudeBox.DataBindings.Add(new Binding("Text", plot, "Longitude"));
             centerLatitudeBox.DataBindings.Add(new Binding("Text", plot, "Latitude"));
             zoomLevelBox.DataBindings.Add(new Binding("Text", plot, "ZoomLevel"));
         }

@@ -339,7 +339,7 @@ namespace BrrrBayBay.AirspaceLib
         {
             LatLon retVal = new LatLon();
             bool positiveLatitude = false;
-            bool positiveLongtitude = false;
+            bool positiveLongitude = false;
             int latLonSplit;
 
             if ((latLonSplit = coordString.IndexOf('S')) > 1)
@@ -354,7 +354,7 @@ namespace BrrrBayBay.AirspaceLib
 
             if (coordString.ToUpper()[coordString.Length - 1] == 'E')
             {
-                positiveLongtitude = true;
+                positiveLongitude = true;
             }
 
             string latString = coordString.Substring(0, latLonSplit).Trim();
@@ -362,10 +362,10 @@ namespace BrrrBayBay.AirspaceLib
             lonString = lonString.Substring(0, lonString.Length - 1);   // Strip the E/W character
 
             retVal.Latitude = CoordinateConversion.GetDoubleDegrees(latString);
-            retVal.Longtitude = CoordinateConversion.GetDoubleDegrees(lonString);
+            retVal.Longitude = CoordinateConversion.GetDoubleDegrees(lonString);
 
             if (!positiveLatitude) retVal.Latitude *= -1;
-            if (!positiveLongtitude) retVal.Longtitude *= -1;
+            if (!positiveLongitude) retVal.Longitude *= -1;
 
             return retVal;
         }

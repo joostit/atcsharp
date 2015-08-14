@@ -44,7 +44,7 @@ namespace BrrrBayBay.OsmLibrary
         [Category("Startup")]
         [Browsable(true)]
         [XmlElement]
-        public double InitialLongtitude { get; set; }
+        public double InitialLongitude { get; set; }
 
         [Description("Sets the initial zoom level")]
         //[DefaultValue(12)]
@@ -65,7 +65,7 @@ namespace BrrrBayBay.OsmLibrary
         {
             TileCacheSize = 512;
             MapDataPath = @"C:\Joost\Projects\ATCSharp\MapData";
-            InitialLongtitude = 6.878486;
+            InitialLongitude = 6.878486;
             InitialLatitude = 52.270276;
             InitialZoomLevel = 12;
             BufferOversizeTiles = 2;

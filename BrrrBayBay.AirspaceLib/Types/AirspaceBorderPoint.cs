@@ -52,8 +52,8 @@ namespace BrrrBayBay.AirspaceLib.Types
         {
             if((Point.Latitude > minLat)
                 && (Point.Latitude < maxLat)
-                && (Point.Longtitude > minLon)
-                && (Point.Longtitude < maxLon))
+                && (Point.Longitude > minLon)
+                && (Point.Longitude < maxLon))
             {
                 return true;
             }

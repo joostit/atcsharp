@@ -119,7 +119,7 @@ namespace BrrrBayBay.Geography
             double dist = distance / 6371;
             double brng = ConvertToRadians(bearing);
             double lat1 = ConvertToRadians(start.Latitude);
-            double lon1 = ConvertToRadians(start.Longtitude);
+            double lon1 = ConvertToRadians(start.Longitude);
 
             double lat2 = Math.Asin(Math.Sin(lat1) * Math.Cos(dist) + Math.Cos(lat1) * Math.Sin(dist) * Math.Cos(brng));
             double a = Math.Atan2(Math.Sin(brng) * Math.Sin(dist) * Math.Cos(lat1), Math.Cos(dist) - Math.Sin(lat1) * Math.Sin(lat2));

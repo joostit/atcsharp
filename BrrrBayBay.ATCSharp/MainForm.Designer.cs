@@ -34,7 +34,7 @@
             this.label3 = new System.Windows.Forms.Label();
             this.zoomLevelBox = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.centerLongtitudeBox = new System.Windows.Forms.TextBox();
+            this.centerLongitudeBox = new System.Windows.Forms.TextBox();
             this.centerLatitudeBox = new System.Windows.Forms.TextBox();
             this.aircraftGroup = new System.Windows.Forms.GroupBox();
             this.aircraftListView = new System.Windows.Forms.ListView();
@@ -117,7 +117,7 @@
             this.chartInfoGroup.Controls.Add(this.label3);
             this.chartInfoGroup.Controls.Add(this.zoomLevelBox);
             this.chartInfoGroup.Controls.Add(this.label1);
-            this.chartInfoGroup.Controls.Add(this.centerLongtitudeBox);
+            this.chartInfoGroup.Controls.Add(this.centerLongitudeBox);
             this.chartInfoGroup.Controls.Add(this.centerLatitudeBox);
             this.chartInfoGroup.Location = new System.Drawing.Point(116, 450);
             this.chartInfoGroup.Name = "chartInfoGroup";
@@ -152,13 +152,13 @@
             this.label1.TabIndex = 2;
             this.label1.Text = "Center:";
             // 
-            // centerLongtitudeBox
+            // centerLongitudeBox
             // 
-            this.centerLongtitudeBox.Location = new System.Drawing.Point(161, 19);
-            this.centerLongtitudeBox.Name = "centerLongtitudeBox";
-            this.centerLongtitudeBox.ReadOnly = true;
-            this.centerLongtitudeBox.Size = new System.Drawing.Size(100, 20);
-            this.centerLongtitudeBox.TabIndex = 1;
+            this.centerLongitudeBox.Location = new System.Drawing.Point(161, 19);
+            this.centerLongitudeBox.Name = "centerLongitudeBox";
+            this.centerLongitudeBox.ReadOnly = true;
+            this.centerLongitudeBox.Size = new System.Drawing.Size(100, 20);
+            this.centerLongitudeBox.TabIndex = 1;
             // 
             // centerLatitudeBox
             // 
@@ -543,7 +543,7 @@
         private System.Windows.Forms.GroupBox mapGroup;
         private System.Windows.Forms.GroupBox chartInfoGroup;
         private System.Windows.Forms.TextBox centerLatitudeBox;
-        private System.Windows.Forms.TextBox centerLongtitudeBox;
+        private System.Windows.Forms.TextBox centerLongitudeBox;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TextBox zoomLevelBox;
         private System.Windows.Forms.Label label1;

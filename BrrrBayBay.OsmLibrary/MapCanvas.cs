@@ -48,7 +48,7 @@ namespace BrrrBayBay.OsmLibrary
 
         private double longtitude = 5.565330;
         [DesignerSerializationVisibilityAttribute(visibility: DesignerSerializationVisibility.Hidden)]
-        public double Longtitude
+        public double Longitude
         {
             get { return Math.Round(longtitude, 6); }
             set
@@ -56,7 +56,7 @@ namespace BrrrBayBay.OsmLibrary
                 if (Math.Round(value, 6) != longtitude)
                 {
                     longtitude = Math.Round(value, 6);
-                    raisePropertyChanged("Longtitude");
+                    raisePropertyChanged("Longitude");
                 }
             }
         }
@@ -117,7 +117,7 @@ namespace BrrrBayBay.OsmLibrary
             this.Invalidate();
             this.Settings = settings;
             Latitude = settings.InitialLatitude;
-            Longtitude = settings.InitialLongtitude;
+            Longitude = settings.InitialLongitude;
             ZoomLevel = settings.InitialZoomLevel;
 
             ThreadPool.QueueUserWorkItem(delegate(object na)
@@ -284,7 +284,7 @@ namespace BrrrBayBay.OsmLibrary
         private void calculateMousePosition(int x, int y)
         {
             LatLon coord = getLonLatFromScreenPixel(x, y);
-            raiseCursorChangedEvent(coord.Longtitude, coord.Latitude);
+            raiseCursorChangedEvent(coord.Longitude, coord.Latitude);
         }
 
         private void applyMouseMove()
@@ -298,13 +298,13 @@ namespace BrrrBayBay.OsmLibrary
                 tileDist.X = (float)pendingMouseMovePoint.X / (float)tileManager.Utils.TileSize;
                 tileDist.Y = (float)pendingMouseMovePoint.Y / (float)tileManager.Utils.TileSize;
 
-                double centerTileX = tileManager.Utils.GetTileX(Longtitude, zoomLevel);
+                double centerTileX = tileManager.Utils.GetTileX(Longitude, zoomLevel);
                 double centerTileY = tileManager.Utils.GetTileY(Latitude, zoomLevel);
 
                 centerTileX -= tileDist.X;
                 centerTileY -= tileDist.Y;
 
-                Longtitude = tileManager.Utils.GetLongitude(centerTileX, zoomLevel);
+                Longitude = tileManager.Utils.GetLongitude(centerTileX, zoomLevel);
                 Latitude = tileManager.Utils.GetLatitude(centerTileY, zoomLevel);
 
                 triggerAsyncRedraw();
@@ -419,7 +419,7 @@ namespace BrrrBayBay.OsmLibrary
             }
         }
 
-        protected int getScreenXPixelFromLongtitude(double longtitude)
+        protected int getScreenXPixelFromLongitude(double longtitude)
         {
             double tileXCoordinate = tileManager.Utils.GetTileX(longtitude, zoomLevel);
             double centerTileX = getCenterTileX();
@@ -439,7 +439,7 @@ namespace BrrrBayBay.OsmLibrary
         protected Point getScreenCoordinateFromLatLon(LatLon point)
         {
             Point pt = new Point();
-            pt.X = getScreenXPixelFromLongtitude(point.Longtitude);
+            pt.X = getScreenXPixelFromLongitude(point.Longitude);
             pt.Y = getScreenYPixelFromLatitude(point.Latitude);
             return pt;
         }
@@ -466,13 +466,13 @@ namespace BrrrBayBay.OsmLibrary
             LatLon p = new LatLon();
             double n = Math.PI - ((2.0 * Math.PI * tile_y) / Math.Pow(2.0, zoom));
 
-            p.Longtitude = (float)((tile_x / Math.Pow(2.0, zoom) * 360.0) - 180.0);
+            p.Longitude = (float)((tile_x / Math.Pow(2.0, zoom) * 360.0) - 180.0);
             p.Latitude = (float)(180.0 / Math.PI * Math.Atan(Math.Sinh(n)));
 
             return p;
         }
 
-        protected int getBufferXPixelFromLongtitude(double longtitude)
+        protected int getBufferXPixelFromLongitude(double longtitude)
         {
             double tileXCoordinate = tileManager.Utils.GetTileX(longtitude, zoomLevel);
             double centerTileX = getCenterTileX();
@@ -509,7 +509,7 @@ namespace BrrrBayBay.OsmLibrary
 
         protected double getCenterTileX()
         {
-           return tileManager.Utils.GetTileX(Longtitude, zoomLevel);
+           return tileManager.Utils.GetTileX(Longitude, zoomLevel);
         }
 
         protected double getCenterTileY()
