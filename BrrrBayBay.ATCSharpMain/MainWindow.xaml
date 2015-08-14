@@ -41,7 +41,7 @@
                 </StackPanel>
             </GroupBox>
             <GroupBox Grid.Column="1" Header="Plot">
-                <local:PlotControl x:Name="aircraftPlot"/>
+                <ctrls:PlotControl x:Name="aircraftPlot"/>
             </GroupBox>
             <GridSplitter Grid.Column="2" Width="2" HorizontalAlignment="Stretch" />
             <GroupBox Grid.Column="3" Header="Aircraft">

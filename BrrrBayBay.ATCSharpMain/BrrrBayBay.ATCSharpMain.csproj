@@ -55,12 +55,21 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Controls\FlightPlotControl.cs" />
+    <Compile Include="Controls\AircraftPlotPoint.xaml.cs">
+      <DependentUpon>AircraftPlotPoint.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\PlotLayerBase.cs" />
     <Compile Include="Controls\RadarPlot.xaml.cs">
       <DependentUpon>RadarPlot.xaml</DependentUpon>
     </Compile>
     <Compile Include="Controls\PlotModes.cs" />
     <Compile Include="ValueConverters\LatLonToStringConverter.cs" />
     <Compile Include="ValueConverters\RadioButtonCheckedConverter.cs" />
+    <Page Include="Controls\AircraftPlotPoint.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Controls\PlotControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

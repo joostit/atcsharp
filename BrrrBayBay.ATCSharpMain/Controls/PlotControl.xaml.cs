@@ -18,7 +18,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace BrrrBayBay.ATCSharpMain
+namespace BrrrBayBay.ATCSharpMain.Controls
 {
     /// <summary>
     /// Interaction logic for AircraftPlotControl.xaml
@@ -58,6 +58,13 @@ namespace BrrrBayBay.ATCSharpMain
             InitializeComponent();
             initializeMapControl();
             DependencyPropertyDescriptor.FromProperty(PlotModeProperty, typeof(PlotControl)).AddValueChanged(this, PlotModeChangedHandler);
+
+            Loaded += PlotControl_Loaded;
+        }
+
+        private void PlotControl_Loaded(object sender, RoutedEventArgs e)
+        {
+            //mapCanvas.getLatLonForScreenCoordinate
         }
 
         private void PlotModeChangedHandler(object sender, EventArgs e)

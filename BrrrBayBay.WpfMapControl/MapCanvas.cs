@@ -34,6 +34,9 @@ namespace BrrrBayBay.WpfMapControlLib
         /// <summary> Gets raised when the zoom level changes </summary>
         public event EventHandler ZoomChanged;
 
+        /// <summary> Gets raised when the map has been panned</summary>
+        public event EventHandler PanChanged;
+
         public double CenterLatitude
         {
             get
@@ -261,6 +264,38 @@ namespace BrrrBayBay.WpfMapControlLib
             return output;
         }
 
+        public Point GetScreenCoordinatesFromLatLon(LatLon latlon)
+        {
+            double x = getScreenXPixelsFromLongitude(latlon.Longitude);
+            double y = getScreenYPixelsFromLatitude(latlon.Latitude);
+            return new Point(x, y);
+        }
+
+        /// <summary>
+        /// Returns screen X coordinates for the specified longitude
+        /// </summary>
+        /// <param name="longitude"></param>
+        /// <returns></returns>
+        public double getScreenXPixelsFromLongitude(double longitude)
+        {
+            double tileXCoordinate = TileGenerator.GetTileX(longitude, Zoom);
+            double val = (tileXCoordinate * TileGenerator.TileSize) - _offsetX.Pixels;
+            return val;
+        }
+
+
+        /// <summary>
+        /// Returns Screen Y pixels for the specified Latitude
+        /// </summary>
+        /// <param name="latitude"></param>
+        /// <returns></returns>
+        public double getScreenYPixelsFromLatitude(double latitude)
+        {
+            double tileYCoordinate = TileGenerator.GetTileY(latitude, Zoom);
+            double val = (tileYCoordinate * TileGenerator.TileSize) - _offsetY.Pixels;
+            return val;
+        }
+
         public double getMetersFromPixels(double pixels)
         {
             double resolution = 156543.034 * Math.Cos(CenterLatitude * (Math.PI / 180)) / Math.Pow(2, Zoom);
@@ -402,11 +437,20 @@ namespace BrrrBayBay.WpfMapControlLib
             instance.Focus();
         }
 
+        private void raisePanChanged()
+        {
+            if(PanChanged != null)
+            {
+                PanChanged.Invoke(this, new EventArgs());
+            }
+        }
+
         private void OnOffsetChanged(object sender, EventArgs e)
         {
             this.BeginUpdate();
             MapOffset offset = (MapOffset)sender;
             offset.Property.SetValue(_translate, offset.Offset, null);
+            raisePanChanged();
             this.EndUpdate();
         }
 

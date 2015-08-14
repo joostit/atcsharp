@@ -16,7 +16,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace BrrrBayBay.ATCSharpMain
+namespace BrrrBayBay.ATCSharpMain.Controls
 {
     /// <summary>
     /// Interaction logic for RadarPlot.xaml
@@ -29,6 +29,20 @@ namespace BrrrBayBay.ATCSharpMain
         public RadarPlot()
         {
             InitializeComponent();
+            this.Loaded += RadarPlot_Loaded;
+        }
+
+        private void RadarPlot_Loaded(object sender, RoutedEventArgs e)
+        {
+            mapCanvas = this.Parent as IMapPlot;
+
+            if (mapCanvas == null)
+            {
+                throw new InvalidCastException("A RadarPlot element can only be used inside an IMapPlot element");
+            }
+            mapCanvas.ZoomChanged += MapCanvas_viewChanged;
+            mapCanvas.PanChanged += MapCanvas_viewChanged;
+            resizeCircles();
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
@@ -41,7 +55,7 @@ namespace BrrrBayBay.ATCSharpMain
 
         }
 
-        private void MapCanvas_ZoomChanged(object sender, EventArgs e)
+        private void MapCanvas_viewChanged(object sender, EventArgs e)
         {
             resizeCircles();
         }
@@ -164,17 +178,6 @@ namespace BrrrBayBay.ATCSharpMain
             }
         }
 
-        private void UserControl_Loaded(object sender, RoutedEventArgs e)
-        {
-            mapCanvas = this.Parent as IMapPlot;
-
-            if(mapCanvas == null)
-            {
-                throw new InvalidCastException("A RadarPlot element can only be used inside an IMapPlot element");
-            }
-            mapCanvas.ZoomChanged += MapCanvas_ZoomChanged;
-            resizeCircles();
-        }
 
        
     }
