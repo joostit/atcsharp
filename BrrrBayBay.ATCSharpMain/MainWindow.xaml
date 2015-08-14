@@ -5,8 +5,12 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BrrrBayBay.ATCSharpMain"
         xmlns:map="clr-namespace:BrrrBayBay.WpfMapControlLib;assembly=BrrrBayBay.WpfMapControlLib"
+        xmlns:converters="clr-namespace:BrrrBayBay.ATCSharpMain.ValueConverters"
         mc:Ignorable="d"
-        Title="ATC Sharp" Height="400" Width="800">
+        Title="ATC Sharp" Height="600" Width="900">
+    <Window.Resources>
+        <converters:LatLonToStringConverter x:Key="latLonString"/>
+    </Window.Resources>
     <Grid  Background="{x:Static SystemColors.ControlBrush}">
         <Grid.RowDefinitions>
             <RowDefinition />
@@ -22,7 +26,7 @@
             </Grid.ColumnDefinitions>
             <GroupBox Grid.Column="0" Header="Controls"/>
             <GroupBox Grid.Column="1" Header="Plot">
-                <local:AircraftPlotControl />
+                <local:AircraftPlotControl x:Name="aircraftPlot"/>
             </GroupBox>
             <GridSplitter Grid.Column="2" Width="2" HorizontalAlignment="Stretch" />
             <GroupBox Grid.Column="3" Header="Aircraft">
@@ -31,7 +35,7 @@
 
         </Grid>
         <StatusBar Grid.Row="1">
-            <Label>Some status information</Label>
+            <Label Content="{Binding ElementName=aircraftPlot, Path=CursorPosition, Converter={StaticResource latLonString}}"/>
         </StatusBar>
     </Grid>
 </Window>

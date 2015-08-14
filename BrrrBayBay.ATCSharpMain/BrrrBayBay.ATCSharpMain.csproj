@@ -58,6 +58,7 @@
     <Compile Include="RadarPlot.xaml.cs">
       <DependentUpon>RadarPlot.xaml</DependentUpon>
     </Compile>
+    <Compile Include="ValueConverters\LatLonToStringConverter.cs" />
     <Page Include="AircraftPlotControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

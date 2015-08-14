@@ -1,4 +1,5 @@
-﻿using BrrrBayBay.WpfMapControlLib;
+﻿using BrrrBayBay.Geography;
+using BrrrBayBay.WpfMapControlLib;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -26,6 +27,16 @@ namespace BrrrBayBay.ATCSharpMain
 
         private int _maxDownload = -1;
         public event PropertyChangedEventHandler PropertyChanged;
+
+        private LatLon _cursorPostion = new LatLon();
+
+        public LatLon CursorPosition
+        {
+            get
+            {
+                return _cursorPostion;
+            }
+        }
 
         public AircraftPlotControl()
         {
@@ -74,8 +85,20 @@ namespace BrrrBayBay.ATCSharpMain
             Point screenLoc = new Point(e.GetPosition(mapCanvas).X, e.GetPosition(mapCanvas).Y);
             Point mapLoc = mapCanvas.GetLocation(screenLoc);
 
-            debugLabel.Content = String.Format("Lat={0:N7} Lon={1:N7}", mapLoc.Y, mapLoc.X);
-            //debugLabel.Content = String.Format(" X={0} Y={1}", screenLoc.X, screenLoc.Y);
+            updateCursorPosition(new LatLon(mapLoc.X, mapLoc.Y));
         }
+
+
+        private void mapCanvas_MouseLeave(object sender, MouseEventArgs e)
+        {
+            updateCursorPosition(null);
+        }
+
+        private void updateCursorPosition(LatLon pos)
+        {
+            _cursorPostion = pos;
+            raisePropertyChanged("CursorPosition");
+        }
+
     }
 }

@@ -130,9 +130,9 @@ namespace BrrrBayBay.ATCSharpMain
         /// <returns></returns>
         protected int getSuitableUnitLength(double regionM)
         {
-            if (regionM > 10000000) return 5000000;    // 50000 km
+            if (regionM > 10000000) return 5000000;     // 50000 km
             if (regionM > 5000000) return 2000000;      // 2000 km
-            if (regionM > 1000000) return 500000;      // 5000 km
+            if (regionM > 1000000) return 500000;       // 5000 km
             if (regionM > 500000) return 200000;        // 200 km
             if (regionM > 100000) return 50000;         // 500 km
             if (regionM > 50000) return 20000;          // 20 km
