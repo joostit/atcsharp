@@ -34,27 +34,29 @@ namespace BrrrBayBay.WpfMapControlLib
         /// <summary> Gets raised when the zoom level changes </summary>
         public event EventHandler ZoomChanged;
 
-        public double Latitude
+        public double CenterLatitude
         {
             get
             {
-                return (double)GetValue(LatitudeProperty);
-            }
-            set
-            {
-                SetValue(LatitudeProperty, value);
+                return getLatLonForScreenCoordinate(CenterScreenCoordinates).Latitude;
             }
         }
 
-        public double Longitude
+
+        private Point CenterScreenCoordinates
         {
             get
             {
-                return (double)GetValue(LongitudeProperty);
+                return new Point(this.ActualWidth / 2, this.ActualHeight / 2);
             }
-            set
+        }
+
+
+        public double CenterLongitude
+        {
+            get
             {
-                SetValue(LongitudeProperty, value);
+                return getLatLonForScreenCoordinate(CenterScreenCoordinates).Longtitude;
             }
         }
 
@@ -254,13 +256,13 @@ namespace BrrrBayBay.WpfMapControlLib
 
         public double getMetersFromPixels(double pixels)
         {
-            double resolution = 156543.034 * Math.Cos(Latitude * (Math.PI / 180)) / Math.Pow(2, Zoom);
+            double resolution = 156543.034 * Math.Cos(CenterLatitude * (Math.PI / 180)) / Math.Pow(2, Zoom);
             return resolution * pixels;
         }
 
         public double getPixelsFromMeters(double meters)
         {
-            double resolution = 156543.034 * Math.Cos(Latitude * (Math.PI / 180)) / Math.Pow(2, Zoom);
+            double resolution = 156543.034 * Math.Cos(CenterLatitude * (Math.PI / 180)) / Math.Pow(2, Zoom);
             return meters / resolution;
         }
 
@@ -399,12 +401,7 @@ namespace BrrrBayBay.WpfMapControlLib
             MapOffset offset = (MapOffset)sender;
             offset.Property.SetValue(_translate, offset.Offset, null);
             this.EndUpdate();
-
-            Point centerLatLon = GetLocation(new Point(this.ActualWidth / 2, this.ActualHeight / 2));
-            Latitude = centerLatLon.Y;
-            Longitude = centerLatLon.X;
         }
-
 
 
         private void OnZoomChanged()

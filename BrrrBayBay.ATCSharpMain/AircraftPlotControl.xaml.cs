@@ -68,5 +68,14 @@ namespace BrrrBayBay.ATCSharpMain
         {
             mapCanvas.IsDrawMapEnabled = !mapCanvas.IsDrawMapEnabled;
         }
+
+        private void mapCanvas_MouseMove(object sender, MouseEventArgs e)
+        {
+            Point screenLoc = new Point(e.GetPosition(mapCanvas).X, e.GetPosition(mapCanvas).Y);
+            Point mapLoc = mapCanvas.GetLocation(screenLoc);
+
+            debugLabel.Content = String.Format("Lat={0:N7} Lon={1:N7}", mapLoc.Y, mapLoc.X);
+            //debugLabel.Content = String.Format(" X={0} Y={1}", screenLoc.X, screenLoc.Y);
+        }
     }
 }
