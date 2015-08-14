@@ -6,6 +6,7 @@
              xmlns:local="clr-namespace:BrrrBayBay.ATCSharpMain"
              xmlns:map="clr-namespace:BrrrBayBay.WpfMapControlLib;assembly=BrrrBayBay.WpfMapControlLib"
              xmlns:ctrls="clr-namespace:BrrrBayBay.ATCSharpMain.Controls"
+             xmlns:layers="clr-namespace:BrrrBayBay.ATCSharpMain.Controls.Layers"
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
     <Canvas x:Name="mainCanvas" ClipToBounds="True">
@@ -21,7 +22,7 @@
                        HorizontalAlignment="Stretch" 
                        Margin="0,0,0,0">
         </map:MapCanvas>
-        <ctrls:RadarPlotLayer x:Name="radarPlot" MapCanvas="{Binding ElementName=mapCanvas}" ClipToBounds="True" Width="{Binding ActualWidth, ElementName=mapCanvas}" Height="{Binding ActualHeight, ElementName=mapCanvas}" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="0,0,0,0" Visibility="Hidden"/>
-        <ctrls:FlightPlotLayer x:Name="flightPlot" MapCanvas="{Binding ElementName=mapCanvas}" ClipToBounds="True" Width="{Binding ActualWidth, ElementName=mapCanvas}" Height="{Binding ActualHeight, ElementName=mapCanvas}" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="0,0,0,0"/>
+        <layers:RadarPlotLayer x:Name="radarPlot" MapCanvas="{Binding ElementName=mapCanvas}" ClipToBounds="True" Width="{Binding ActualWidth, ElementName=mapCanvas}" Height="{Binding ActualHeight, ElementName=mapCanvas}" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="0,0,0,0" Visibility="Hidden"/>
+        <layers:FlightPlotLayer x:Name="flightPlot" MapCanvas="{Binding ElementName=mapCanvas}" ClipToBounds="True" Width="{Binding ActualWidth, ElementName=mapCanvas}" Height="{Binding ActualHeight, ElementName=mapCanvas}" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="0,0,0,0"/>
     </Canvas>
 </UserControl>

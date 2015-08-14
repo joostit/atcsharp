@@ -9,7 +9,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
 
-namespace BrrrBayBay.ATCSharpMain.Controls
+namespace BrrrBayBay.ATCSharpMain.Controls.Layers
 {
     public class RadarPlotLayer : PlotLayerBase
     {
@@ -72,6 +72,11 @@ namespace BrrrBayBay.ATCSharpMain.Controls
             c1Label.Foreground = mainBrush;
             c2Label.Foreground = mainBrush;
             c3Label.Foreground = mainBrush;
+
+            c0Label.FontSize = 10;
+            c1Label.FontSize = 10;
+            c2Label.FontSize = 10;
+            c3Label.FontSize = 10;
 
             this.Children.Add(c0);
             this.Children.Add(c1);

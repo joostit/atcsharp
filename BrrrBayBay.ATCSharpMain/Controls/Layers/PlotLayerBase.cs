@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace BrrrBayBay.ATCSharpMain.Controls
+namespace BrrrBayBay.ATCSharpMain.Controls.Layers
 {
     public class PlotLayerBase : Canvas
     {

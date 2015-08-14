@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace BrrrBayBay.ATCSharpMain.Controls
+namespace BrrrBayBay.ATCSharpMain.Controls.Layers
 {
     /// <summary>
     /// Interaction logic for AircraftPlotPoint.xaml
@@ -22,6 +22,7 @@ namespace BrrrBayBay.ATCSharpMain.Controls
     {
         private Pen innerPen = new Pen(Brushes.Lime, 1.5);
         private Pen outerPen = new Pen(Brushes.Green, 3.5);
+        private Pen shadowPen;
         private double heading = 0;
         private double lineLength = 15;
 
@@ -55,6 +56,9 @@ namespace BrrrBayBay.ATCSharpMain.Controls
 
         public AircraftPlotPoint()
         {
+            Brush br = new SolidColorBrush(Colors.Black);
+            br.Opacity = .3;
+            shadowPen = new Pen(br, 5);
             InitializeComponent();
         }
 
@@ -72,8 +76,12 @@ namespace BrrrBayBay.ATCSharpMain.Controls
             lineEnd.X = Math.Sin(heading * (Math.PI / 180)) * (lineLength);
             lineEnd.Y = -Math.Cos(heading * (Math.PI / 180)) * (lineLength);
 
+            Rect shadowRect = new Rect(-4, -4, 8, 8);
             Rect outerRect = new Rect(-3, -3, 6, 6);
             Rect innerRect = new Rect(-2, -2, 4, 4);
+
+            drawingContext.DrawEllipse(shadowPen.Brush, shadowPen, center, 4, 4);
+            drawingContext.DrawLine(shadowPen, center, lineEnd);
 
             drawingContext.DrawEllipse(outerPen.Brush, outerPen, center, 3, 3);
             drawingContext.DrawLine(outerPen, center, lineEnd);

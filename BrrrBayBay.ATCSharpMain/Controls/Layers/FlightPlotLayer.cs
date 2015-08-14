@@ -1,4 +1,5 @@
 ﻿using BrrrBayBay.ATCSharp.Common;
+using BrrrBayBay.Geography;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,12 +8,12 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace BrrrBayBay.ATCSharpMain.Controls
+namespace BrrrBayBay.ATCSharpMain.Controls.Layers
 {
     class FlightPlotLayer : PlotLayerBase
     {
 
-        Label debugLabel = new Label();
+        AircraftInfoPlot aip = new AircraftInfoPlot();
 
         public FlightPlotLayer()
         {
@@ -21,14 +22,14 @@ namespace BrrrBayBay.ATCSharpMain.Controls
 
         private void AircraftPlotControl_Loaded(object sender, System.Windows.RoutedEventArgs e)
         {
-
-            this.Children.Add(debugLabel);
-            Canvas.SetTop(debugLabel, 50);
             
             MapCanvas.ZoomChanged += MapCanvas_viewChanged;
             MapCanvas.PanChanged += MapCanvas_viewChanged;
 
-            AircraftPlotPoint app = new AircraftPlotPoint();
+            
+
+           
+            this.Children.Add(aip);
 
         }
 
@@ -36,8 +37,10 @@ namespace BrrrBayBay.ATCSharpMain.Controls
 
         private void MapCanvas_viewChanged(object sender, EventArgs e)
         {
-            Point xy = MapCanvas.GetScreenCoordinatesFromLatLon(new Geography.LatLon(6.771589, 52.287327));
-            debugLabel.Content = xy.ToString();
+            Point xy = MapCanvas.GetScreenCoordinatesFromLatLon(new LatLon(6.771556, 52.287414));
+
+            Canvas.SetLeft(aip, xy.X);
+            Canvas.SetTop(aip, xy.Y);
         }
 
 
