@@ -93,16 +93,16 @@ namespace BrrrBayBay.ATCSharpMain
             Canvas.SetTop(c3, center.Y - c3.Height / 2);
 
             // Move the circle labels
-            Canvas.SetLeft(c0Label, (center.X - 20));
+            Canvas.SetLeft(c0Label, (center.X + 3));
             Canvas.SetTop(c0Label, (center.Y - c0.Height / 2) - 20);
 
-            Canvas.SetLeft(c1Label, (center.X - 20));
+            Canvas.SetLeft(c1Label, (center.X + 3));
             Canvas.SetTop(c1Label, (center.Y - c1.Height / 2) - 20);
 
-            Canvas.SetLeft(c2Label, (center.X - 20));
+            Canvas.SetLeft(c2Label, (center.X + 3));
             Canvas.SetTop(c2Label, (center.Y - c2.Height / 2) - 20);
 
-            Canvas.SetLeft(c3Label, (center.X - 20));
+            Canvas.SetLeft(c3Label, (center.X + 3));
             Canvas.SetTop(c3Label, (center.Y - c3.Height / 2) - 20);
 
             // Note that the values are divided by two, compared to the circle sizes. This is because we're talking about radius's here
@@ -111,15 +111,26 @@ namespace BrrrBayBay.ATCSharpMain
             c2Label.Content = DistanceUtils.getLengthString(c2RadiusM);
             c3Label.Content = DistanceUtils.getLengthString(c3RadiusM);
 
-            // Move the crosshair
-            Canvas.SetLeft(crossTop, center.X);
-            Canvas.SetTop(crossTop, center.Y);
-            Canvas.SetLeft(crossBottom, center.X);
-            Canvas.SetTop(crossBottom, center.Y);
-            Canvas.SetLeft(crossLeft, center.X);
-            Canvas.SetTop(crossLeft, center.Y);
-            Canvas.SetLeft(crossRight, center.X);
-            Canvas.SetTop(crossRight, center.Y);
+            crossTop.X1 = center.X;
+            crossTop.Y1 = 0;
+            crossTop.X2 = center.X;
+            crossTop.Y2 = center.Y - 10;
+
+            crossBottom.X1 = center.X;
+            crossBottom.Y1 = center.Y + 10;
+            crossBottom.X2 = center.X;
+            crossBottom.Y2 = this.ActualHeight;
+
+            crossLeft.X1 = 0;
+            crossLeft.Y1 = center.Y;
+            crossLeft.X2 = center.X - 10;
+            crossLeft.Y2 = center.Y;
+
+            crossRight.X1 = center.X + 10;
+            crossRight.Y1 = center.Y;
+            crossRight.X2 = this.ActualWidth;
+            crossRight.Y2 = center.Y;
+
         }
 
 

@@ -1,4 +1,5 @@
-﻿using BrrrBayBay.Geography;
+﻿using BrrrBayBay.ATCSharpMain.Controls;
+using BrrrBayBay.Geography;
 using BrrrBayBay.WpfMapControlLib;
 using System;
 using System.Collections.Generic;
@@ -22,7 +23,7 @@ namespace BrrrBayBay.ATCSharpMain
     /// <summary>
     /// Interaction logic for AircraftPlotControl.xaml
     /// </summary>
-    public partial class AircraftPlotControl : UserControl, INotifyPropertyChanged
+    public partial class PlotControl : UserControl, INotifyPropertyChanged
     {
 
         private int _maxDownload = -1;
@@ -38,11 +39,45 @@ namespace BrrrBayBay.ATCSharpMain
             }
         }
 
-        public AircraftPlotControl()
+
+
+        public PlotModes PlotMode
+        {
+            get { return (PlotModes)GetValue(PlotModeProperty); }
+            set { SetValue(PlotModeProperty, value); }
+        }
+
+        // Using a DependencyProperty as the backing store for PlotMode.  This enables animation, styling, binding, etc...
+        public static readonly DependencyProperty PlotModeProperty =
+            DependencyProperty.Register("PlotMode", typeof(PlotModes), typeof(PlotControl), new PropertyMetadata(PlotModes.Map));
+
+
+
+        public PlotControl()
         {
             InitializeComponent();
             initializeMapControl();
+            DependencyPropertyDescriptor.FromProperty(PlotModeProperty, typeof(PlotControl)).AddValueChanged(this, PlotModeChangedHandler);
         }
+
+        private void PlotModeChangedHandler(object sender, EventArgs e)
+        {
+
+            mapCanvas.IsDrawMapEnabled = PlotMode == PlotModes.Map;
+            radarPlot.Visibility = (PlotMode == PlotModes.Radar) ? Visibility.Visible : Visibility.Hidden;
+
+            switch (PlotMode)
+            {
+                case PlotModes.Map:
+                    mapCanvas.IsDrawMapEnabled = true;
+                    break;
+                case PlotModes.Radar:
+                    break;
+                default:
+                    throw new Exception("Unsupported plot mode: " + PlotMode.ToString());
+            }
+        }
+
 
         private void initializeMapControl()
         {

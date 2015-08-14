@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="BrrrBayBay.ATCSharpMain.AircraftPlotControl"
+﻿<UserControl x:Class="BrrrBayBay.ATCSharpMain.PlotControl"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -13,13 +13,13 @@
                        Zoom="2" MouseMove="mapCanvas_MouseMove" 
                        MouseLeave="mapCanvas_MouseLeave" 
                        x:Name="mapCanvas" 
-                       Background="{x:Static SystemColors.ControlBrush}" 
+                       Background="Black"
                        Width="{Binding ActualWidth, ElementName=mainCanvas}" 
                        Height="{Binding ActualHeight, ElementName=mainCanvas}" 
                        VerticalAlignment="Stretch" 
                        HorizontalAlignment="Stretch" 
                        Margin="0,0,0,0">
-            <local:RadarPlot Width="{Binding ActualWidth, ElementName=mapCanvas}" Height="{Binding ActualHeight, ElementName=mapCanvas}" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="0,0,0,0"/>
+            <local:RadarPlot x:Name="radarPlot" Width="{Binding ActualWidth, ElementName=mapCanvas}" Height="{Binding ActualHeight, ElementName=mapCanvas}" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="0,0,0,0" Visibility="Hidden"/>
             <!-- Add AircraftPlot here and bind it to the size of the map canvas as the RadarPlot does. Same goes for the airspace layer-->
         </map:MapCanvas>
         <Label x:Name="debugLabel" Content="debug" Visibility="Hidden"/>

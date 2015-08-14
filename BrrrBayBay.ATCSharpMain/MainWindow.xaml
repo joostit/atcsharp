@@ -6,10 +6,12 @@
         xmlns:local="clr-namespace:BrrrBayBay.ATCSharpMain"
         xmlns:map="clr-namespace:BrrrBayBay.WpfMapControlLib;assembly=BrrrBayBay.WpfMapControlLib"
         xmlns:converters="clr-namespace:BrrrBayBay.ATCSharpMain.ValueConverters"
+        xmlns:ctrls="clr-namespace:BrrrBayBay.ATCSharpMain.Controls"
         mc:Ignorable="d"
         Title="ATC Sharp" Height="600" Width="900">
     <Window.Resources>
         <converters:LatLonToStringConverter x:Key="latLonString"/>
+        <converters:RadioButtonCheckedConverter x:Key="radioButtonEnumConverter"/>
     </Window.Resources>
     <Grid  Background="{x:Static SystemColors.ControlBrush}">
         <Grid.RowDefinitions>
@@ -24,9 +26,22 @@
                 <ColumnDefinition Width="5" />
                 <ColumnDefinition Width="250" MinWidth="150"/>
             </Grid.ColumnDefinitions>
-            <GroupBox Grid.Column="0" Header="Controls"/>
+            <GroupBox Grid.Column="0" Header="Controls">
+                <StackPanel Orientation="Vertical">
+                    <GroupBox Header="Plot mode">
+                        <StackPanel>
+                        <RadioButton GroupName="plotModeGroup"
+                            IsChecked="{Binding ElementName=aircraftPlot, Path=PlotMode, Converter={StaticResource radioButtonEnumConverter}, 
+                            ConverterParameter={x:Static ctrls:PlotModes.Map}}" Content="Map"/>
+                        <RadioButton GroupName="plotModeGroup"
+                            IsChecked="{Binding ElementName=aircraftPlot, Path=PlotMode, Converter={StaticResource radioButtonEnumConverter}, 
+                            ConverterParameter={x:Static ctrls:PlotModes.Radar}}" Content="Radar"/>
+                        </StackPanel>
+                    </GroupBox>
+                </StackPanel>
+            </GroupBox>
             <GroupBox Grid.Column="1" Header="Plot">
-                <local:AircraftPlotControl x:Name="aircraftPlot"/>
+                <local:PlotControl x:Name="aircraftPlot"/>
             </GroupBox>
             <GridSplitter Grid.Column="2" Width="2" HorizontalAlignment="Stretch" />
             <GroupBox Grid.Column="3" Header="Aircraft">

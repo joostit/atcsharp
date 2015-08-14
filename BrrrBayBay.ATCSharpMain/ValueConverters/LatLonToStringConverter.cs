@@ -17,7 +17,7 @@ namespace BrrrBayBay.ATCSharpMain.ValueConverters
             LatLon latlon = value as LatLon;
             if (value == null) throw new InvalidCastException("The LatLonToStringConverter needs a LatLon type object as input");
 
-            return String.Format(CultureInfo.InvariantCulture, "N{0} , E {1}", Math.Round(latlon.Latitude, 5), Math.Round(latlon.Longitude, 5));
+            return String.Format(CultureInfo.InvariantCulture, "N{0} , E{1}", Math.Round(latlon.Latitude, 5), Math.Round(latlon.Longitude, 5));
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
