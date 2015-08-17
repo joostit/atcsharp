@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -23,7 +24,6 @@ namespace BrrrBayBay.ATCSharpMain.Controls.Layers
         private Pen innerPen = new Pen(Brushes.Lime, 1.5);
         private Pen outerPen = new Pen(Brushes.Green, 3.5);
         private Pen shadowPen;
-        private double heading = 0;
         private double lineLength = 15;
 
         private Point center = new Point(0, 0);
@@ -41,18 +41,17 @@ namespace BrrrBayBay.ATCSharpMain.Controls.Layers
             }
         }
 
+
         public double Heading
         {
-            get
-            {
-                return heading;
-            }
-            set
-            {
-                heading = value;
-                this.InvalidateVisual();
-            }
+            get { return (double)GetValue(HeadingProperty); }
+            set { SetValue(HeadingProperty, value); }
         }
+
+        // Using a DependencyProperty as the backing store for Heading.  This enables animation, styling, binding, etc...
+        public static readonly DependencyProperty HeadingProperty =
+            DependencyProperty.Register("Heading", typeof(double), typeof(AircraftPlotPoint), new PropertyMetadata(0d));
+
 
         public AircraftPlotPoint()
         {
@@ -60,6 +59,12 @@ namespace BrrrBayBay.ATCSharpMain.Controls.Layers
             br.Opacity = .3;
             shadowPen = new Pen(br, 5);
             InitializeComponent();
+            DependencyPropertyDescriptor.FromProperty(HeadingProperty, typeof(AircraftPlotPoint)).AddValueChanged(this, HeadingChangedHandler);
+        }
+
+        private void HeadingChangedHandler(object sender, EventArgs e)
+        {
+            this.InvalidateVisual();
         }
 
         protected override void OnMouseDoubleClick(MouseButtonEventArgs e)
@@ -73,8 +78,8 @@ namespace BrrrBayBay.ATCSharpMain.Controls.Layers
             base.OnRender(drawingContext);
             Point lineEnd = new Point();
 
-            lineEnd.X = Math.Sin(heading * (Math.PI / 180)) * (lineLength);
-            lineEnd.Y = -Math.Cos(heading * (Math.PI / 180)) * (lineLength);
+            lineEnd.X = Math.Sin(Heading * (Math.PI / 180)) * (lineLength);
+            lineEnd.Y = -Math.Cos(Heading * (Math.PI / 180)) * (lineLength);
 
             Rect shadowRect = new Rect(-4, -4, 8, 8);
             Rect outerRect = new Rect(-3, -3, 6, 6);

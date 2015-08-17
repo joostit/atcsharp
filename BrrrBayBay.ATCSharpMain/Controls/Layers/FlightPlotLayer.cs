@@ -90,7 +90,6 @@ namespace BrrrBayBay.ATCSharpMain.Controls.Layers
 
             Point xy = MapCanvas.GetScreenCoordinatesFromLatLon(new LatLon(aip.AircraftInfo.AircraftData.Longitude.Value, aip.AircraftInfo.AircraftData.Latitude.Value));
 
-            
             Canvas.SetLeft(aip, xy.X);
             Canvas.SetTop(aip, xy.Y);
         }
