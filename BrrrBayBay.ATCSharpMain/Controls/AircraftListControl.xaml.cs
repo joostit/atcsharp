@@ -32,7 +32,7 @@ namespace BrrrBayBay.ATCSharpMain.Controls
 
         // Using a DependencyProperty as the backing store for TrackedAircraft.  This enables animation, styling, binding, etc...
         public static readonly DependencyProperty TrackedAircraftProperty =
-            DependencyProperty.Register("TrackedAircraft", typeof(ObservableCollection<AircraftModel>), typeof(AircraftListControl), new PropertyMetadata(null));
+            DependencyProperty.Register("TrackedAircraft", typeof(ObservableCollection<AircraftModel>), typeof(AircraftListControl), new PropertyMetadata(new ObservableCollection<AircraftModel>()));
 
 
 

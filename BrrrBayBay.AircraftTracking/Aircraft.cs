@@ -12,6 +12,7 @@ using BrrrBayBay.AdsbHandling.MessageParsing;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 
@@ -20,7 +21,7 @@ namespace BrrrBayBay.AircraftTracking
     /// <summary>
     /// The default implementation of <see cref="IAircraft"/>.
     /// </summary>
-    public class Aircraft
+    public class Aircraft : INotifyPropertyChanged
     {
         #region Fields
         /// <summary>
@@ -52,289 +53,318 @@ namespace BrrrBayBay.AircraftTracking
         #endregion
 
         #region Properties
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public int UniqueId { get; set; }
 
         /// <summary>
         /// See interface docs.
         /// </summary>
         public long DataVersion { get; set; }
 
-        private int _ReceiverId;
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public int ReceiverId { get { return _ReceiverId; } set { if(value != _ReceiverId) { _ReceiverId = value; ReceiverIdChanged = DataVersion; } } }
-
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long ReceiverIdChanged { get; private set; }
-
-        private int? _SignalLevel;
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public int? SignalLevel { get { return _SignalLevel; } set { if(value != _SignalLevel) { _SignalLevel = value; SignalLevelChanged = DataVersion; } } }
-
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long SignalLevelChanged { get; private set; }
-
         private string _Icao24;
         /// <summary>
         /// See interface docs.
         /// </summary>
-        public string Icao24 { get { return _Icao24; } set { if(value != _Icao24) { _Icao24 = value; Icao24Changed = DataVersion; } } }
+        public string Icao24
+        {
+            get
+            {
+                return _Icao24;
+            }
+            set
+            {
+                if (value != _Icao24)
+                {
+                    _Icao24 = value;
+                    NotifyPropertyChanged("Icao24");
+                }
+            }
+        }
 
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long Icao24Changed { get; private set; }
-
-        private bool _Icao24Invalid;
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public bool Icao24Invalid { get { return _Icao24Invalid; } set { if(value != _Icao24Invalid) { _Icao24Invalid = value; Icao24InvalidChanged = DataVersion; } } }
-
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long Icao24InvalidChanged { get; private set; }
 
         private string _Callsign;
         /// <summary>
         /// See interface docs.
         /// </summary>
-        public string Callsign { get { return _Callsign; } set { if(value != _Callsign) { _Callsign = value; CallsignChanged = DataVersion; } } }
+        public string Callsign
+        {
+            get
+            { return _Callsign; }
+            set
+            {
+                if (value != _Callsign)
+                {
+                    _Callsign = value;
+                    NotifyPropertyChanged("Callsign");
+                }
+            }
+        }
 
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long CallsignChanged { get; private set; }
 
         private int? _BarometricAltitude;
         /// <summary>
         /// See interface docs.
         /// </summary>
-        public int? BarometricAltitude { get { return _BarometricAltitude; } set { if(value != _BarometricAltitude) { _BarometricAltitude = value; AltitudeChanged = DataVersion; } } }
-
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long AltitudeChanged { get; private set; }
+        public int? BarometricAltitude
+        {
+            get
+            {
+                return _BarometricAltitude;
+            }
+            set
+            {
+                if (value != _BarometricAltitude)
+                {
+                    _BarometricAltitude = value;
+                    NotifyPropertyChanged("BarometricAltitude");
+                }
+            }
+        }
 
         private float? _AirSpeed;
         /// <summary>
         /// See interface docs.
         /// </summary>
-        public float? AirSpeed { get { return _AirSpeed; } set { if (value != _AirSpeed) { _AirSpeed = value; AirSpeedChanged = DataVersion; } } }
+        public float? AirSpeed
+        {
+            get
+            {
+                return _AirSpeed;
+            }
+            set
+            {
+                if (value != _AirSpeed)
+                {
+                    _AirSpeed = value;
+                    NotifyPropertyChanged("AirSpeed");
+                }
+            }
+        }
 
 
         private float? _GroundSpeed;
         /// <summary>
         /// See interface docs.
         /// </summary>
-        public float? GroundSpeed { get { return _GroundSpeed; } set { if(value != _GroundSpeed) { _GroundSpeed = value; GroundSpeedChanged = DataVersion; } } }
+        public float? GroundSpeed
+        {
+            get
+            {
+                return _GroundSpeed;
+            }
+            set
+            {
+                if (value != _GroundSpeed)
+                {
+                    _GroundSpeed = value;
+                    NotifyPropertyChanged("GroundSpeed");
+                }
+            }
+        }
 
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long AirSpeedChanged { get; private set; }
-
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long GroundSpeedChanged { get; private set; }
 
         private double? _Latitude;
         /// <summary>
         /// See interface docs.
         /// </summary>
-        public double? Latitude { get { return _Latitude; } set { if(value != _Latitude) { _Latitude = value; LatitudeChanged = DataVersion; } } }
-
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long LatitudeChanged { get; private set; }
+        public double? Latitude
+        {
+            get
+            {
+                return _Latitude;
+            }
+            set
+            {
+                if (value != _Latitude)
+                {
+                    _Latitude = value;
+                    NotifyPropertyChanged("Latitude");
+                }
+            }
+        }
 
         private double? _Longitude;
         /// <summary>
         /// See interface docs.
         /// </summary>
-        public double? Longitude { get { return _Longitude; } set { if(value != _Longitude) { _Longitude = value; LongitudeChanged = DataVersion; } } }
+        public double? Longitude
+        {
+            get
+            {
+                return _Longitude;
+            }
+            set
+            {
+                if (value != _Longitude)
+                {
+                    _Longitude = value;
+                    NotifyPropertyChanged("Longitude");
+                }
+            }
+        }
 
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long LongitudeChanged { get; private set; }
 
         private DateTime? _PositionTime;
         /// <summary>
         /// See interface docs.
         /// </summary>
-        public DateTime? PositionTime { get { return _PositionTime; } set { if(value != _PositionTime) { _PositionTime = value; PositionTimeChanged = DataVersion; } } }
-
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long PositionTimeChanged { get; private set; }
+        public DateTime? PositionTime
+        {
+            get
+            {
+                return _PositionTime;
+            }
+            set
+            {
+                if (value != _PositionTime)
+                {
+                    _PositionTime = value;
+                    NotifyPropertyChanged("PositionTime");
+                }
+            }
+        }
 
         private float? _Track;
         /// <summary>
         /// See interface docs.
         /// </summary>
-        public float? Track { get { return _Track; } set { if(value != _Track) { _Track = value; TrackChanged = DataVersion; } } }
+        public float? Track
+        {
+            get
+            {
+                return _Track;
+            }
+            set
+            {
+                if (value != _Track)
+                {
+                    _Track = value;
+                    NotifyPropertyChanged("Track");
+                }
+            }
+        }
 
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long TrackChanged { get; private set; }
-
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public bool IsTransmittingTrack { get; set; }
 
         private int? _VerticalRate;
         /// <summary>
         /// See interface docs.
         /// </summary>
-        public int? VerticalRate { get { return _VerticalRate; } set { if(value != _VerticalRate) { _VerticalRate = value; VerticalRateChanged = DataVersion; } } }
+        public int? VerticalRate
+        {
+            get
+            {
+                return _VerticalRate;
+            }
+            set
+            {
+                if (value != _VerticalRate)
+                {
+                    _VerticalRate = value;
+                    NotifyPropertyChanged("VerticalRate");
+                }
+            }
+        }
 
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long VerticalRateChanged { get; private set; }
-
-        private int? _Squawk;
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public int? Squawk { get { return _Squawk; } set { if(value != _Squawk) { _Squawk = value; SquawkChanged = DataVersion; } } }
-
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long SquawkChanged { get; private set; }
 
         private bool? _Emergency;
         /// <summary>
         /// See interface docs.
         /// </summary>
-        public bool? Emergency { get { return _Emergency; } set { if(value != _Emergency) { _Emergency = value; EmergencyChanged = DataVersion; } } }
+        public bool? Emergency
+        {
+            get
+            {
+                return _Emergency;
+            }
+            set
+            {
+                if (value != _Emergency)
+                {
+                    _Emergency = value;
+                    NotifyPropertyChanged("Emergency");
+                }
+            }
+        }
 
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long EmergencyChanged { get; private set; }
 
         private string _Registration;
         /// <summary>
         /// See interface docs.
         /// </summary>
-        public string Registration { get { return _Registration; } set { if(value != _Registration) { _Registration = value; RegistrationChanged = DataVersion; } } }
-
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long RegistrationChanged { get; private set; }
-
-        private string _IcaoCompliantRegistration;
-        private string _IcaoCompliantRegistrationBasedOnRegistration;
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public string IcaoCompliantRegistration
+        public string Registration
         {
             get
             {
-                if(_IcaoCompliantRegistrationBasedOnRegistration != Registration) {
-                    _IcaoCompliantRegistrationBasedOnRegistration = Registration;
-                    _IcaoCompliantRegistration = Describe.IcaoCompliantRegistration(Registration);
+                return _Registration;
+            }
+            set
+            {
+                if (value != _Registration)
+                {
+                    _Registration = value;
+                    NotifyPropertyChanged("Registration");
                 }
-
-                return _IcaoCompliantRegistration;
             }
         }
+
 
         private DateTime _FirstSeen;
         /// <summary>
         /// See interface docs.
         /// </summary>
-        public DateTime FirstSeen { get { return _FirstSeen; } set { if(value != _FirstSeen) { _FirstSeen = value; FirstSeenChanged = DataVersion; } } }
+        public DateTime FirstSeen
+        {
+            get
+            {
+                return _FirstSeen;
+            }
+            set
+            {
+                if (value != _FirstSeen)
+                {
+                    _FirstSeen = value;
+                    NotifyPropertyChanged("FirstSeen");
+                }
+            }
+        }
 
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long FirstSeenChanged { get; private set; }
 
         private long _CountMessagesReceived;
         /// <summary>
         /// See interface docs.
         /// </summary>
-        public long CountMessagesReceived { get { return _CountMessagesReceived; } set { if(value != _CountMessagesReceived) { _CountMessagesReceived = value; CountMessagesReceivedChanged = DataVersion; } } }
+        public long CountMessagesReceived
+        {
+            get
+            {
+                return _CountMessagesReceived;
+            }
+            set
+            {
+                if (value != _CountMessagesReceived)
+                {
+                    _CountMessagesReceived = value;
+                    NotifyPropertyChanged("CountMessagesReceived");
+                }
+            }
+        }
+
+        private DateTime _lastUpdate;
 
         /// <summary>
         /// See interface docs.
         /// </summary>
-        public long CountMessagesReceivedChanged { get; private set; }
+        public DateTime LastUpdate
+        {
+            get
+            {
+                return _lastUpdate;
+            }
+            set
+            {
+                _lastUpdate = value;
+                NotifyPropertyChanged("LastUpdate");
+            }
+        }
 
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public DateTime LastUpdate { get; set; }
-
-        private string _Type;
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public string Type { get { return _Type; } set { if(value != _Type) { _Type = value; TypeChanged = DataVersion; } } }
-
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long TypeChanged { get; private set; }
-
-        private string _LineNumber;
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public string LineNumber { get { return _LineNumber; } set { if(value != _LineNumber) { _LineNumber = value; LineNumberChanged = DataVersion; } } }
-
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long LineNumberChanged { get; private set; }
-
-        private string _Icao24Country;
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public string Icao24Country { get { return _Icao24Country; } set { if(value != _Icao24Country) { _Icao24Country = value; Icao24CountryChanged = DataVersion; } } }
-
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long Icao24CountryChanged { get; private set; }
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long FirstCoordinateChanged { get; set; }
-
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long LastCoordinateChanged { get; set; }
-
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public DateTime LatestCoordinateTime { get; set; }
 
         /// <summary>
         /// See interface docs.
@@ -350,50 +380,41 @@ namespace BrrrBayBay.AircraftTracking
         /// <summary>
         /// See interface docs.
         /// </summary>
-        public bool? OnGround { get { return _OnGround; } set { if(value != _OnGround) { _OnGround = value; OnGroundChanged = DataVersion; } } }
+        public bool? OnGround
+        {
+            get
+            {
+                return _OnGround;
+            }
+            set
+            {
+                if (value != _OnGround)
+                {
+                    _OnGround = value;
+                    NotifyPropertyChanged("OnGround");
+                }
+            }
+        }
+
+
+        private bool? _ident;
 
         /// <summary>
         /// Ident Active
         /// </summary>
-        public bool? Ident { get; set; }
+        public bool? Ident
+        {
+            get
+            {
+                return _ident;
+            }
+            set
+            {
+                _ident = value;
+                NotifyPropertyChanged("Ident");
+            }
+        }
 
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long OnGroundChanged { get; set; }
-
-        private SpeedType _SpeedType;
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public SpeedType SpeedType { get { return _SpeedType; } set { if(value != _SpeedType) { _SpeedType = value; SpeedTypeChanged = DataVersion; } } }
-
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long SpeedTypeChanged { get; set; }
-
-        private bool _CallsignIsSuspect;
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public bool CallsignIsSuspect { get { return _CallsignIsSuspect; } set { if(value != _CallsignIsSuspect) { _CallsignIsSuspect = value; CallsignIsSuspectChanged = DataVersion; } } }
-
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long CallsignIsSuspectChanged { get; set; }
-
-        private string _UserTag { get; set; }
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public string UserTag { get { return _UserTag; } set { if(value != _UserTag) { _UserTag = value; UserTagChanged = DataVersion; } } }
-
-        /// <summary>
-        /// See interface docs.
-        /// </summary>
-        public long UserTagChanged { get; set; }
         #endregion
 
         #region Constructors
@@ -407,80 +428,6 @@ namespace BrrrBayBay.AircraftTracking
         }
         #endregion
 
-        #region Clone
-        /// <summary>
-        /// See interface docs. Creates a shallow copy - all objects held by the aircraft are immutable so we
-        /// don't need to make copies of them.
-        /// </summary>
-        /// <returns></returns>
-        public object Clone()
-        {
-            Aircraft result = new Aircraft();
-
-            lock(this) {
-                result.BarometricAltitude = BarometricAltitude;
-                result.Callsign = Callsign;
-                result.CallsignIsSuspect = CallsignIsSuspect;
-                result.CountMessagesReceived = CountMessagesReceived;
-                result.FirstCoordinateChanged = FirstCoordinateChanged;
-                result.LastCoordinateChanged = LastCoordinateChanged;
-                result.FullCoordinates.AddRange(FullCoordinates);
-                result.ShortCoordinates.AddRange(ShortCoordinates);
-                result.DataVersion = DataVersion;
-                result.Emergency = Emergency;
-                result.FirstSeen = FirstSeen;
-                result.GroundSpeed = GroundSpeed;
-                result.Icao24 = Icao24;
-                result.Icao24Country = Icao24Country;
-                result.Icao24Invalid = Icao24Invalid;
-                result.IsTransmittingTrack = IsTransmittingTrack;
-                result.LastUpdate = LastUpdate;
-                result.LatestCoordinateTime = LatestCoordinateTime;
-                result.Latitude = Latitude;
-                result.LineNumber = LineNumber;
-                result.Longitude = Longitude;
-                result.OnGround = OnGround;
-                result.PositionTime = PositionTime;
-                result.ReceiverId = ReceiverId;
-                result.Registration = Registration;
-                result.SignalLevel = SignalLevel;
-                result.SpeedType = SpeedType;
-                result.Squawk = Squawk;
-                result.Track = Track;
-                result.Type = Type;
-                result.UniqueId = UniqueId;
-                result.UserTag = UserTag;
-                result.VerticalRate = VerticalRate;
-
-                result.AltitudeChanged = AltitudeChanged;
-                result.CallsignChanged = CallsignChanged;
-                result.CallsignIsSuspectChanged = CallsignIsSuspectChanged;
-                result.CountMessagesReceivedChanged = CountMessagesReceivedChanged;
-                result.EmergencyChanged = EmergencyChanged;
-                result.FirstSeenChanged = FirstSeenChanged;
-                result.GroundSpeedChanged = GroundSpeedChanged;
-                result.Icao24Changed = Icao24Changed;
-                result.Icao24CountryChanged = Icao24CountryChanged;
-                result.Icao24InvalidChanged = Icao24InvalidChanged;
-                result.LatitudeChanged = LatitudeChanged;
-                result.LineNumberChanged = LineNumberChanged;
-                result.LongitudeChanged = LongitudeChanged;
-                result.OnGroundChanged = OnGroundChanged;
-                result.PositionTimeChanged = PositionTimeChanged;
-                result.ReceiverIdChanged = ReceiverIdChanged;
-                result.RegistrationChanged = RegistrationChanged;
-                result.SignalLevelChanged = SignalLevelChanged;
-                result.SpeedTypeChanged = SpeedTypeChanged;
-                result.SquawkChanged = SquawkChanged;
-                result.TrackChanged = TrackChanged;
-                result.TypeChanged = TypeChanged;
-                result.UserTagChanged = UserTagChanged;
-                result.VerticalRateChanged = VerticalRateChanged;
-            }
-
-            return result;
-        }
-        #endregion
 
         #region ResetCoordinates, UpdateCoordinates
         /// <summary>
@@ -488,12 +435,10 @@ namespace BrrrBayBay.AircraftTracking
         /// </summary>
         public void ResetCoordinates()
         {
-            lock(this) {
-                LatestCoordinateTime = default(DateTime);
+            lock (this)
+            {
                 FullCoordinates.Clear();
                 ShortCoordinates.Clear();
-                FirstCoordinateChanged = 0;
-                LastCoordinateChanged = 0;
             }
         }
 
@@ -547,14 +492,23 @@ namespace BrrrBayBay.AircraftTracking
                         else if(firstAllowableIndex > 0) ShortCoordinates.RemoveRange(0, firstAllowableIndex);
                         ShortCoordinates.Add(coordinate);
 
-                        if(FirstCoordinateChanged == 0) FirstCoordinateChanged = DataVersion;
-                        LastCoordinateChanged = DataVersion;
-                        LatestCoordinateTime = utcNow;
                     }
                 }
             }
         }
         #endregion
+
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        public Aircraft AircraftData { get; set; }
+
+        private void NotifyPropertyChanged(string propertyName)
+        {
+            if (PropertyChanged != null)
+            {
+                PropertyChanged.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            }
+        }
 
     }
 }

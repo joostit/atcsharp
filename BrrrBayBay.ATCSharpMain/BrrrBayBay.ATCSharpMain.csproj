@@ -72,8 +72,11 @@
     <Compile Include="Controls\PlotModes.cs" />
     <Compile Include="Controls\Layers\RadarPlotLayer.cs" />
     <Compile Include="Settings\ATCSharpConfig.cs" />
+    <Compile Include="ValueConverters\SpeedConverter.cs" />
     <Compile Include="ValueConverters\LatLonToStringConverter.cs" />
+    <Compile Include="ValueConverters\PropertyNullFallbackConverter.cs" />
     <Compile Include="ValueConverters\RadioButtonCheckedConverter.cs" />
+    <Compile Include="ValueConverters\SpeedModes.cs" />
     <Page Include="Controls\AircraftListControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

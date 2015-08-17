@@ -13,6 +13,14 @@ namespace BrrrBayBay.ATCSharpMain
         public event PropertyChangedEventHandler PropertyChanged;
         public Aircraft AircraftData { get; set; }
 
+        public string Icao24
+        {
+            get
+            {
+                return AircraftData.Icao24;
+            }
+        }
+
         private void NotifyPropertyChanged(string propertyName)
         {
             if(PropertyChanged != null)

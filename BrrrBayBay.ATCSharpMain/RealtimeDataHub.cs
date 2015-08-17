@@ -52,7 +52,7 @@ namespace BrrrBayBay.ATCSharpMain
         {
             AircraftModel model = new AircraftModel();
             model.AircraftData = tracker.RealtimeDatabase.TrackedCraft[e.ICAO24];
-            TrackedAircraft.Add(model);
+                TrackedAircraft.Add(model);
             
         }
 
