@@ -5,8 +5,14 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:BrrrBayBay.ATCSharpMain.Controls.Layers"
              mc:Ignorable="d"
-             DataContext="{Binding RelativeSource={RelativeSource Self}}">
+             DataContext="{Binding RelativeSource={RelativeSource Self}}"
+             xmlns:converters="clr-namespace:BrrrBayBay.ATCSharpMain.ValueConverters">
     <UserControl.Resources>
+        <converters:PropertyNullFallbackConverter x:Key="fallbackConverter"/>
+        <converters:SpeedConverter x:Key="knotsConverter"/>
+        <converters:AltitudeConverter x:Key="altitudeConverter"/>
+        <converters:TrackConverter x:Key="trackConverter"/>
+        <converters:VerticalSpeedConverter x:Key="verticalSpeedConverter"/>
         <Style TargetType="{x:Type Label}">
             <Setter Property="FontSize" Value="10" />
             <Setter Property="Foreground" Value="Lime"/>
@@ -25,22 +31,29 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition MinWidth="35"/>
-                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition MinWidth="50"/>
+                <ColumnDefinition MinWidth="50"/>
             </Grid.ColumnDefinitions>
 
             <Grid.Background>
                 <SolidColorBrush Color="Black" Opacity=".5" />
             </Grid.Background>
 
+            <Label x:Name="callSignLabel" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2"  FontWeight="Bold">
+                <Label.Content>
+                    <MultiBinding Converter="{StaticResource ResourceKey=fallbackConverter}" FallbackValue="1234ABC">
+                        <Binding Path="AircraftInfo.AircraftData.Icao24" IsAsync="True" />
+                        <Binding Path="AircraftInfo.AircraftData.Callsign" IsAsync="True" />
+                    </MultiBinding>
+                </Label.Content>
+            </Label>
+
+            <Label x:Name="headingLabel" Grid.Column="1" Grid.Row="1" Content="{Binding AircraftInfo.AircraftData.Track, FallbackValue=-, TargetNullValue=-, Converter={StaticResource trackConverter}}"/>
+            <Label x:Name="speedLabel" Grid.Column="0" Grid.Row="1" Content="{Binding AircraftInfo.AircraftData.GroundSpeed,  FallbackValue=-, TargetNullValue=-, Converter={StaticResource knotsConverter}}"/>
+            <Label x:Name="altitudeLabel" Grid.Column="0" Grid.Row="2" Content="{Binding AircraftInfo.AircraftData.BarometricAltitude, FallbackValue=-, TargetNullValue=-, Converter={StaticResource altitudeConverter}}"/>
+            <Label x:Name="climbLabel" Grid.Column="1" Grid.Row="2" Content="{Binding AircraftInfo.AircraftData.VerticalRate, FallbackValue=-, TargetNullValue=-, Converter={StaticResource verticalSpeedConverter}}"/>
             
-            <Label x:Name="callSignLabel" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2"  Content="ABC12345" FontWeight="Bold"/>
-
-
-            <Label x:Name="altitudeLabel" Content="33,253" Grid.Column="0" Grid.Row="1"/>
-            <Label x:Name="climbLabel" Content="+1234" Grid.Column="1" Grid.Row="1" />
-            <Label x:Name="speedLabel" Content="340kn" Grid.Column="0" Grid.Row="2"/>
-            <Label x:Name="headingLabel" Content="178" Grid.Column="1" Grid.Row="2"/>
+            
         </Grid>
     </Canvas>
 </UserControl>
