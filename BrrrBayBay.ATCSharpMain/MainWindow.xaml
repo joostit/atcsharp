@@ -13,7 +13,7 @@
         <converters:LatLonToStringConverter x:Key="latLonString"/>
         <converters:RadioButtonCheckedConverter x:Key="radioButtonEnumConverter"/>
     </Window.Resources>
-    <Grid  Background="{x:Static SystemColors.ControlBrush}">
+    <Grid Background="{x:Static SystemColors.ControlBrush}">
         <Grid.RowDefinitions>
             <RowDefinition />
             <RowDefinition Height="Auto" />
@@ -44,8 +44,8 @@
                 <ctrls:PlotControl x:Name="aircraftPlot"/>
             </GroupBox>
             <GridSplitter Grid.Column="2" Width="2" HorizontalAlignment="Stretch" />
-            <GroupBox Grid.Column="3" Header="Aircraft">
-                <ListView  />
+            <GroupBox Grid.Column="3" Header="Aircraft" DataContext="RealTimeHub">
+                <ctrls:AircraftListControl x:Name="aircraftListView"/>
             </GroupBox>
 
         </Grid>

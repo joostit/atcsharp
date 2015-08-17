@@ -55,6 +55,12 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="AircraftModel.cs" />
+    <Compile Include="Controls\AircraftListControl.xaml.cs">
+      <DependentUpon>AircraftListControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MultithreadObservableCollection.cs" />
+    <Compile Include="RealTimeDataHub.cs" />
     <Compile Include="Controls\Layers\AircraftInfoPlot.xaml.cs">
       <DependentUpon>AircraftInfoPlot.xaml</DependentUpon>
     </Compile>
@@ -65,8 +71,13 @@
     <Compile Include="Controls\Layers\PlotLayerBase.cs" />
     <Compile Include="Controls\PlotModes.cs" />
     <Compile Include="Controls\Layers\RadarPlotLayer.cs" />
+    <Compile Include="Settings\ATCSharpConfig.cs" />
     <Compile Include="ValueConverters\LatLonToStringConverter.cs" />
     <Compile Include="ValueConverters\RadioButtonCheckedConverter.cs" />
+    <Page Include="Controls\AircraftListControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Controls\Layers\AircraftInfoPlot.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -123,6 +134,18 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\BrrrBayBay.AdsbHandling\BrrrBayBay.AdsbHandling.csproj">
+      <Project>{634eb12c-198a-47b0-a741-7d7bd72f91d2}</Project>
+      <Name>BrrrBayBay.AdsbHandling</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\BrrrBayBay.AircraftTracking\BrrrBayBay.AircraftTracking.csproj">
+      <Project>{a024e753-7bb5-415a-86a0-e43a291c1e81}</Project>
+      <Name>BrrrBayBay.AircraftTracking</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\BrrrBayBay.AirspaceLib\BrrrBayBay.AirspaceLib.csproj">
+      <Project>{25d24ab5-9e46-4f8f-946b-adef08943332}</Project>
+      <Name>BrrrBayBay.AirspaceLib</Name>
+    </ProjectReference>
     <ProjectReference Include="..\BrrrBayBay.ATCSharp.Common\BrrrBayBay.ATCSharp.Common.csproj">
       <Project>{be967bbd-6829-4677-90b8-161371491c14}</Project>
       <Name>BrrrBayBay.ATCSharp.Common</Name>
