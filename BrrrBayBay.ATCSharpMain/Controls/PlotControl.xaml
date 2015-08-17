@@ -1,6 +1,7 @@
 ﻿<UserControl x:Class="BrrrBayBay.ATCSharpMain.Controls.PlotControl"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:diag="clr-namespace:System.Diagnostics;assembly=WindowsBase"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:BrrrBayBay.ATCSharpMain"
@@ -8,7 +9,8 @@
              xmlns:ctrls="clr-namespace:BrrrBayBay.ATCSharpMain.Controls"
              xmlns:layers="clr-namespace:BrrrBayBay.ATCSharpMain.Controls.Layers"
              mc:Ignorable="d" 
-             d:DesignHeight="300" d:DesignWidth="300">
+             d:DesignHeight="300" d:DesignWidth="300"
+             DataContext="{Binding RelativeSource={RelativeSource Self}}">
     <Canvas x:Name="mainCanvas" ClipToBounds="True">
         
         <map:MapCanvas IsDrawMapEnabled="True" 
@@ -23,6 +25,6 @@
                        Margin="0,0,0,0">
         </map:MapCanvas>
         <layers:RadarPlotLayer x:Name="radarPlot" MapCanvas="{Binding ElementName=mapCanvas}" ClipToBounds="True" Width="{Binding ActualWidth, ElementName=mapCanvas}" Height="{Binding ActualHeight, ElementName=mapCanvas}" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="0,0,0,0" Visibility="Hidden"/>
-        <layers:FlightPlotLayer x:Name="flightPlot" MapCanvas="{Binding ElementName=mapCanvas}" ClipToBounds="True" Width="{Binding ActualWidth, ElementName=mapCanvas}" Height="{Binding ActualHeight, ElementName=mapCanvas}" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="0,0,0,0"/>
+        <layers:FlightPlotLayer x:Name="flightPlot" TrackedAircraft="{Binding TrackedAircraft}" MapCanvas="{Binding ElementName=mapCanvas}" ClipToBounds="True" Width="{Binding ActualWidth, ElementName=mapCanvas}" Height="{Binding ActualHeight, ElementName=mapCanvas}" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="0,0,0,0"/>
     </Canvas>
 </UserControl>

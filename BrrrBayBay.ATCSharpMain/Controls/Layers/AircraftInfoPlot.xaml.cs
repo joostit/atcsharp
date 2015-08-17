@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -20,9 +21,43 @@ namespace BrrrBayBay.ATCSharpMain.Controls.Layers
     /// </summary>
     public partial class AircraftInfoPlot : UserControl
     {
+
+
+
+        public AircraftModel AircraftInfo
+        {
+            get { return (AircraftModel)GetValue(AircraftInfoProperty); }
+            set { SetValue(AircraftInfoProperty, value); }
+        }
+
+        // Using a DependencyProperty as the backing store for AircraftInfo.  This enables animation, styling, binding, etc...
+        public static readonly DependencyProperty AircraftInfoProperty =
+            DependencyProperty.Register("AircraftInfo", typeof(AircraftModel), typeof(AircraftInfoPlot), new PropertyMetadata(null));
+
+        public event EventHandler LonLatChanged;
+
         public AircraftInfoPlot()
         {
             InitializeComponent();
+
+            DependencyPropertyDescriptor.FromProperty(AircraftInfoProperty, typeof(AircraftInfoPlot)).AddValueChanged(this, ModelChangedHandler);
+        }
+
+
+        private void ModelChangedHandler(object sender, EventArgs e)
+        {
+            AircraftInfo.AircraftData.PropertyChanged += AircraftData_PropertyChanged;
+        }
+
+        private void AircraftData_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if(e.PropertyName.Equals(String.Empty) || e.PropertyName.Equals("Latitude") | e.PropertyName.Equals("Longitude"))
+            {
+                if(LonLatChanged != null)
+                {
+                    LonLatChanged.Invoke(this, new EventArgs());
+                }
+            }
         }
     }
 }

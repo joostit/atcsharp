@@ -67,6 +67,7 @@ namespace BrrrBayBay.ATCSharpMain
 
         public MainWindow()
         {
+            this.DataContext = this;
             InitializeComponent();
             RealTimeHub = new RealTimeDataHub();
             Loaded += MainWindow_Loaded;
@@ -75,14 +76,15 @@ namespace BrrrBayBay.ATCSharpMain
 
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
+            configureBindings();
             Task initTask = new Task(doInitialisationAsync);
-            configureListViewBinding();
             initTask.Start();
         }
 
-        private void configureListViewBinding()
+        private void configureBindings()
         {
             aircraftListView.TrackedAircraft = RealTimeHub.TrackedAircraft;
+            aircraftPlot.TrackedAircraft = RealTimeHub.TrackedAircraft;
         }
 
         private async void doInitialisationAsync()

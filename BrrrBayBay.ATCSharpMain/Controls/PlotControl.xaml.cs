@@ -3,6 +3,7 @@ using BrrrBayBay.Geography;
 using BrrrBayBay.WpfMapControlLib;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Text;
@@ -25,6 +26,17 @@ namespace BrrrBayBay.ATCSharpMain.Controls
     /// </summary>
     public partial class PlotControl : UserControl, INotifyPropertyChanged
     {
+
+        public ObservableCollection<AircraftModel> TrackedAircraft
+        {
+            get { return (ObservableCollection<AircraftModel>)GetValue(TrackedAircraftProperty); }
+            set { SetValue(TrackedAircraftProperty, value); }
+        }
+
+        // Using a DependencyProperty as the backing store for TrackedAircraft.  This enables animation, styling, binding, etc...
+        public static readonly DependencyProperty TrackedAircraftProperty =
+            DependencyProperty.Register("TrackedAircraft", typeof(ObservableCollection<AircraftModel>), typeof(PlotControl), new PropertyMetadata(new ObservableCollection<AircraftModel>()));
+
 
         private int _maxDownload = -1;
         public event PropertyChangedEventHandler PropertyChanged;
