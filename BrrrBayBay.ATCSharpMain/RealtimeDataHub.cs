@@ -18,6 +18,8 @@ namespace BrrrBayBay.ATCSharpMain
 
         public ObservableCollection<AircraftModel> TrackedAircraft { get; }
 
+        private object collectionLock = new object();
+
         public RealTimeDataHub()
         {
             TrackedAircraft = new MultithreadObservableCollection<AircraftModel>();
@@ -45,15 +47,20 @@ namespace BrrrBayBay.ATCSharpMain
 
         private void RealtimeDatabase_AircraftRemoved(object sender, AircraftEventArgs e)
         {
-            TrackedAircraft.Remove(TrackedAircraft.Where(i => i.AircraftData.Icao24 == e.ICAO24).Single());
+            lock (collectionLock)
+            {
+                TrackedAircraft.Remove(TrackedAircraft.Where(i => i.AircraftData.Icao24 == e.ICAO24).Single());
+            }
         }
 
         private void RealtimeDatabase_AircraftAdded(object sender, AircraftEventArgs e)
         {
             AircraftModel model = new AircraftModel();
             model.AircraftData = tracker.RealtimeDatabase.TrackedCraft[e.ICAO24];
+            lock (collectionLock)
+            {
                 TrackedAircraft.Add(model);
-            
+            }
         }
 
         public void Reset()

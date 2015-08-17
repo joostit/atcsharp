@@ -72,11 +72,17 @@
     <Compile Include="Controls\PlotModes.cs" />
     <Compile Include="Controls\Layers\RadarPlotLayer.cs" />
     <Compile Include="Settings\ATCSharpConfig.cs" />
+    <Compile Include="Settings\UnitModes.cs" />
+    <Compile Include="ValueConverters\AltitudeConverter.cs" />
+    <Compile Include="ValueConverters\AltitudeUnits.cs" />
     <Compile Include="ValueConverters\SpeedConverter.cs" />
     <Compile Include="ValueConverters\LatLonToStringConverter.cs" />
     <Compile Include="ValueConverters\PropertyNullFallbackConverter.cs" />
     <Compile Include="ValueConverters\RadioButtonCheckedConverter.cs" />
     <Compile Include="ValueConverters\SpeedModes.cs" />
+    <Compile Include="ValueConverters\TrackConverter.cs" />
+    <Compile Include="ValueConverters\VerticalSpeedConverter.cs" />
+    <Compile Include="ValueConverters\VerticalSpeedUnits.cs" />
     <Page Include="Controls\AircraftListControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

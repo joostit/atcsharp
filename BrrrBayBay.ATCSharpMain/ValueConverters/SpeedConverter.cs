@@ -18,6 +18,7 @@ namespace BrrrBayBay.ATCSharpMain.ValueConverters
         {
 
             float knotsValue;
+            if (value == null) return "-";
 
             try
             {

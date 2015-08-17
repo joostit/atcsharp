@@ -7,6 +7,7 @@
         xmlns:map="clr-namespace:BrrrBayBay.WpfMapControlLib;assembly=BrrrBayBay.WpfMapControlLib"
         xmlns:converters="clr-namespace:BrrrBayBay.ATCSharpMain.ValueConverters"
         xmlns:ctrls="clr-namespace:BrrrBayBay.ATCSharpMain.Controls"
+        xmlns:s="clr-namespace:BrrrBayBay.ATCSharpMain.Settings"
         mc:Ignorable="d"
         Title="ATC Sharp" Height="600" Width="1100">
     <Window.Resources>

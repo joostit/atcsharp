@@ -1,4 +1,5 @@
 ﻿using BrrrBayBay.ATCSharpMain.Settings;
+using BrrrBayBay.ATCSharpMain.ValueConverters;
 using BrrrBayBay.WpfMapControlLib;
 using System;
 using System.Collections.Generic;
@@ -33,23 +34,43 @@ namespace BrrrBayBay.ATCSharpMain
             get; set;
         }
 
-        //public RealTimeDataHub RealTimeHub
-        //{
-        //    get { return (RealTimeDataHub)GetValue(RealTimeHubProperty); }
-        //    set { SetValue(RealTimeHubProperty, value); }
-        //}
 
-        //// Using a DependencyProperty as the backing store for RealTimeHub.  This enables animation, styling, binding, etc...
-        //public static readonly DependencyProperty RealTimeHubProperty =
-        //    DependencyProperty.Register("RealTimeHub", typeof(RealTimeDataHub), typeof(MainWindow), new PropertyMetadata(null));
+        private UnitModes unitModes = UnitModes.Imperial;
 
-
+        public UnitModes UnitMode
+        {
+            get
+            {
+                return unitModes;
+            }
+            set
+            {
+                unitModes = value;
+                switch (UnitMode)
+                {
+                    case UnitModes.Imperial:
+                        AltitudeConverter.AltitudeUnits = AltitudeUnits.Feet;
+                        SpeedConverter.SpeedMode = SpeedModes.Knots;
+                        VerticalSpeedConverter.AltitudeUnits = VerticalSpeedUnits.FeetPerMinute;
+                        break;
+                    case UnitModes.Metric:
+                        AltitudeConverter.AltitudeUnits = AltitudeUnits.Meters;
+                        SpeedConverter.SpeedMode = SpeedModes.Kmh;
+                        VerticalSpeedConverter.AltitudeUnits = VerticalSpeedUnits.MetersPerSecond;
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+        
 
         public MainWindow()
         {
             InitializeComponent();
             RealTimeHub = new RealTimeDataHub();
             Loaded += MainWindow_Loaded;
+            UnitMode = UnitModes.Metric;
         }
 
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)
