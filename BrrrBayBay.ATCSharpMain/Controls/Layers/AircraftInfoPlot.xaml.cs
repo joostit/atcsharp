@@ -59,5 +59,10 @@ namespace BrrrBayBay.ATCSharpMain.Controls.Layers
                 }
             }
         }
+
+        private void AircraftPlotPoint_MouseClick(object sender, EventArgs e)
+        {
+            AircraftInfo.IsSelected = !AircraftInfo.IsSelected;
+        }
     }
 }

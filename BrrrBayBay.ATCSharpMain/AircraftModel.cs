@@ -13,6 +13,19 @@ namespace BrrrBayBay.ATCSharpMain
         public event PropertyChangedEventHandler PropertyChanged;
         public Aircraft AircraftData { get; set; }
 
+        private bool isSelected;
+
+        public bool IsSelected
+        {
+            get { return isSelected; }
+            set
+            {
+                isSelected = value;
+                NotifyPropertyChanged("IsSelected");
+            }
+        }
+
+
         public string Icao24
         {
             get

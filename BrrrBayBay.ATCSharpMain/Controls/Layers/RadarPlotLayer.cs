@@ -13,7 +13,7 @@ namespace BrrrBayBay.ATCSharpMain.Controls.Layers
 {
     public class RadarPlotLayer : PlotLayerBase
     {
-        private Brush mainBrush = Brushes.Lime;
+        private Brush mainBrush = Brushes.Green;
 
         private Ellipse c0 = new Ellipse();
         private Ellipse c1 = new Ellipse();

@@ -75,6 +75,7 @@
     <Compile Include="Settings\UnitModes.cs" />
     <Compile Include="ValueConverters\AltitudeConverter.cs" />
     <Compile Include="ValueConverters\AltitudeUnits.cs" />
+    <Compile Include="ValueConverters\BoolToVisibilityConverter.cs" />
     <Compile Include="ValueConverters\SpeedConverter.cs" />
     <Compile Include="ValueConverters\LatLonToStringConverter.cs" />
     <Compile Include="ValueConverters\PropertyNullFallbackConverter.cs" />

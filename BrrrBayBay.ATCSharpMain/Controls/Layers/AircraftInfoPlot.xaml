@@ -13,47 +13,66 @@
         <converters:AltitudeConverter x:Key="altitudeConverter"/>
         <converters:TrackConverter x:Key="trackConverter"/>
         <converters:VerticalSpeedConverter x:Key="verticalSpeedConverter"/>
+        <converters:BoolToVisibilityConverter x:Key="visibilityConverter"/>
         <Style TargetType="{x:Type Label}">
             <Setter Property="FontSize" Value="10" />
-            <Setter Property="Foreground" Value="Lime"/>
+            <Setter Property="Foreground" Value="#FF00DC00"/>
             <Setter Property="Margin" Value="0,0,0,0"/>
-            <Setter Property="Padding" Value="1,1,1,1"/>
+            <Setter Property="Padding" Value="2,0,2,0"/>
         </Style>
     </UserControl.Resources>
     <Canvas>
+        <Line X1="0" Y1="0" X2="7" Y2="7" Stroke="Green"/>
+        <local:AircraftPlotPoint Heading="{Binding AircraftInfo.AircraftData.Track, FallbackValue=0, TargetNullValue=0}" Canvas.Left="0" Canvas.Top="0" MouseClick="AircraftPlotPoint_MouseClick"/>
 
-        <local:AircraftPlotPoint Heading="{Binding AircraftInfo.AircraftData.Track, FallbackValue=0, TargetNullValue=0}" Canvas.Left="0" Canvas.Top="0"/>
+        <Grid  Canvas.Left="8" Canvas.Top="8">
 
-        <Grid Canvas.Left="5" Canvas.Top="5" >
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition MinWidth="50"/>
-                <ColumnDefinition MinWidth="50"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Grid.Background>
-                <SolidColorBrush Color="Black" Opacity=".5" />
-            </Grid.Background>
 
-            <Label x:Name="callSignLabel" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2"  FontWeight="Bold">
+            <Label x:Name="callSignLabel" Grid.Row="0" Grid.Column="0" FontWeight="Bold">
                 <Label.Content>
                     <MultiBinding Converter="{StaticResource ResourceKey=fallbackConverter}" FallbackValue="1234ABC">
                         <Binding Path="AircraftInfo.AircraftData.Icao24" IsAsync="True" />
                         <Binding Path="AircraftInfo.AircraftData.Callsign" IsAsync="True" />
                     </MultiBinding>
                 </Label.Content>
+                <Label.Background>
+                    <SolidColorBrush Color="Black" Opacity=".5" />
+                </Label.Background>
             </Label>
 
-            <Label x:Name="headingLabel" Grid.Column="1" Grid.Row="1" Content="{Binding AircraftInfo.AircraftData.Track, FallbackValue=-, TargetNullValue=-, Converter={StaticResource trackConverter}}"/>
-            <Label x:Name="speedLabel" Grid.Column="0" Grid.Row="1" Content="{Binding AircraftInfo.AircraftData.GroundSpeed,  FallbackValue=-, TargetNullValue=-, Converter={StaticResource knotsConverter}}"/>
-            <Label x:Name="altitudeLabel" Grid.Column="0" Grid.Row="2" Content="{Binding AircraftInfo.AircraftData.BarometricAltitude, FallbackValue=-, TargetNullValue=-, Converter={StaticResource altitudeConverter}}"/>
-            <Label x:Name="climbLabel" Grid.Column="1" Grid.Row="2" Content="{Binding AircraftInfo.AircraftData.VerticalRate, FallbackValue=-, TargetNullValue=-, Converter={StaticResource verticalSpeedConverter}}"/>
-            
-            
+
+            <Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Visibility="{Binding AircraftInfo.IsSelected, Converter={StaticResource visibilityConverter}}" HorizontalAlignment="Stretch">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.Background>
+                    <SolidColorBrush Color="Black" Opacity=".5" />
+                </Grid.Background>
+
+
+
+                <Label x:Name="headingLabel" Grid.Column="1" Grid.Row="0" Content="{Binding AircraftInfo.AircraftData.Track, FallbackValue=-, TargetNullValue=-, Converter={StaticResource trackConverter}}" Visibility="{Binding AircraftInfo.IsSelected, Converter={StaticResource visibilityConverter}}"/>
+                <Label x:Name="speedLabel" Grid.Column="0" Grid.Row="0" Content="{Binding AircraftInfo.AircraftData.GroundSpeed,  FallbackValue=-, TargetNullValue=-, Converter={StaticResource knotsConverter}}" Visibility="{Binding AircraftInfo.IsSelected, Converter={StaticResource visibilityConverter}}" />
+                <Label x:Name="altitudeLabel" Grid.Column="0" Grid.Row="1" Content="{Binding AircraftInfo.AircraftData.BarometricAltitude, FallbackValue=-, TargetNullValue=-, Converter={StaticResource altitudeConverter}}" Visibility="{Binding AircraftInfo.IsSelected, Converter={StaticResource visibilityConverter}}"/>
+                <Label x:Name="climbLabel" Grid.Column="1" Grid.Row="1" Content="{Binding AircraftInfo.AircraftData.VerticalRate, FallbackValue=-, TargetNullValue=-, Converter={StaticResource verticalSpeedConverter}}" Visibility="{Binding AircraftInfo.IsSelected, Converter={StaticResource visibilityConverter}}"/>
+
+
+            </Grid>
         </Grid>
     </Canvas>
 </UserControl>

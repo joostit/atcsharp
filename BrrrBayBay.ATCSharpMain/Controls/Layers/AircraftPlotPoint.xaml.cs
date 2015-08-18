@@ -28,6 +28,10 @@ namespace BrrrBayBay.ATCSharpMain.Controls.Layers
 
         private Point center = new Point(0, 0);
 
+        private bool mouseIsDown = false;
+
+        public event EventHandler MouseClick;
+
         public double LineLength
         {
             get
@@ -67,10 +71,28 @@ namespace BrrrBayBay.ATCSharpMain.Controls.Layers
             this.InvalidateVisual();
         }
 
-        protected override void OnMouseDoubleClick(MouseButtonEventArgs e)
+        protected override void OnMouseLeftButtonDown(MouseButtonEventArgs e)
         {
-            base.OnMouseDoubleClick(e);
-            MessageBox.Show("DoubleClick");
+            base.OnMouseLeftButtonDown(e);
+            mouseIsDown = true;
+        }
+
+        protected override void OnMouseLeave(MouseEventArgs e)
+        {
+            base.OnMouseLeave(e);
+            mouseIsDown = false;
+        }
+
+        protected override void OnMouseLeftButtonUp(MouseButtonEventArgs e)
+        {
+            base.OnMouseLeftButtonUp(e);
+            if (mouseIsDown)
+            {
+                if(MouseClick != null)
+                {
+                    MouseClick.Invoke(this, new EventArgs());
+                }
+            }
         }
 
         protected override void OnRender(DrawingContext drawingContext)
