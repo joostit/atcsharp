@@ -72,6 +72,7 @@ namespace BrrrBayBay.ATCSharpMain
             RealTimeHub = new RealTimeDataHub();
             Loaded += MainWindow_Loaded;
             UnitMode = UnitModes.Metric;
+            msgStatisticsBar.DataContext = this;
         }
 
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)

@@ -53,7 +53,14 @@
 
         </Grid>
         <StatusBar Grid.Row="1">
-            <Label Content="{Binding ElementName=aircraftPlot, Path=CursorPosition, Converter={StaticResource latLonString}}"/>
+            <StatusBarItem Width="150" Content="{Binding ElementName=aircraftPlot, Path=CursorPosition, Converter={StaticResource latLonString}}"/>
+            <Separator/>
+            <StatusBarItem HorizontalAlignment="Right">
+                <StackPanel x:Name="msgStatisticsBar" Orientation="Horizontal" DataContext="{Binding}">
+                    <Label Content="{Binding RealTimeHub.ADSBMessagesPerMinute, FallbackValue=NotFound, TargetNullValue=TargetNull}" diag:PresentationTraceSources.TraceLevel="High"/>
+                    <Label Content="ADSB Messsages/min" HorizontalAlignment="Right" HorizontalContentAlignment="Right"/>
+                </StackPanel>
+            </StatusBarItem>
         </StatusBar>
     </Grid>
 </Window>

@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,7 +10,7 @@ using System.Windows.Threading;
 
 namespace BrrrBayBay.ATCSharpMain
 {
-    public class RealTimeDataHub
+    public class RealTimeDataHub : INotifyPropertyChanged
     {
 
         private AircraftTracker tracker;
@@ -19,6 +20,23 @@ namespace BrrrBayBay.ATCSharpMain
         public ObservableCollection<AircraftModel> TrackedAircraft { get; }
 
         private object collectionLock = new object();
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        private int adsbMessagesPerMinute = 0;
+
+        public int ADSBMessagesPerMinute
+        {
+            get
+            {
+                return adsbMessagesPerMinute;
+            }
+            private set
+            {
+                adsbMessagesPerMinute = value;
+                NotifyPropertyChanged("ADSBMessagesPerMinute");
+            }
+        }
 
         public RealTimeDataHub()
         {
@@ -34,6 +52,7 @@ namespace BrrrBayBay.ATCSharpMain
                 tracker = new AircraftTracker(TrackingSettings);
                 tracker.RealtimeDatabase.AircraftAdded += RealtimeDatabase_AircraftAdded;
                 tracker.RealtimeDatabase.AircraftRemoved += RealtimeDatabase_AircraftRemoved;
+                tracker.NewStatisticsAvailable += Tracker_NewStatisticsAvailable;
                 tracker.initialize();
                 tracker.start();
             }
@@ -43,6 +62,11 @@ namespace BrrrBayBay.ATCSharpMain
             }
 
             return null;
+        }
+
+        private void Tracker_NewStatisticsAvailable(object sender, EventArgs e)
+        {
+            ADSBMessagesPerMinute = tracker.MessagesPerMinute;
         }
 
         private void RealtimeDatabase_AircraftRemoved(object sender, AircraftEventArgs e)
@@ -75,6 +99,14 @@ namespace BrrrBayBay.ATCSharpMain
                 }
                 catch { }
                 tracker = null;
+            }
+        }
+
+        private void NotifyPropertyChanged(string propertyName)
+        {
+            if (PropertyChanged != null)
+            {
+                PropertyChanged.Invoke(this, new PropertyChangedEventArgs(propertyName));
             }
         }
     }

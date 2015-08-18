@@ -500,7 +500,6 @@ namespace BrrrBayBay.AircraftTracking
 
 
         public event PropertyChangedEventHandler PropertyChanged;
-        public Aircraft AircraftData { get; set; }
 
         private void NotifyPropertyChanged(string propertyName)
         {
