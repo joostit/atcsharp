@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Collections;
 
 namespace BrrrBayBay.ATCSharpMain.Controls.Layers
 {
@@ -50,6 +51,7 @@ namespace BrrrBayBay.ATCSharpMain.Controls.Layers
                     addNewAircraft(e.NewItems);
                     break;
                 case System.Collections.Specialized.NotifyCollectionChangedAction.Remove:
+                    removeAircraft(e.OldItems);
                     break;
                 case System.Collections.Specialized.NotifyCollectionChangedAction.Replace:
                     break;
@@ -62,7 +64,35 @@ namespace BrrrBayBay.ATCSharpMain.Controls.Layers
             }
         }
 
-        private void addNewAircraft(System.Collections.IList newItems)
+        private void removeAircraft(IList oldItems)
+        {
+            foreach (object o in oldItems)
+            {
+                AircraftModel modelToRemove = o as AircraftModel;
+
+                UIElement elementToRemove = null;
+
+                foreach (UIElement el in this.Children)
+                {
+                    AircraftInfoPlot aip = el as AircraftInfoPlot;
+                    if (aip != null)
+                    {
+                        if (aip.AircraftInfo.AircraftData.Icao24.Equals(modelToRemove.AircraftData.Icao24))
+                        {
+                            elementToRemove = aip;
+                            break;
+                        }
+                    }
+                }
+
+                if (elementToRemove != null)
+                {
+                    this.Children.Remove(elementToRemove);
+                }
+            }
+        }
+
+        private void addNewAircraft(IList newItems)
         {
             foreach(object o in newItems)
             {
