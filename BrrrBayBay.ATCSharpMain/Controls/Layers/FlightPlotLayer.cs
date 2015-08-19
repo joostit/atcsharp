@@ -99,8 +99,7 @@ namespace BrrrBayBay.ATCSharpMain.Controls.Layers
                 AircraftModel model = o as AircraftModel;
                 if (model == null) throw new InvalidCastException("Cannot cast to aircraftmodel");
 
-                AircraftInfoPlot aip = new AircraftInfoPlot();
-                aip.AircraftInfo = model;
+                AircraftInfoPlot aip = new AircraftInfoPlot(model);
                 aip.LonLatChanged += Aip_LonLatChanged;
                 updatePosition(aip);
                 this.Children.Add(aip);

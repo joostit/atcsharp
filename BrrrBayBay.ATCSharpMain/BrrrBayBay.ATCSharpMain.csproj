@@ -59,6 +59,7 @@
     <Compile Include="Controls\AircraftListControl.xaml.cs">
       <DependentUpon>AircraftListControl.xaml</DependentUpon>
     </Compile>
+    <Compile Include="FilteringCriteria.cs" />
     <Compile Include="MultithreadObservableCollection.cs" />
     <Compile Include="RealTimeDataHub.cs" />
     <Compile Include="Controls\Layers\AircraftInfoPlot.xaml.cs">

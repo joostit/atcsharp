@@ -21,7 +21,7 @@
             <Setter Property="Padding" Value="2,0,2,0"/>
         </Style>
     </UserControl.Resources>
-    <Canvas>
+    <Canvas Visibility="{Binding AircraftInfo.IsVisibleOnMap, Converter={StaticResource visibilityConverter}}">
         <Line X1="0" Y1="0" X2="7" Y2="7" Stroke="Green"/>
         <local:AircraftPlotPoint Heading="{Binding AircraftInfo.AircraftData.Track, FallbackValue=0, TargetNullValue=0}" Canvas.Left="0" Canvas.Top="0" MouseClick="AircraftPlotPoint_MouseClick"/>
 

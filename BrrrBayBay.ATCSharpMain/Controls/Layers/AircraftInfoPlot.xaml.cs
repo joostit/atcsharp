@@ -36,8 +36,9 @@ namespace BrrrBayBay.ATCSharpMain.Controls.Layers
 
         public event EventHandler LonLatChanged;
 
-        public AircraftInfoPlot()
+        public AircraftInfoPlot(AircraftModel aircraftInfo)
         {
+            AircraftInfo = aircraftInfo;
             InitializeComponent();
 
             DependencyPropertyDescriptor.FromProperty(AircraftInfoProperty, typeof(AircraftInfoPlot)).AddValueChanged(this, ModelChangedHandler);

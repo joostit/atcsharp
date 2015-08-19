@@ -25,6 +25,21 @@ namespace BrrrBayBay.ATCSharpMain
 
         private int adsbMessagesPerSecond = 0;
 
+
+        private FilteringCriteria _filterCriteria;
+
+        public FilteringCriteria FilterCriteria
+        {
+            get { return _filterCriteria;
+            }
+            set
+            {
+                _filterCriteria = value;
+                NotifyPropertyChanged("FilterCriteria");
+            }
+        }
+
+
         public int ADSBMessagesPerSecond
         {
             get
@@ -40,6 +55,7 @@ namespace BrrrBayBay.ATCSharpMain
 
         public RealTimeDataHub()
         {
+            FilterCriteria = new FilteringCriteria();
             TrackedAircraft = new MultithreadObservableCollection<AircraftModel>();
         }
 
@@ -80,6 +96,7 @@ namespace BrrrBayBay.ATCSharpMain
         private void RealtimeDatabase_AircraftAdded(object sender, AircraftEventArgs e)
         {
             AircraftModel model = new AircraftModel();
+            model.FilterCriteria = FilterCriteria;
             model.AircraftData = tracker.RealtimeDatabase.TrackedCraft[e.ICAO24];
             lock (collectionLock)
             {

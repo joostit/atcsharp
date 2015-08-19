@@ -21,7 +21,7 @@
                 <Setter Property="Padding" Value="1,1,1,1"/>
             </Style>
         </Grid.Resources>
-        <ListView SelectionMode="Single" ItemsSource="{Binding TrackedAircraft}" HorizontalAlignment="Stretch">
+        <ListView x:Name="aircraftList" SelectionMode="Single" ItemsSource="{Binding TrackedAircraft}" HorizontalAlignment="Stretch">
             <ListBox.ItemContainerStyle>
                 <Style TargetType="{x:Type ListBoxItem}">
                     <Setter Property="IsSelected" Value="{Binding IsSelected}"/>
@@ -45,7 +45,7 @@
                             <Label Grid.RowSpan="2" Grid.Column="0" Grid.Row="0" FontWeight="Bold" FontSize="12" VerticalAlignment="Center">
                                 <Label.Content>
                                     <MultiBinding Converter="{StaticResource ResourceKey=fallbackConverter}">
-                                        <Binding Path=" Icao24" IsAsync="True" />
+                                        <Binding Path=" AircraftData.Icao24" IsAsync="True" />
                                         <Binding Path=" AircraftData.Callsign" IsAsync="True" />
                                     </MultiBinding>
                                 </Label.Content>

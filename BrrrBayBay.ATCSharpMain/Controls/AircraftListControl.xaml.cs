@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -13,6 +14,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 
 namespace BrrrBayBay.ATCSharpMain.Controls
 {
@@ -21,8 +23,6 @@ namespace BrrrBayBay.ATCSharpMain.Controls
     /// </summary>
     public partial class AircraftListControl : UserControl
     {
-
-
 
         public ObservableCollection<AircraftModel> TrackedAircraft
         {
@@ -35,10 +35,31 @@ namespace BrrrBayBay.ATCSharpMain.Controls
             DependencyProperty.Register("TrackedAircraft", typeof(ObservableCollection<AircraftModel>), typeof(AircraftListControl), new PropertyMetadata(new ObservableCollection<AircraftModel>()));
 
 
-
         public AircraftListControl()
         {
             InitializeComponent();
+           
+            Loaded += AircraftListControl_Loaded;
+        }
+
+        private void AircraftListControl_Loaded(object sender, RoutedEventArgs e)
+        {
+            createFilter();
+        }
+
+        private void createFilter()
+        {
+            ListCollectionView lcv = (ListCollectionView) CollectionViewSource.GetDefaultView(aircraftList.ItemsSource);
+            lcv.IsLiveFiltering = true;
+            lcv.LiveFilteringProperties.Add("IsVisibleInList");
+            lcv.Filter = UserFilter;
+        }
+
+        private bool UserFilter(object item)
+        {
+            AircraftModel acm = item as AircraftModel;
+            if (acm == null) return false;
+            return acm.IsVisibleInList;
         }
     }
 }

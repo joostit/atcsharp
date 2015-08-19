@@ -11,35 +11,168 @@ namespace BrrrBayBay.ATCSharpMain
     public class AircraftModel : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler PropertyChanged;
-        public Aircraft AircraftData { get; set; }
 
-        private bool isSelected;
+        
+        private bool _isVisibleOnMap = false;
+
+        public Boolean IsVisibleOnMap
+        {
+            get
+            {
+                return _isVisibleOnMap;
+            }
+            private set
+            {
+                _isVisibleOnMap = value;
+                NotifyPropertyChanged("IsVisibleOnMap");
+            }
+        }
+
+        private bool _isVisibleInList = false;
+
+        public Boolean IsVisibleInList
+        {
+            get
+            {
+                return _isVisibleInList;
+            }
+            private set
+            {
+                _isVisibleInList = value;
+                NotifyPropertyChanged("IsVisibleInList");
+            }
+        }
+
+        private Aircraft _aircraftdata = null;
+
+        public Aircraft AircraftData
+        {
+            get
+            {
+                return _aircraftdata;
+            }
+            set
+            {
+                // First unhook the old PropertyChanged event if needed
+                if(_aircraftdata != null)
+                {
+                    try
+                    {
+                        _aircraftdata.PropertyChanged -= _aircraftdata_PropertyChanged;
+                    }
+                    catch { }
+                }
+                _aircraftdata = value;
+                NotifyPropertyChanged("AircraftData");
+                _aircraftdata.PropertyChanged += _aircraftdata_PropertyChanged;
+            }
+        }
+
+
+        private FilteringCriteria _filterCriteria;
+
+        public FilteringCriteria FilterCriteria
+        {
+            get { return _filterCriteria; }
+            set
+            {
+                if(_filterCriteria != null)
+                {
+                    try
+                    {
+                        _filterCriteria.PropertyChanged -= _filterCriteria_PropertyChanged;
+                    }
+                    catch { }
+                }
+                _filterCriteria = value;
+                NotifyPropertyChanged("FilterCriteria");
+
+                if (_filterCriteria != null)
+                {
+                    _filterCriteria.PropertyChanged += _filterCriteria_PropertyChanged;
+                }
+                updateFilters();
+            }
+        }
+
+        private bool _isSelected;
 
         public bool IsSelected
         {
-            get { return isSelected; }
+            get { return _isSelected; }
             set
             {
-                isSelected = value;
+                _isSelected = value;
                 NotifyPropertyChanged("IsSelected");
             }
         }
 
 
-        public string Icao24
+        public AircraftModel()
         {
-            get
-            {
-                return AircraftData.Icao24;
-            }
+
         }
+
+
+        private void _filterCriteria_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            updateFilters();
+        }
+
+
+        private void _aircraftdata_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            updateFilters();
+        }
+
+
+        private void updateFilters()
+        {
+            if (AircraftData == null || FilterCriteria == null) return;
+
+            IsVisibleOnMap = setOnMapVisibility();
+            IsVisibleInList = setInListVisibility();
+        }
+
+        private bool setOnMapVisibility()
+        {
+            if (FilterCriteria.RequireValidCallsign)
+            {
+                if (AircraftData.Callsign == null) return false;
+            }
+
+            if (FilterCriteria.RequireValidPosition)
+            {
+                if (AircraftData.Latitude == null || AircraftData.Longitude == null) return false;
+            }
+
+            return true;
+        }
+
+        private bool setInListVisibility()
+        {
+            if (FilterCriteria.RequireValidCallsign)
+            {
+                if (AircraftData.Callsign == null) return false;
+            }
+
+            if (FilterCriteria.RequireValidPosition)
+            {
+                if (AircraftData.Latitude == null || AircraftData.Longitude == null) return false;
+            }
+
+            return true;
+
+        }
+
 
         private void NotifyPropertyChanged(string propertyName)
         {
-            if(PropertyChanged != null)
+            if (PropertyChanged != null)
             {
                 PropertyChanged.Invoke(this, new PropertyChangedEventArgs(propertyName));
             }
         }
+
     }
 }
