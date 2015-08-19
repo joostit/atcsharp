@@ -10,7 +10,9 @@
         xmlns:ctrls="clr-namespace:BrrrBayBay.ATCSharpMain.Controls"
         xmlns:s="clr-namespace:BrrrBayBay.ATCSharpMain.Settings"
         mc:Ignorable="d"
-        Title="ATC Sharp" Height="600" Width="1100">
+        Title="ATC Sharp" Height="600" Width="1100"
+        DataContext="{Binding RelativeSource={RelativeSource Self}}"
+        x:Name="_this">
     <Window.Resources>
         <converters:LatLonToStringConverter x:Key="latLonString"/>
         <converters:RadioButtonCheckedConverter x:Key="radioButtonEnumConverter"/>
@@ -43,12 +45,12 @@
                 </StackPanel>
             </GroupBox>
             <GroupBox Grid.Column="1" Header="Plot">
-                <ctrls:PlotControl x:Name="aircraftPlot"/>
+                <ctrls:PlotControl x:Name="aircraftPlot" DataContext="{Binding ElementName=_this, Path=RealTimeHub}" TrackedAircraft="{Binding TrackedAircraft}"/>
             </GroupBox>
             <GridSplitter Grid.Column="2" Width="2" HorizontalAlignment="Stretch" />
 
             <GroupBox Grid.Column="3" Header="Aircraft">
-                <ctrls:AircraftListControl x:Name="aircraftListView"/>
+                <ctrls:AircraftListControl x:Name="aircraftListView" DataContext="{Binding ElementName=_this, Path=RealTimeHub}" TrackedAircraft="{Binding TrackedAircraft}"/>
             </GroupBox>
 
         </Grid>
@@ -56,7 +58,7 @@
             <StatusBarItem Width="150" Content="{Binding ElementName=aircraftPlot, Path=CursorPosition, Converter={StaticResource latLonString}}"/>
             <Separator/>
             <StatusBarItem HorizontalAlignment="Right">
-                <StackPanel x:Name="msgStatisticsBar" Orientation="Horizontal" DataContext="{Binding}" Width="160">
+                <StackPanel x:Name="msgStatisticsBar" Orientation="Horizontal" Width="160">
                     <Label Content="Data rate:" Padding="2,5,2,5"/>
                     <Label Content="{Binding RealTimeHub.ADSBMessagesPerSecond, FallbackValue=NotFound, TargetNullValue=TargetNull}" Padding="2,5,2,5"/>
                     <Label Content="msg/sec" HorizontalAlignment="Right" HorizontalContentAlignment="Right" Padding="2,5,2,5"/>

@@ -67,33 +67,24 @@ namespace BrrrBayBay.ATCSharpMain
 
         public MainWindow()
         {
-            this.DataContext = this;
             RealTimeHub = new RealTimeDataHub();
-            InitializeComponent();            
-            Loaded += MainWindow_Loaded;
             UnitMode = UnitModes.Metric;
-            msgStatisticsBar.DataContext = this;
+            this.DataContext = this;
+            InitializeComponent();
+            Loaded += MainWindow_Loaded;
         }
 
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
-            configureBindings();
             Task initTask = new Task(doInitialisationAsync);
             initTask.Start();
         }
 
-        private void configureBindings()
-        {
-            aircraftListView.TrackedAircraft = RealTimeHub.TrackedAircraft;
-            aircraftPlot.TrackedAircraft = RealTimeHub.TrackedAircraft;
-        }
 
         private async void doInitialisationAsync()
         {
             await loadSettings();
-
             bool error = await initAdsbConnection();
-
         }
 
         private async Task<bool> initAdsbConnection()
