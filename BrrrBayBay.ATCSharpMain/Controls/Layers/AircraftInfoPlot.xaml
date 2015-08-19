@@ -25,21 +25,22 @@
         <Line X1="0" Y1="0" X2="7" Y2="7" Stroke="Green"/>
         <local:AircraftPlotPoint Heading="{Binding AircraftInfo.AircraftData.Track, FallbackValue=0, TargetNullValue=0}" Canvas.Left="0" Canvas.Top="0" MouseClick="AircraftPlotPoint_MouseClick"/>
 
-        <Grid  Canvas.Left="8" Canvas.Top="8">
+        <StackPanel Canvas.Left="8" Canvas.Top="8">
+        <Grid  HorizontalAlignment="Stretch" Margin="0,0,0,0">
 
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
 
-            <Label x:Name="callSignLabel" Grid.Row="0" Grid.Column="0" FontWeight="Bold">
+            <Label x:Name="callSignLabel" Grid.Row="0" Grid.Column="0" FontWeight="Bold" Margin="0,0,0,0" Padding="2,0,2,0">
                 <Label.Content>
-                    <MultiBinding Converter="{StaticResource ResourceKey=fallbackConverter}" FallbackValue="1234ABC">
+                    <MultiBinding Converter="{StaticResource ResourceKey=fallbackConverter}" FallbackValue="UNKNOWN">
                         <Binding Path="AircraftInfo.AircraftData.Icao24" IsAsync="True" />
                         <Binding Path="AircraftInfo.AircraftData.Callsign" IsAsync="True" />
                     </MultiBinding>
@@ -49,8 +50,9 @@
                 </Label.Background>
             </Label>
 
+        </Grid>
 
-            <Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Visibility="{Binding AircraftInfo.IsSelected, Converter={StaticResource visibilityConverter}}" HorizontalAlignment="Stretch">
+        <Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Visibility="{Binding AircraftInfo.IsSelected, Converter={StaticResource visibilityConverter}}" HorizontalAlignment="Stretch">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="*"/>
@@ -73,6 +75,6 @@
 
 
             </Grid>
-        </Grid>
+        </StackPanel>
     </Canvas>
 </UserControl>
