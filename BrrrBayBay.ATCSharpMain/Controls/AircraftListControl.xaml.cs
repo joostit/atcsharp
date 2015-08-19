@@ -44,7 +44,10 @@ namespace BrrrBayBay.ATCSharpMain.Controls
 
         private void AircraftListControl_Loaded(object sender, RoutedEventArgs e)
         {
-            createFilter();
+            if (!DesignerProperties.GetIsInDesignMode(this))
+            {
+                createFilter();
+            }
         }
 
         private void createFilter()
