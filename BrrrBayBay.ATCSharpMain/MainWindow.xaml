@@ -56,9 +56,10 @@
             <StatusBarItem Width="150" Content="{Binding ElementName=aircraftPlot, Path=CursorPosition, Converter={StaticResource latLonString}}"/>
             <Separator/>
             <StatusBarItem HorizontalAlignment="Right">
-                <StackPanel x:Name="msgStatisticsBar" Orientation="Horizontal" DataContext="{Binding}">
-                    <Label Content="{Binding RealTimeHub.ADSBMessagesPerMinute, FallbackValue=NotFound, TargetNullValue=TargetNull}" diag:PresentationTraceSources.TraceLevel="High"/>
-                    <Label Content="ADSB Messsages/min" HorizontalAlignment="Right" HorizontalContentAlignment="Right"/>
+                <StackPanel x:Name="msgStatisticsBar" Orientation="Horizontal" DataContext="{Binding}" Width="160">
+                    <Label Content="Data rate:" Padding="2,5,2,5"/>
+                    <Label Content="{Binding RealTimeHub.ADSBMessagesPerSecond, FallbackValue=NotFound, TargetNullValue=TargetNull}" Padding="2,5,2,5"/>
+                    <Label Content="msg/sec" HorizontalAlignment="Right" HorizontalContentAlignment="Right" Padding="2,5,2,5"/>
                 </StackPanel>
             </StatusBarItem>
         </StatusBar>

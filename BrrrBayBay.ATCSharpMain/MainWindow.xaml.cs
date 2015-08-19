@@ -68,8 +68,8 @@ namespace BrrrBayBay.ATCSharpMain
         public MainWindow()
         {
             this.DataContext = this;
-            InitializeComponent();
             RealTimeHub = new RealTimeDataHub();
+            InitializeComponent();            
             Loaded += MainWindow_Loaded;
             UnitMode = UnitModes.Metric;
             msgStatisticsBar.DataContext = this;

@@ -23,15 +23,15 @@ namespace BrrrBayBay.AircraftTracking
 
         public event EventHandler NewStatisticsAvailable;
 
-        private int messagesPerMinute = 0;
+        private int messagesPerSecond = 0;
 
         private object statisticsLock = new object();
 
-        public int MessagesPerMinute
+        public int MessagesPerSecond
         {
             get
             {
-                return messagesPerMinute;
+                return messagesPerSecond;
             }
         }
 
@@ -70,7 +70,7 @@ namespace BrrrBayBay.AircraftTracking
 
         private void statisticsTimerTick(object na)
         {
-            int msgPerMinute;
+            int msgPersec;
             lock (statisticsLock)
             {
                 double totalMessages = 0;
@@ -91,11 +91,11 @@ namespace BrrrBayBay.AircraftTracking
 
                 double seconds = messagesPerSecondList.Count;
 
-                msgPerMinute = (int)Math.Round(totalMessages / seconds * 60d);
+                msgPersec = (int)Math.Round(totalMessages / seconds);
 
             }
 
-            messagesPerMinute = msgPerMinute;
+            messagesPerSecond = msgPersec;
             if(NewStatisticsAvailable != null)
             {
                 NewStatisticsAvailable.Invoke(this, new EventArgs());

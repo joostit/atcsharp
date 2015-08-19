@@ -23,18 +23,18 @@ namespace BrrrBayBay.ATCSharpMain
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        private int adsbMessagesPerMinute = 0;
+        private int adsbMessagesPerSecond = 0;
 
-        public int ADSBMessagesPerMinute
+        public int ADSBMessagesPerSecond
         {
             get
             {
-                return adsbMessagesPerMinute;
+                return adsbMessagesPerSecond;
             }
             private set
             {
-                adsbMessagesPerMinute = value;
-                NotifyPropertyChanged("ADSBMessagesPerMinute");
+                adsbMessagesPerSecond = value;
+                NotifyPropertyChanged("ADSBMessagesPerSecond");
             }
         }
 
@@ -66,7 +66,7 @@ namespace BrrrBayBay.ATCSharpMain
 
         private void Tracker_NewStatisticsAvailable(object sender, EventArgs e)
         {
-            ADSBMessagesPerMinute = tracker.MessagesPerMinute;
+            ADSBMessagesPerSecond = tracker.MessagesPerSecond;
         }
 
         private void RealtimeDatabase_AircraftRemoved(object sender, AircraftEventArgs e)
