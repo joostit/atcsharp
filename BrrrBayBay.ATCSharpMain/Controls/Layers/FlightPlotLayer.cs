@@ -100,9 +100,10 @@ namespace BrrrBayBay.ATCSharpMain.Controls.Layers
                 if (model == null) throw new InvalidCastException("Cannot cast to aircraftmodel");
 
                 AircraftInfoPlot aip = new AircraftInfoPlot(model);
-                aip.LonLatChanged += Aip_LonLatChanged;
                 updatePosition(aip);
                 this.Children.Add(aip);
+                aip.updateVisibility();
+                aip.LonLatChanged += Aip_LonLatChanged;
             }
         }
 
@@ -117,12 +118,7 @@ namespace BrrrBayBay.ATCSharpMain.Controls.Layers
         {
             if ((aip.AircraftInfo.AircraftData.Longitude == null) || (aip.AircraftInfo.AircraftData.Latitude == null))
             {
-                aip.Visibility = Visibility.Hidden;
                 return;
-            }
-            else
-            {
-                aip.Visibility = Visibility.Visible;
             }
 
             Point xy = MapCanvas.GetScreenCoordinatesFromLatLon(new LatLon(aip.AircraftInfo.AircraftData.Longitude.Value, aip.AircraftInfo.AircraftData.Latitude.Value));

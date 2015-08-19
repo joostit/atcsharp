@@ -23,8 +23,11 @@ namespace BrrrBayBay.ATCSharpMain
             }
             private set
             {
-                _isVisibleOnMap = value;
-                NotifyPropertyChanged("IsVisibleOnMap");
+                if (value != _isVisibleOnMap)
+                {
+                    _isVisibleOnMap = value;
+                    NotifyPropertyChanged("IsVisibleOnMap");
+                }
             }
         }
 
@@ -38,8 +41,11 @@ namespace BrrrBayBay.ATCSharpMain
             }
             private set
             {
-                _isVisibleInList = value;
-                NotifyPropertyChanged("IsVisibleInList");
+                if (value != _isVisibleInList)
+                {
+                    _isVisibleInList = value;
+                    NotifyPropertyChanged("IsVisibleInList");
+                }
             }
         }
 
@@ -141,10 +147,7 @@ namespace BrrrBayBay.ATCSharpMain
                 if (AircraftData.Callsign == null) return false;
             }
 
-            if (FilterCriteria.RequireValidPosition)
-            {
-                if (AircraftData.Latitude == null || AircraftData.Longitude == null) return false;
-            }
+            if (AircraftData.Latitude == null || AircraftData.Longitude == null) return false;
 
             return true;
         }
